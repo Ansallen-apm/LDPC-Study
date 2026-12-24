@@ -1,0 +1,502 @@
+cell,device_class,metric,item,value,unit,pe_cycles,retention,temp_C,other_conditions,source,location,exactness,note
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,ER,-110.0,"normalised (0=GND, 512=max)",0,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,ER,45.9,normalised,0,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P1,65.9,"normalised (0=GND, 512=max)",0,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P1,9.0,normalised,0,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P2,127.4,"normalised (0=GND, 512=max)",0,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P2,9.4,normalised,0,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P3,191.6,"normalised (0=GND, 512=max)",0,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P3,8.9,normalised,0,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P4,254.9,"normalised (0=GND, 512=max)",0,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P4,8.8,normalised,0,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P5,318.4,"normalised (0=GND, 512=max)",0,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P5,8.9,normalised,0,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P6,384.8,"normalised (0=GND, 512=max)",0,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P6,9.3,normalised,0,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P7,448.3,"normalised (0=GND, 512=max)",0,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P7,8.5,normalised,0,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,ER,-110.4,"normalised (0=GND, 512=max)",200,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,ER,46.2,normalised,200,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P1,66.6,"normalised (0=GND, 512=max)",200,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P1,9.2,normalised,200,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P2,128.3,"normalised (0=GND, 512=max)",200,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P2,9.8,normalised,200,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P3,192.8,"normalised (0=GND, 512=max)",200,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P3,9.0,normalised,200,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P4,255.5,"normalised (0=GND, 512=max)",200,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P4,8.8,normalised,200,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P5,319.3,"normalised (0=GND, 512=max)",200,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P5,9.0,normalised,200,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P6,385.0,"normalised (0=GND, 512=max)",200,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P6,9.1,normalised,200,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P7,448.6,"normalised (0=GND, 512=max)",200,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P7,8.5,normalised,200,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,ER,-105.0,"normalised (0=GND, 512=max)",400,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,ER,46.4,normalised,400,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P1,66.0,"normalised (0=GND, 512=max)",400,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P1,9.2,normalised,400,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P2,127.3,"normalised (0=GND, 512=max)",400,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P2,9.5,normalised,400,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P3,191.7,"normalised (0=GND, 512=max)",400,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P3,9.1,normalised,400,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P4,254.5,"normalised (0=GND, 512=max)",400,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P4,8.8,normalised,400,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P5,318.2,"normalised (0=GND, 512=max)",400,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P5,8.8,normalised,400,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P6,383.9,"normalised (0=GND, 512=max)",400,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P6,9.0,normalised,400,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P7,447.7,"normalised (0=GND, 512=max)",400,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P7,8.6,normalised,400,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,ER,-99.9,"normalised (0=GND, 512=max)",1000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,ER,47.3,normalised,1000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P1,66.5,"normalised (0=GND, 512=max)",1000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P1,9.5,normalised,1000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P2,127.1,"normalised (0=GND, 512=max)",1000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P2,9.4,normalised,1000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P3,191.7,"normalised (0=GND, 512=max)",1000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P3,9.1,normalised,1000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P4,254.8,"normalised (0=GND, 512=max)",1000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P4,9.3,normalised,1000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P5,318.1,"normalised (0=GND, 512=max)",1000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P5,8.9,normalised,1000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P6,384.4,"normalised (0=GND, 512=max)",1000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P6,9.4,normalised,1000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P7,447.8,"normalised (0=GND, 512=max)",1000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P7,8.8,normalised,1000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,ER,-92.7,"normalised (0=GND, 512=max)",2000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,ER,48.2,normalised,2000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P1,66.6,"normalised (0=GND, 512=max)",2000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P1,9.7,normalised,2000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P2,128.1,"normalised (0=GND, 512=max)",2000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P2,9.7,normalised,2000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P3,191.9,"normalised (0=GND, 512=max)",2000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P3,9.4,normalised,2000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P4,254.9,"normalised (0=GND, 512=max)",2000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P4,9.3,normalised,2000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P5,318.3,"normalised (0=GND, 512=max)",2000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P5,9.1,normalised,2000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P6,384.3,"normalised (0=GND, 512=max)",2000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P6,9.5,normalised,2000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P7,448.1,"normalised (0=GND, 512=max)",2000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P7,9.1,normalised,2000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,ER,-84.1,"normalised (0=GND, 512=max)",3000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,ER,49.4,normalised,3000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P1,68.3,"normalised (0=GND, 512=max)",3000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P1,10.2,normalised,3000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P2,128.2,"normalised (0=GND, 512=max)",3000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P2,10.2,normalised,3000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P3,193.1,"normalised (0=GND, 512=max)",3000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P3,9.6,normalised,3000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P4,255.7,"normalised (0=GND, 512=max)",3000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P4,9.7,normalised,3000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P5,319.2,"normalised (0=GND, 512=max)",3000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P5,9.5,normalised,3000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P6,385.4,"normalised (0=GND, 512=max)",3000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P6,9.8,normalised,3000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P7,449.1,"normalised (0=GND, 512=max)",3000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P7,9.4,normalised,3000,,未載,,arXiv:1711.11427,Appendix Table 5,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,ER,-92.7,"normalised (0=GND, 512=max)",2000 (推定),1 day,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,ER,48.2,normalised,2000 (推定),1 day,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P1,66.6,"normalised (0=GND, 512=max)",2000 (推定),1 day,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P1,9.7,normalised,2000 (推定),1 day,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P2,128.1,"normalised (0=GND, 512=max)",2000 (推定),1 day,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P2,9.7,normalised,2000 (推定),1 day,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P3,191.9,"normalised (0=GND, 512=max)",2000 (推定),1 day,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P3,9.4,normalised,2000 (推定),1 day,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P4,254.9,"normalised (0=GND, 512=max)",2000 (推定),1 day,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P4,9.3,normalised,2000 (推定),1 day,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P5,318.3,"normalised (0=GND, 512=max)",2000 (推定),1 day,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P5,9.1,normalised,2000 (推定),1 day,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P6,384.3,"normalised (0=GND, 512=max)",2000 (推定),1 day,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P6,9.5,normalised,2000 (推定),1 day,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P7,448.1,"normalised (0=GND, 512=max)",2000 (推定),1 day,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P7,9.1,normalised,2000 (推定),1 day,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,ER,-86.7,"normalised (0=GND, 512=max)",2000 (推定),1 week,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,ER,46.4,normalised,2000 (推定),1 week,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P1,67.5,"normalised (0=GND, 512=max)",2000 (推定),1 week,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P1,10.7,normalised,2000 (推定),1 week,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P2,128.1,"normalised (0=GND, 512=max)",2000 (推定),1 week,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P2,10.8,normalised,2000 (推定),1 week,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P3,191.4,"normalised (0=GND, 512=max)",2000 (推定),1 week,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P3,10.5,normalised,2000 (推定),1 week,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P4,253.8,"normalised (0=GND, 512=max)",2000 (推定),1 week,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P4,10.6,normalised,2000 (推定),1 week,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P5,316.5,"normalised (0=GND, 512=max)",2000 (推定),1 week,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P5,10.3,normalised,2000 (推定),1 week,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P6,381.8,"normalised (0=GND, 512=max)",2000 (推定),1 week,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P6,10.6,normalised,2000 (推定),1 week,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P7,444.9,"normalised (0=GND, 512=max)",2000 (推定),1 week,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P7,10.6,normalised,2000 (推定),1 week,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,ER,-84.4,"normalised (0=GND, 512=max)",2000 (推定),1 month,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,ER,46.8,normalised,2000 (推定),1 month,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P1,68.6,"normalised (0=GND, 512=max)",2000 (推定),1 month,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P1,11.3,normalised,2000 (推定),1 month,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P2,128.7,"normalised (0=GND, 512=max)",2000 (推定),1 month,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P2,11.2,normalised,2000 (推定),1 month,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P3,191.6,"normalised (0=GND, 512=max)",2000 (推定),1 month,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P3,11.0,normalised,2000 (推定),1 month,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P4,253.5,"normalised (0=GND, 512=max)",2000 (推定),1 month,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P4,10.9,normalised,2000 (推定),1 month,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P5,315.8,"normalised (0=GND, 512=max)",2000 (推定),1 month,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P5,10.8,normalised,2000 (推定),1 month,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P6,380.9,"normalised (0=GND, 512=max)",2000 (推定),1 month,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P6,11.2,normalised,2000 (推定),1 month,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P7,443.6,"normalised (0=GND, 512=max)",2000 (推定),1 month,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P7,11.1,normalised,2000 (推定),1 month,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,ER,-75.6,"normalised (0=GND, 512=max)",2000 (推定),3 months,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,ER,45.9,normalised,2000 (推定),3 months,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P1,72.8,"normalised (0=GND, 512=max)",2000 (推定),3 months,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P1,12.0,normalised,2000 (推定),3 months,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P2,131.6,"normalised (0=GND, 512=max)",2000 (推定),3 months,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P2,11.8,normalised,2000 (推定),3 months,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P3,193.3,"normalised (0=GND, 512=max)",2000 (推定),3 months,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P3,11.5,normalised,2000 (推定),3 months,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P4,254.3,"normalised (0=GND, 512=max)",2000 (推定),3 months,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P4,11.4,normalised,2000 (推定),3 months,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P5,315.7,"normalised (0=GND, 512=max)",2000 (推定),3 months,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P5,11.4,normalised,2000 (推定),3 months,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P6,380.2,"normalised (0=GND, 512=max)",2000 (推定),3 months,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P6,11.7,normalised,2000 (推定),3 months,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P7,442.2,"normalised (0=GND, 512=max)",2000 (推定),3 months,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P7,11.7,normalised,2000 (推定),3 months,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,ER,-69.4,"normalised (0=GND, 512=max)",2000 (推定),1 year,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,ER,45.9,normalised,2000 (推定),1 year,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P1,76.6,"normalised (0=GND, 512=max)",2000 (推定),1 year,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P1,12.8,normalised,2000 (推定),1 year,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P2,134.2,"normalised (0=GND, 512=max)",2000 (推定),1 year,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P2,12.4,normalised,2000 (推定),1 year,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P3,195.2,"normalised (0=GND, 512=max)",2000 (推定),1 year,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P3,12.0,normalised,2000 (推定),1 year,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P4,255.3,"normalised (0=GND, 512=max)",2000 (推定),1 year,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P4,12.0,normalised,2000 (推定),1 year,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P5,316.0,"normalised (0=GND, 512=max)",2000 (推定),1 year,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P5,11.9,normalised,2000 (推定),1 year,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P6,379.6,"normalised (0=GND, 512=max)",2000 (推定),1 year,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P6,12.3,normalised,2000 (推定),1 year,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P7,440.8,"normalised (0=GND, 512=max)",2000 (推定),1 year,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P7,12.4,normalised,2000 (推定),1 year,未載,,arXiv:1711.11427,Appendix Table 6,exact,P/E 由 1-day 列與 Table 5 的 2000 P/E 列相同推定
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,ER,-84.2,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 1,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,ER,48.2,normalised,2000,,未載,read disturb count 1,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P1,66.2,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 1,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P1,9.7,normalised,2000,,未載,read disturb count 1,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P2,126.3,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 1,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P2,9.7,normalised,2000,,未載,read disturb count 1,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P3,191.5,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 1,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P3,9.4,normalised,2000,,未載,read disturb count 1,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P4,253.7,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 1,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P4,9.3,normalised,2000,,未載,read disturb count 1,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P5,316.8,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 1,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P5,9.1,normalised,2000,,未載,read disturb count 1,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P6,384.3,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 1,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P6,9.5,normalised,2000,,未載,read disturb count 1,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P7,448.0,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 1,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P7,9.1,normalised,2000,,未載,read disturb count 1,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,ER,-76.1,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 1K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,ER,47.4,normalised,2000,,未載,read disturb count 1K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P1,66.7,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 1K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P1,10.7,normalised,2000,,未載,read disturb count 1K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P2,126.6,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 1K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P2,10.8,normalised,2000,,未載,read disturb count 1K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P3,191.5,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 1K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P3,10.5,normalised,2000,,未載,read disturb count 1K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P4,253.6,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 1K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P4,10.6,normalised,2000,,未載,read disturb count 1K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P5,316.4,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 1K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P5,10.3,normalised,2000,,未載,read disturb count 1K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P6,383.8,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 1K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P6,10.6,normalised,2000,,未載,read disturb count 1K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P7,447.5,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 1K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P7,10.6,normalised,2000,,未載,read disturb count 1K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,ER,-57.0,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 10K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,ER,46.3,normalised,2000,,未載,read disturb count 10K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P1,67.9,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 10K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P1,12.0,normalised,2000,,未載,read disturb count 10K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P2,127.0,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 10K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P2,11.7,normalised,2000,,未載,read disturb count 10K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P3,191.5,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 10K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P3,11.4,normalised,2000,,未載,read disturb count 10K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P4,253.3,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 10K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P4,11.4,normalised,2000,,未載,read disturb count 10K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P5,315.7,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 10K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P5,11.4,normalised,2000,,未載,read disturb count 10K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P6,382.9,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 10K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P6,11.7,normalised,2000,,未載,read disturb count 10K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P7,445.7,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 10K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P7,11.7,normalised,2000,,未載,read disturb count 10K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,ER,-33.4,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 50K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,ER,46.1,normalised,2000,,未載,read disturb count 50K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P1,69.9,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 50K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P1,12.3,normalised,2000,,未載,read disturb count 50K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P2,128.0,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 50K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P2,12.1,normalised,2000,,未載,read disturb count 50K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P3,191.9,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 50K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P3,11.7,normalised,2000,,未載,read disturb count 50K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P4,253.3,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 50K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P4,11.6,normalised,2000,,未載,read disturb count 50K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P5,315.4,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 50K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P5,11.7,normalised,2000,,未載,read disturb count 50K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P6,382.0,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 50K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P6,12.0,normalised,2000,,未載,read disturb count 50K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P7,444.1,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 50K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P7,12.4,normalised,2000,,未載,read disturb count 50K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,ER,-20.4,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 100K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,ER,45.9,normalised,2000,,未載,read disturb count 100K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P1,71.6,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 100K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P1,12.8,normalised,2000,,未載,read disturb count 100K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P2,128.8,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 100K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P2,12.4,normalised,2000,,未載,read disturb count 100K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P3,192.1,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 100K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P3,12.0,normalised,2000,,未載,read disturb count 100K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P4,253.3,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 100K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P4,12.0,normalised,2000,,未載,read disturb count 100K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P5,315.0,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 100K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P5,11.9,normalised,2000,,未載,read disturb count 100K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P6,381.1,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 100K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P6,12.3,normalised,2000,,未載,read disturb count 100K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth mean,P7,443.0,"normalised (0=GND, 512=max)",2000,,未載,read disturb count 100K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,Vth stdev,P7,12.4,normalised,2000,,未載,read disturb count 100K,arXiv:1711.11427,Appendix Table 7,exact,
+TLC,planar (2D) TLC; 製程節點未載,RBER (3-page avg),optimal refs,0.000151,ratio,0,,未載,,arXiv:1711.11427 (derived),Tables 5-7,derived,"本研究以 Gaussian 尾部由表列 mean/stdev 計算, 非量測 RBER; Gaussian 會低估重尾"
+TLC,planar (2D) TLC; 製程節點未載,RBER (3-page avg),optimal refs,0.000175,ratio,200,,未載,,arXiv:1711.11427 (derived),Tables 5-7,derived,"本研究以 Gaussian 尾部由表列 mean/stdev 計算, 非量測 RBER; Gaussian 會低估重尾"
+TLC,planar (2D) TLC; 製程節點未載,RBER (3-page avg),optimal refs,0.000186,ratio,400,,未載,,arXiv:1711.11427 (derived),Tables 5-7,derived,"本研究以 Gaussian 尾部由表列 mean/stdev 計算, 非量測 RBER; Gaussian 會低估重尾"
+TLC,planar (2D) TLC; 製程節點未載,RBER (3-page avg),optimal refs,0.000265,ratio,1000,,未載,,arXiv:1711.11427 (derived),Tables 5-7,derived,"本研究以 Gaussian 尾部由表列 mean/stdev 計算, 非量測 RBER; Gaussian 會低估重尾"
+TLC,planar (2D) TLC; 製程節點未載,RBER (3-page avg),optimal refs,0.000387,ratio,2000,1 day,未載,,arXiv:1711.11427 (derived),Tables 5-7,derived,"本研究以 Gaussian 尾部由表列 mean/stdev 計算, 非量測 RBER; Gaussian 會低估重尾"
+TLC,planar (2D) TLC; 製程節點未載,RBER (3-page avg),optimal refs,0.000679,ratio,3000,,未載,,arXiv:1711.11427 (derived),Tables 5-7,derived,"本研究以 Gaussian 尾部由表列 mean/stdev 計算, 非量測 RBER; Gaussian 會低估重尾"
+TLC,planar (2D) TLC; 製程節點未載,RBER (3-page avg),optimal refs,0.000993,ratio,2000 (推定),1 week,未載,,arXiv:1711.11427 (derived),Tables 5-7,derived,"本研究以 Gaussian 尾部由表列 mean/stdev 計算, 非量測 RBER; Gaussian 會低估重尾"
+TLC,planar (2D) TLC; 製程節點未載,RBER (3-page avg),stale refs (1-day optimum),0.0011,ratio,2000 (推定),1 week,未載,,arXiv:1711.11427 (derived),Tables 5-7,derived,"本研究以 Gaussian 尾部由表列 mean/stdev 計算, 非量測 RBER; Gaussian 會低估重尾"
+TLC,planar (2D) TLC; 製程節點未載,RBER (3-page avg),optimal refs,0.00149,ratio,2000 (推定),1 month,未載,,arXiv:1711.11427 (derived),Tables 5-7,derived,"本研究以 Gaussian 尾部由表列 mean/stdev 計算, 非量測 RBER; Gaussian 會低估重尾"
+TLC,planar (2D) TLC; 製程節點未載,RBER (3-page avg),stale refs (1-day optimum),0.00175,ratio,2000 (推定),1 month,未載,,arXiv:1711.11427 (derived),Tables 5-7,derived,"本研究以 Gaussian 尾部由表列 mean/stdev 計算, 非量測 RBER; Gaussian 會低估重尾"
+TLC,planar (2D) TLC; 製程節點未載,RBER (3-page avg),optimal refs,0.00243,ratio,2000 (推定),3 months,未載,,arXiv:1711.11427 (derived),Tables 5-7,derived,"本研究以 Gaussian 尾部由表列 mean/stdev 計算, 非量測 RBER; Gaussian 會低估重尾"
+TLC,planar (2D) TLC; 製程節點未載,RBER (3-page avg),stale refs (1-day optimum),0.00328,ratio,2000 (推定),3 months,未載,,arXiv:1711.11427 (derived),Tables 5-7,derived,"本研究以 Gaussian 尾部由表列 mean/stdev 計算, 非量測 RBER; Gaussian 會低估重尾"
+TLC,planar (2D) TLC; 製程節點未載,RBER (3-page avg),optimal refs,0.00378,ratio,2000 (推定),1 year,未載,,arXiv:1711.11427 (derived),Tables 5-7,derived,"本研究以 Gaussian 尾部由表列 mean/stdev 計算, 非量測 RBER; Gaussian 會低估重尾"
+TLC,planar (2D) TLC; 製程節點未載,RBER (3-page avg),stale refs (1-day optimum),0.00619,ratio,2000 (推定),1 year,未載,,arXiv:1711.11427 (derived),Tables 5-7,derived,"本研究以 Gaussian 尾部由表列 mean/stdev 計算, 非量測 RBER; Gaussian 會低估重尾"
+TLC,planar (2D) TLC; 製程節點未載,RBER (3-page avg),optimal refs,0.00716,ratio,2000,,未載,read disturb 100K,arXiv:1711.11427 (derived),Tables 5-7,derived,"本研究以 Gaussian 尾部由表列 mean/stdev 計算, 非量測 RBER; Gaussian 會低估重尾"
+TLC,planar (2D) TLC; 製程節點未載,RBER (3-page avg),stale refs (1-day optimum),0.0086,ratio,2000,,未載,read disturb 100K,arXiv:1711.11427 (derived),Tables 5-7,derived,"本研究以 Gaussian 尾部由表列 mean/stdev 計算, 非量測 RBER; Gaussian 會低估重尾"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,original data,0.00413,ratio,0,75 min bake,85,67.7 errors/2KB; read-voltage policy 與頁型未載,arXiv:2511.00075,Fig 14 p.9,approx (vector-digitised),除以 16384; 與最差 data pattern 相近
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,original data,0.00473,ratio,0,90 min bake,85,77.5 errors/2KB; read-voltage policy 與頁型未載,arXiv:2511.00075,Fig 14 p.9,approx (vector-digitised),除以 16384; 與最差 data pattern 相近
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,original data,0.00677,ratio,0,180 min bake,85,111.0 errors/2KB; read-voltage policy 與頁型未載,arXiv:2511.00075,Fig 14 p.9,approx (vector-digitised),除以 16384; 與最差 data pattern 相近
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,original data,0.00756,ratio,0,270 min bake,85,123.9 errors/2KB; read-voltage policy 與頁型未載,arXiv:2511.00075,Fig 14 p.9,approx (vector-digitised),除以 16384; 與最差 data pattern 相近
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,original data,0.0087,ratio,200,75 min bake,85,142.6 errors/2KB; read-voltage policy 與頁型未載,arXiv:2511.00075,Fig 14 p.9,approx (vector-digitised),除以 16384; 與最差 data pattern 相近
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,original data,0.011,ratio,200,90 min bake,85,180.7 errors/2KB; read-voltage policy 與頁型未載,arXiv:2511.00075,Fig 14 p.9,approx (vector-digitised),除以 16384; 與最差 data pattern 相近
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,original data,0.0149,ratio,200,180 min bake,85,243.8 errors/2KB; read-voltage policy 與頁型未載,arXiv:2511.00075,Fig 14 p.9,approx (vector-digitised),除以 16384; 與最差 data pattern 相近
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,original data,0.0216,ratio,200,270 min bake,85,353.8 errors/2KB; read-voltage policy 與頁型未載,arXiv:2511.00075,Fig 14 p.9,approx (vector-digitised),除以 16384; 與最差 data pattern 相近
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,original data,0.0164,ratio,500,75 min bake,85,268.9 errors/2KB; read-voltage policy 與頁型未載,arXiv:2511.00075,Fig 14 p.9,approx (vector-digitised),除以 16384; 與最差 data pattern 相近
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,original data,0.0248,ratio,500,90 min bake,85,406.0 errors/2KB; read-voltage policy 與頁型未載,arXiv:2511.00075,Fig 14 p.9,approx (vector-digitised),除以 16384; 與最差 data pattern 相近
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,original data,0.0341,ratio,500,180 min bake,85,559.5 errors/2KB; read-voltage policy 與頁型未載,arXiv:2511.00075,Fig 14 p.9,approx (vector-digitised),除以 16384; 與最差 data pattern 相近
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,original data,0.0388,ratio,500,270 min bake,85,635.7 errors/2KB; read-voltage policy 與頁型未載,arXiv:2511.00075,Fig 14 p.9,approx (vector-digitised),除以 16384; 與最差 data pattern 相近
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,original data,0.0254,ratio,1000,75 min bake,85,416.8 errors/2KB; read-voltage policy 與頁型未載,arXiv:2511.00075,Fig 14 p.9,approx (vector-digitised),除以 16384; 與最差 data pattern 相近
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,original data,0.0309,ratio,1000,90 min bake,85,506.1 errors/2KB; read-voltage policy 與頁型未載,arXiv:2511.00075,Fig 14 p.9,approx (vector-digitised),除以 16384; 與最差 data pattern 相近
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,original data,0.0413,ratio,1000,180 min bake,85,676.2 errors/2KB; read-voltage policy 與頁型未載,arXiv:2511.00075,Fig 14 p.9,approx (vector-digitised),除以 16384; 與最差 data pattern 相近
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,original data,0.0497,ratio,1000,270 min bake,85,813.6 errors/2KB; read-voltage policy 與頁型未載,arXiv:2511.00075,Fig 14 p.9,approx (vector-digitised),除以 16384; 與最差 data pattern 相近
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data1 (best LCM score),0.00104,ratio,0,5 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data1 (best LCM score),0.000931,ratio,200,5 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data1 (best LCM score),0.00124,ratio,500,5 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data1 (best LCM score),0.00109,ratio,1000,5 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data1 (best LCM score),0.00154,ratio,0,60 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data1 (best LCM score),0.00192,ratio,200,60 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data1 (best LCM score),0.00215,ratio,500,60 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data1 (best LCM score),0.00189,ratio,1000,60 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data1 (best LCM score),0.0025,ratio,0,180 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data1 (best LCM score),0.00342,ratio,200,180 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data1 (best LCM score),0.00268,ratio,500,180 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data1 (best LCM score),0.00359,ratio,1000,180 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data1 (best LCM score),0.00371,ratio,0,270 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data1 (best LCM score),0.00405,ratio,200,270 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data1 (best LCM score),0.00489,ratio,500,270 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data1 (best LCM score),0.00566,ratio,1000,270 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data4,0.00106,ratio,0,5 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data4,0.000951,ratio,200,5 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data4,0.00129,ratio,500,5 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data4,0.00117,ratio,1000,5 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data4,0.00155,ratio,0,60 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data4,0.00206,ratio,200,60 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data4,0.00228,ratio,500,60 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data4,0.00156,ratio,1000,60 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data4,0.00306,ratio,0,180 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data4,0.00293,ratio,200,180 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data4,0.00382,ratio,500,180 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data4,0.00365,ratio,1000,180 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data4,0.00382,ratio,0,270 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data4,0.0041,ratio,200,270 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data4,0.00628,ratio,500,270 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data4,0.0061,ratio,1000,270 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data6,0.00102,ratio,0,5 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data6,0.000987,ratio,200,5 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data6,0.00137,ratio,500,5 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data6,0.00122,ratio,1000,5 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data6,0.00163,ratio,0,60 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data6,0.00248,ratio,200,60 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data6,0.00255,ratio,500,60 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data6,0.00259,ratio,1000,60 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data6,0.00288,ratio,0,180 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data6,0.00372,ratio,200,180 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data6,0.00394,ratio,500,180 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data6,0.00406,ratio,1000,180 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data6,0.00443,ratio,0,270 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data6,0.00589,ratio,200,270 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data6,0.00666,ratio,500,270 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data6,0.00792,ratio,1000,270 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data7 (worst LCM score),0.00109,ratio,0,5 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data7 (worst LCM score),0.00217,ratio,200,5 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data7 (worst LCM score),0.00314,ratio,500,5 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data7 (worst LCM score),0.00313,ratio,1000,5 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data7 (worst LCM score),0.00198,ratio,0,60 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data7 (worst LCM score),0.00649,ratio,200,60 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data7 (worst LCM score),0.0072,ratio,500,60 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data7 (worst LCM score),0.011,ratio,1000,60 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data7 (worst LCM score),0.00393,ratio,0,180 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data7 (worst LCM score),0.0201,ratio,200,180 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data7 (worst LCM score),0.0169,ratio,500,180 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data7 (worst LCM score),0.0258,ratio,1000,180 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data7 (worst LCM score),0.0065,ratio,0,270 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data7 (worst LCM score),0.0251,ratio,200,270 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data7 (worst LCM score),0.0263,ratio,500,270 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",RBER,Data7 (worst LCM score),0.0373,ratio,1000,270 min bake,85,data-pattern dependent,arXiv:2511.00075,Fig 8 p.7,approx (vector-digitised),"Data 2/3/5 與 1/4 相近, 未列"
+QLC,"3D QLC, 232 stacked layers, real chip",ECC line drawn in figure,,0.0232,ratio,,,,380 errors/2KB,arXiv:2511.00075,Fig 14,approx,"作者畫的門檻, 非解碼器實測能力"
+TLC,"3D TLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref1 total,0.67,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+TLC,"3D TLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref2 total,0.29,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+TLC,"3D TLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref3 total,0.26,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+TLC,"3D TLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref4 total,0.21,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+TLC,"3D TLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref5 total,0.38,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+TLC,"3D TLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref6 total,0.55,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+TLC,"3D TLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref7 total,0.78,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+TLC,"3D TLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref1 initial,0.15,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+TLC,"3D TLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref2 initial,0.1,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+TLC,"3D TLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref3 initial,0.12,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+TLC,"3D TLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref4 initial,0.11,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+TLC,"3D TLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref5 initial,0.12,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+TLC,"3D TLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref6 initial,0.07,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+TLC,"3D TLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref7 initial,0.07,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+TLC,"3D TLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref1 initial+endurance (cumulative),0.57,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+TLC,"3D TLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref2 initial+endurance (cumulative),0.25,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+TLC,"3D TLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref3 initial+endurance (cumulative),0.23,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+TLC,"3D TLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref4 initial+endurance (cumulative),0.18,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+TLC,"3D TLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref5 initial+endurance (cumulative),0.22,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+TLC,"3D TLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref6 initial+endurance (cumulative),0.14,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+TLC,"3D TLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref7 initial+endurance (cumulative),0.14,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref1 total,0.75,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref2 total,0.61,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref3 total,0.38,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref4 total,0.25,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref5 total,0.17,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref6 total,0.19,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref7 total,0.25,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref8 total,0.26,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref9 total,0.28,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref10 total,0.28,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref11 total,0.4,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref12 total,0.55,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref13 total,0.68,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref14 total,0.73,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref15 total,0.78,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref1 initial,0.14,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref2 initial,0.12,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref3 initial,0.08,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref4 initial,0.07,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref5 initial,0.05,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref6 initial,0.06,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref7 initial,0.07,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref8 initial,0.08,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref9 initial,0.07,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref10 initial,0.06,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref11 initial,0.05,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref12 initial,0.05,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref13 initial,0.04,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref14 initial,0.04,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref15 initial,0.02,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref1 initial+endurance (cumulative),0.62,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref2 initial+endurance (cumulative),0.51,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref3 initial+endurance (cumulative),0.31,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref4 initial+endurance (cumulative),0.22,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref5 initial+endurance (cumulative),0.16,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref6 initial+endurance (cumulative),0.17,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref7 initial+endurance (cumulative),0.2,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref8 initial+endurance (cumulative),0.21,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref9 initial+endurance (cumulative),0.2,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref10 initial+endurance (cumulative),0.17,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref11 initial+endurance (cumulative),0.13,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref12 initial+endurance (cumulative),0.1,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref13 initial+endurance (cumulative),0.08,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref14 initial+endurance (cumulative),0.08,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+QLC,"3D QLC, real chips (作者稱 160 顆)",error rate per read boundary,Vref15 initial+endurance (cumulative),0.06,"% (分母未明載, 推定 per cell)",圖未載,圖未載,bake 85C 13h = 1y@30C (方法段),,arXiv:2511.06249,Fig 3 p.3,approx (raster read),"preprint; PDF 內藏未完成標註, 慎用"
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,7,bits/1KiB (=8.54e-04),0,0 months (equivalent),85,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,15,bits/1KiB (=1.83e-03),0,3 months (equivalent),85,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,exact (text),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,20,bits/1KiB (=2.44e-03),0,6 months (equivalent),85,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,23,bits/1KiB (=2.81e-03),0,9 months (equivalent),85,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,26,bits/1KiB (=3.17e-03),0,12 months (equivalent),85,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,9,bits/1KiB (=1.10e-03),0,0 months (equivalent),55,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,17,bits/1KiB (=2.08e-03),0,3 months (equivalent),55,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,22,bits/1KiB (=2.69e-03),0,6 months (equivalent),55,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,25,bits/1KiB (=3.05e-03),0,9 months (equivalent),55,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,28,bits/1KiB (=3.42e-03),0,12 months (equivalent),55,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,10,bits/1KiB (=1.22e-03),0,0 months (equivalent),30,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,18,bits/1KiB (=2.20e-03),0,3 months (equivalent),30,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,25,bits/1KiB (=3.05e-03),0,6 months (equivalent),30,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,27,bits/1KiB (=3.30e-03),0,9 months (equivalent),30,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,30,bits/1KiB (=3.66e-03),0,12 months (equivalent),30,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,10,bits/1KiB (=1.22e-03),1000,0 months (equivalent),85,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,19,bits/1KiB (=2.32e-03),1000,3 months (equivalent),85,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,26,bits/1KiB (=3.17e-03),1000,6 months (equivalent),85,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,28,bits/1KiB (=3.42e-03),1000,9 months (equivalent),85,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,30,bits/1KiB (=3.66e-03),1000,12 months (equivalent),85,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,exact (text),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,13,bits/1KiB (=1.59e-03),1000,0 months (equivalent),55,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,21,bits/1KiB (=2.56e-03),1000,3 months (equivalent),55,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,29,bits/1KiB (=3.54e-03),1000,6 months (equivalent),55,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,31,bits/1KiB (=3.78e-03),1000,9 months (equivalent),55,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,33,bits/1KiB (=4.03e-03),1000,12 months (equivalent),55,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,15,bits/1KiB (=1.83e-03),1000,0 months (equivalent),30,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,22,bits/1KiB (=2.69e-03),1000,3 months (equivalent),30,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,30,bits/1KiB (=3.66e-03),1000,6 months (equivalent),30,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,32,bits/1KiB (=3.91e-03),1000,9 months (equivalent),30,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,35,bits/1KiB (=4.27e-03),1000,12 months (equivalent),30,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,15,bits/1KiB (=1.83e-03),2000,0 months (equivalent),85,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,25,bits/1KiB (=3.05e-03),2000,3 months (equivalent),85,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,31,bits/1KiB (=3.78e-03),2000,6 months (equivalent),85,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,33,bits/1KiB (=4.03e-03),2000,9 months (equivalent),85,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,35,bits/1KiB (=4.27e-03),2000,12 months (equivalent),85,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,exact (text),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,18,bits/1KiB (=2.20e-03),2000,0 months (equivalent),55,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,28,bits/1KiB (=3.42e-03),2000,3 months (equivalent),55,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,35,bits/1KiB (=4.27e-03),2000,6 months (equivalent),55,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,36,bits/1KiB (=4.39e-03),2000,9 months (equivalent),55,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,38,bits/1KiB (=4.64e-03),2000,12 months (equivalent),55,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,19,bits/1KiB (=2.32e-03),2000,0 months (equivalent),30,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,29,bits/1KiB (=3.54e-03),2000,3 months (equivalent),30,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,37,bits/1KiB (=4.52e-03),2000,6 months (equivalent),30,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,39,bits/1KiB (=4.76e-03),2000,9 months (equivalent),30,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",max errors per 1KiB (final retry step),M_ERR,40,bits/1KiB (=4.88e-03),2000,12 months (equivalent),30,near-optimal Vref; 是最大值不是平均,arXiv:2104.09611,Fig 7 p.7,approx (vector-digitised),
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",retry steps,average retry steps,4.5,steps,0,3 months,,,arXiv:2104.09611,arXiv:2012.12178 abstract,exact,
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",retry steps,average retry steps,19.9,steps,2000,1 year,,,arXiv:2104.09611,Sec. 3 / Fig 5,exact,
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",reads needing >=7 retry steps,,54.4,%,0,6 months,,,arXiv:2104.09611,Fig 5,exact,
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",latency,tR avg,90,us,,,,,arXiv:2104.09611,Table 1,exact,論文採用之參數
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",latency,tPRE,24,us,,,,,arXiv:2104.09611,Table 1,exact,論文採用之參數
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",latency,tEVAL,5,us,,,,,arXiv:2104.09611,Table 1,exact,論文採用之參數
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",latency,tDISCH,10,us,,,,,arXiv:2104.09611,Table 1,exact,論文採用之參數
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",latency,tDMA 16KiB @1Gb/s,16,us,,,,,arXiv:2104.09611,Table 1,exact,論文採用之參數
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",latency,tECC,20,us,,,,,arXiv:2104.09611,Table 1,exact,論文採用之參數
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",latency,tPROG,700,us,,,,,arXiv:2104.09611,Table 1,exact,論文採用之參數
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",latency,tBERS,5000,us,,,,,arXiv:2104.09611,Table 1,exact,論文採用之參數
+TLC,"3D TLC (相關論文為 48-layer), 160 chips",ECC capability assumption,,72,bits/1KiB (=8.79e-3),,,,,arXiv:2104.09611,Sec. 2,exact,假設值
+TLC,"3D TLC, 48-layer, 160 chips",max errors per 1KiB (avg over 120 blocks),baseline erase,16,bits/1KiB (=1.95e-03),0,1 year @30C equivalent,,,arXiv:2404.10355,Fig 13 p.11,approx,
+TLC,"3D TLC, 48-layer, 160 chips",max errors per 1KiB (avg over 120 blocks),baseline erase,27,bits/1KiB (=3.30e-03),1000,1 year @30C equivalent,,,arXiv:2404.10355,Fig 13 p.11,approx,
+TLC,"3D TLC, 48-layer, 160 chips",max errors per 1KiB (avg over 120 blocks),baseline erase,31,bits/1KiB (=3.78e-03),2000,1 year @30C equivalent,,,arXiv:2404.10355,Fig 13 p.11,approx,
+TLC,"3D TLC, 48-layer, 160 chips",max errors per 1KiB (avg over 120 blocks),baseline erase,38,bits/1KiB (=4.64e-03),3000,1 year @30C equivalent,,,arXiv:2404.10355,Fig 13 p.11,approx,
+TLC,"3D TLC, 48-layer, 160 chips",max errors per 1KiB (avg over 120 blocks),baseline erase,43,bits/1KiB (=5.25e-03),4000,1 year @30C equivalent,,,arXiv:2404.10355,Fig 13 p.11,approx,
+TLC,"3D TLC, 48-layer, 160 chips",max errors per 1KiB (avg over 120 blocks),baseline erase,58,bits/1KiB (=7.08e-03),5000,1 year @30C equivalent,,,arXiv:2404.10355,Fig 13 p.11,approx,
+TLC,"3D TLC, 48-layer, 160 chips",RBER requirement,,63,bits/1KiB (=7.69e-3),,,,,arXiv:2404.10355,text,exact,
+TLC,3D TLC,latency (simulated config),tR,40,us,,,,,arXiv:2404.10355,Table 2,exact,
+TLC,3D TLC,latency (simulated config),tR,45,us,,,,,arXiv:2511.06249,Table I,exact,
+QLC,3D QLC,latency (simulated config),tR,110,us,,,,,arXiv:2511.06249,Table I,exact,
+TLC,survey,latency,read,66-170,us,,,,,arXiv:2507.10573,text,exact,
+QLC,survey,latency,read,120-200,us,,,,,arXiv:2507.10573,text,exact,
+QLC,survey,latency,program,2000-3000,us,,,,,arXiv:2507.10573,text,exact,
+TLC,simulator config,latency,read,66,us,,,,,arXiv:2508.19530,Table IV,exact,
+QLC,simulator config,latency,read,140,us,,,,,arXiv:2508.19530,Table IV,exact,
+TLC,simulator default,latency,read (all page types),75,us,,,,,github CMU-SAFARI/MQSim,Flash_Parameter_Set.cpp,exact,MQSim 未找到 RBER 模型
+TLC,simulator config,latency,tsense,40,us,,,,,arXiv:2511.03944,Table I,exact,
+MLC-mode,48-layer 3D TLC 晶片以 MLC-mode 寫入,RBER,randomised data,0.001,ratio,0,0 months,,,arXiv:2209.05566,Fig 8(b) p.7,approx,不是 TLC
+MLC-mode,48-layer 3D TLC 晶片以 MLC-mode 寫入,RBER,randomised data,0.002,ratio,0,12 months,,,arXiv:2209.05566,Fig 8(b) p.7,approx,不是 TLC
+MLC-mode,48-layer 3D TLC 晶片以 MLC-mode 寫入,RBER,randomised data,0.0014,ratio,2000,0 months,,,arXiv:2209.05566,Fig 8(b) p.7,approx,不是 TLC
+MLC-mode,48-layer 3D TLC 晶片以 MLC-mode 寫入,RBER,randomised data,0.0027,ratio,2000,12 months,,,arXiv:2209.05566,Fig 8(b) p.7,approx,不是 TLC
+MLC-mode,48-layer 3D TLC 晶片以 MLC-mode 寫入,RBER,randomised data,0.003,ratio,10000,0 months,,,arXiv:2209.05566,Fig 8(b) p.7,approx,不是 TLC
+MLC-mode,48-layer 3D TLC 晶片以 MLC-mode 寫入,RBER,randomised data,0.0052,ratio,10000,12 months,,,arXiv:2209.05566,Fig 8(b) p.7,approx,不是 TLC
+MLC,"3D MLC charge-trap, 30-40 layers","RBER ratio, worst/first layer",MSB page,21,x,10000,,,,arXiv:1807.05140,Fig 5,exact (text),不是 TLC/QLC
+MLC,"3D MLC charge-trap, 30-40 layers",retention RBER growth,within ~3 h,10,x,10000,~1e4 s,room,,arXiv:1807.05140,text,exact (text),不是 TLC/QLC
