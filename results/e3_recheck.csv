@@ -1,0 +1,5 @@
+check,code,channel,rber,amp,seed,frames,ferr,tool
+C4_floor,C4,BSC,0.005,7,90210,18323456,18,e3 mc
+C4_floor_amp5,C4,BSC,0.005,5,90211,17807360,0,e3 mc
+C4orth_floor,C4-orth,BSC,0.005,7,90212,14891008,31,e3 mc
+F1_frozen,F1,BSC,0.003,4,777,6000000,86,sim/ldpcsim
