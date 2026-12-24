@@ -1,0 +1,8 @@
+# original simulator vs copy (C4, BSC 0.0075; C4, tlc_CSB_t10_r3 0.0150)
+{"tag":"","rber":0.0075,"frames":3000,"ferr":12,"fer":0.004,"ber":2.848e-05,"undetected":0,"avgit":6.599,"it999":20,"mi":0.936279,"rate":0.89041,"na_f
+{"tag":"","rber":0.015,"frames":3000,"ferr":140,"fer":0.04667,"ber":0.0003689,"undetected":0,"avgit":9.692,"it999":20,"mi":0.925387,"rate":0.89041,"na
+{"tag":"","rber":0.0075,"frames":3000,"ferr":12,"fer":0.004,"ber":2.848e-05,"undetected":0,"avgit":6.599,"it999":20,"mi":0.936279,"rate":0.89041,"na_f
+{"tag":"","rber":0.015,"frames":3000,"ferr":140,"fer":0.04667,"ber":0.0003689,"undetected":0,"avgit":9.692,"it999":20,"mi":0.925387,"rate":0.89041,"na
+# C4-orth: plain layered decoder vs pipeline model with T=20 D=4 (must be identical)
+{"tag":"","rber":0.0078,"frames":3000,"ferr":57,"fer":0.019,"ber":0.0001193,"undetected":0,"avgit":8.018,"it999":20,"mi":0.934173,"rate":0.89049,"na_f
+{"tag":"","rber":0.0078,"frames":3000,"ferr":57,"fer":0.019,"ber":0.0001193,"undetected":0,"avgit":8.018,"it999":20,"mi":0.934173,"rate":0.89049,"na_f

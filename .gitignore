@@ -2,3 +2,12 @@ sim/ldpcsim
 sim/channels/*.dmc
 __pycache__/
 *.pdf
+# compiled experiment binaries
+experiments/*/ldpcsim_*
+!experiments/*/ldpcsim_*.cpp
+experiments/e2-orthogonal-code/construct
+experiments/e2-orthogonal-code/schedule
+experiments/e2-orthogonal-code/dmc/
+experiments/e1-fast-bf/fastbf
+experiments/e3-error-floor/e3
+experiments/e3-error-floor/enumts

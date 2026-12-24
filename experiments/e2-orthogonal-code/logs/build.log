@@ -1,0 +1,22 @@
+masks allowed 82 used 68 maxrep 4 | disjoint pairs 40 | rowwt 36..37 | mask rank 13 | E6rand 881
+{"out":"codes/cand/T20_1.txt","T":20,"D":4,"seed":1,"masks":82,"used":68,"maxrep":4,"disjoint":40,"rowwt":[36,37],"maskrank":13,"placed":146,"girth8":1,"iters":2458,"sec":0.6}
+masks allowed 256 used 146 maxrep 1 | disjoint pairs 24 | rowwt 36..37 | mask rank 13 | E6rand 749
+{"out":"codes/cand/T28_1.txt","T":28,"D":4,"seed":1,"masks":256,"used":146,"maxrep":1,"disjoint":24,"rowwt":[36,37],"maskrank":13,"placed":146,"girth8":1,"iters":9,"sec":0.2}
+masks allowed 82 used 67 maxrep 4 | disjoint pairs 40 | rowwt 36..37 | mask rank 13 | E6rand 865
+{"out":"codes/cand/T20_2.txt","T":20,"D":4,"seed":2,"masks":82,"used":67,"maxrep":4,"disjoint":40,"rowwt":[36,37],"maskrank":13,"placed":146,"girth8":1,"iters":1875,"sec":0.5}
+masks allowed 256 used 146 maxrep 1 | disjoint pairs 24 | rowwt 36..37 | mask rank 13 | E6rand 750
+{"out":"codes/cand/T28_2.txt","T":28,"D":4,"seed":2,"masks":256,"used":146,"maxrep":1,"disjoint":24,"rowwt":[36,37],"maskrank":13,"placed":146,"girth8":1,"iters":3,"sec":0.2}
+masks allowed 82 used 68 maxrep 4 | disjoint pairs 40 | rowwt 36..37 | mask rank 13 | E6rand 875
+{"out":"codes/cand/T20_3.txt","T":20,"D":4,"seed":3,"masks":82,"used":68,"maxrep":4,"disjoint":40,"rowwt":[36,37],"maskrank":13,"placed":146,"girth8":1,"iters":15323,"sec":1.1}
+masks allowed 256 used 146 maxrep 1 | disjoint pairs 24 | rowwt 36..37 | mask rank 13 | E6rand 748
+{"out":"codes/cand/T28_3.txt","T":28,"D":4,"seed":3,"masks":256,"used":146,"maxrep":1,"disjoint":24,"rowwt":[36,37],"maskrank":13,"placed":146,"girth8":1,"iters":1,"sec":0.2}
+masks allowed 140 used 140 maxrep 2 | disjoint pairs 32 | rowwt 36..37 | mask rank 15 | E6rand 787
+{"out":"codes/cand/T22_1.txt","T":22,"D":4,"seed":1,"masks":140,"used":140,"maxrep":2,"disjoint":32,"rowwt":[36,37],"maskrank":15,"placed":146,"girth8":1,"iters":14,"sec":0.2}
+masks allowed 1157 used 292 maxrep 1 | disjoint pairs 166 | rowwt 36..37 | mask rank 31 | E6rand 1536
+{"out":"codes/cand/Z128_T20_1.txt","T":20,"D":4,"seed":1,"masks":1157,"used":292,"maxrep":1,"disjoint":166,"rowwt":[36,37],"maskrank":31,"placed":292,"girth8":1,"iters":585,"sec":0.5}
+masks allowed 16 used 16 maxrep 5 | disjoint pairs 4 | rowwt 36..37 | mask rank 5 | E6rand 380
+{"out":"codes/cand/Z512_T20_1.txt","T":20,"D":4,"seed":1,"masks":16,"used":16,"maxrep":5,"disjoint":4,"rowwt":[36,37],"maskrank":5,"placed":73,"girth8":1,"iters":1,"sec":0.1}
+masks allowed 82 used 66 maxrep 4 | disjoint pairs 40 | rowwt 36..36 | mask rank 13 | E6rand 834
+{"out":"codes/cand/n144_T20_1.txt","T":20,"D":4,"seed":1,"masks":82,"used":66,"maxrep":4,"disjoint":40,"rowwt":[36,36],"maskrank":13,"placed":144,"girth8":1,"iters":2492,"sec":0.3}
+masks allowed 256 used 144 maxrep 1 | disjoint pairs 24 | rowwt 36..36 | mask rank 13 | E6rand 729
+{"out":"codes/cand/n144_T28_1.txt","T":28,"D":4,"seed":1,"masks":256,"used":144,"maxrep":1,"disjoint":24,"rowwt":[36,36],"maskrank":13,"placed":144,"girth8":1,"iters":1,"sec":0.2}
