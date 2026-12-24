@@ -4,7 +4,9 @@
 
 - `research/`：主題報告
 - `sim/`：模擬器、碼、合成的 TLC/QLC 通道
-- `results/`：實驗結果
+- `experiments/`：三個實驗的報告、程式與資料
+- `papers/`：文獻清單、查核與 NAND 參考資料
+- `results/`：交叉驗證資料
 
 ```bash
 cd sim

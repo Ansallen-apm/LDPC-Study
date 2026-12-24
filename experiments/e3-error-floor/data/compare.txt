@@ -1,0 +1,21 @@
+C4 amp5 BSC 0.0050                 IS 1.204e-11 [1.115e-11,1.292e-11] | MC 0/2e+07 = 0.000e+00 [0.000e+00,1.844e-07] ratio nan selfCI overlap
+C4 amp6 BSC 0.0050                 IS 1.705e-08 [-9.655e-09,4.375e-08]
+C4 amp7 BSC 0.0020                 IS 1.025e-08 [1.007e-08,1.042e-08]
+C4 amp7 BSC 0.0030                 IS 7.833e-08 [7.692e-08,7.974e-08]
+C4 amp7 BSC 0.0040                 IS 3.315e-07 [3.252e-07,3.377e-07]
+C4 amp7 BSC 0.0050                 IS 1.025e-06 [9.501e-07,1.099e-06] | MC 29/3e+07 = 9.667e-07 [6.474e-07,1.388e-06] ratio 1.06 selfCI overlap | W-based SE 6.1% (self 3.7%) overlap
+C4 amp7 qlc_b0_t10_r3 0.0080       IS 2.084e-09 [1.934e-09,2.235e-09]
+C4 amp7 qlc_b0_t10_r3 0.0100       IS 7.187e-09 [6.659e-09,7.716e-09]
+C4 amp7 tlc_MSB_t10_r3 0.0080      IS 2.499e-09 [2.287e-09,2.710e-09]
+C4 amp7 tlc_MSB_t10_r3 0.0100      IS 8.243e-09 [7.580e-09,8.905e-09]
+C4 amp7 tlc_MSB_t10_r3 0.0120      IS 2.257e-08 [2.087e-08,2.428e-08]
+C4-orth (E2) amp7 BSC 0.0030       IS 1.102e-07 [1.085e-07,1.118e-07]
+C4-orth (E2) amp7 BSC 0.0050       IS 1.359e-06 [1.336e-06,1.382e-06] | MC 28/2e+07 = 1.400e-06 [9.303e-07,2.023e-06] ratio 0.97 selfCI overlap | W-based SE 2.1% (self 0.8%) overlap
+F1 amp4 BSC 0.0012                 IS 2.943e-07 [2.742e-07,3.143e-07] | MC 100/4e+08 = 2.500e-07 [2.034e-07,3.041e-07] ratio 1.18 selfCI overlap | W-based SE 5.5% (self 3.5%) overlap
+F1 amp4 BSC 0.0015                 IS 7.297e-07 [7.094e-07,7.500e-07] | MC 104/1.6e+08 = 6.500e-07 [5.311e-07,7.876e-07] ratio 1.12 selfCI overlap | W-based SE 12.4% (self 1.4%) overlap
+F1 amp4 BSC 0.0020                 IS 2.533e-06 [2.440e-06,2.627e-06] | MC 143/5e+07 = 2.860e-06 [2.410e-06,3.369e-06] ratio 0.89 selfCI overlap | W-based SE 3.7% (self 1.9%) overlap
+F1 amp4 BSC 0.0030                 IS 1.583e-05 [1.522e-05,1.644e-05] | MC 669/3.76e+07 = 1.778e-05 [1.646e-05,1.918e-05] ratio 0.89 selfCI NO overlap | W-based SE 5.0% (self 2.0%) overlap
+F1 amp5 qlc_b0_t10_r3 0.0050       IS 1.569e-06 [1.520e-06,1.619e-06] | MC 97/5e+07 = 1.940e-06 [1.573e-06,2.367e-06] ratio 0.81 selfCI overlap | W-based SE 8.1% (self 1.6%) overlap
+F1 amp5 qlc_b0_t10_r3 0.0060       IS 4.645e-06 [4.172e-06,5.118e-06] | MC 157/3e+07 = 5.233e-06 [4.447e-06,6.119e-06] ratio 0.89 selfCI overlap | W-based SE 12.3% (self 5.2%) overlap
+F1 amp5 tlc_MSB_t10_r3 0.0050      IS 1.690e-06 [1.622e-06,1.758e-06] | MC 81/5e+07 = 1.620e-06 [1.287e-06,2.014e-06] ratio 1.04 selfCI overlap | W-based SE 4.1% (self 2.1%) overlap
+F1 amp5 tlc_MSB_t10_r3 0.0060      IS 4.992e-06 [4.218e-06,5.765e-06] | MC 123/3e+07 = 4.100e-06 [3.408e-06,4.892e-06] ratio 1.22 selfCI overlap | W-based SE 10.5% (self 7.9%) overlap

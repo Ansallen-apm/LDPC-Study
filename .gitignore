@@ -11,3 +11,10 @@ experiments/e2-orthogonal-code/dmc/
 experiments/e1-fast-bf/fastbf
 experiments/e3-error-floor/e3
 experiments/e3-error-floor/enumts
+experiments/e3-error-floor/e3_*
+# unpacked by e3 build.sh, or bulky per-run dumps
+experiments/e3-error-floor/data/*_ts.txt
+experiments/e3-error-floor/data/*_crit.txt
+experiments/e3-error-floor/data/*_pilot*.txt
+experiments/e3-error-floor/data/*_w*.txt
+experiments/e3-error-floor/data/is*.txt

@@ -1,0 +1,12 @@
+{"tag":"tlc_MSB_is","rber":0.006,"seed":301,"samples":300000,"fails":37751,"fer":5.426e-06,"se":7.82e-07,"rel":0.144,"floor_fer":5.426e-06,"floor_se":7.82e-07,"big_fails":0,"maxshare":0.1425,"ess":48.1,"meanw":0.997,"sets":215164,"sec":543}
+{"tag":"tlc_MSB_is","rber":0.006,"seed":302,"samples":300000,"fails":37525,"fer":4.557e-06,"se":1.15e-07,"rel":0.025,"floor_fer":4.557e-06,"floor_se":1.15e-07,"big_fails":0,"maxshare":0.0107,"ess":1556.0,"meanw":0.983,"sets":215164,"sec":519}
+{"tag":"tlc_MSB_mc","rber":0.006,"seed":101,"frames":30000000,"ferr":123,"fer":4.1e-06,"undetected":0,"big":0,"avgit":2.198,"sec":361.1,"kfps":83.1}
+{"tag":"qlc_b0_is","rber":0.006,"seed":301,"samples":300000,"fails":37575,"fer":4.411e-06,"se":9.84e-08,"rel":0.022,"floor_fer":4.411e-06,"floor_se":9.84e-08,"big_fails":0,"maxshare":0.0073,"ess":1997.9,"meanw":0.983,"sets":215164,"sec":501}
+{"tag":"qlc_b0_is","rber":0.006,"seed":302,"samples":300000,"fails":37538,"fer":4.879e-06,"se":4.73e-07,"rel":0.097,"floor_fer":4.879e-06,"floor_se":4.73e-07,"big_fails":0,"maxshare":0.0949,"ess":106.4,"meanw":1.012,"sets":215164,"sec":462}
+{"tag":"qlc_b0_mc","rber":0.006,"seed":101,"frames":30000000,"ferr":157,"fer":5.233e-06,"undetected":0,"big":0,"avgit":2.186,"sec":340.0,"kfps":88.2}
+{"tag":"tlc_MSB_is","rber":0.00499999,"seed":301,"samples":300000,"fails":37365,"fer":1.659e-06,"se":4.79e-08,"rel":0.029,"floor_fer":1.659e-06,"floor_se":4.79e-08,"big_fails":0,"maxshare":0.0171,"ess":1194.0,"meanw":1.025,"sets":215164,"sec":450}
+{"tag":"tlc_MSB_is","rber":0.00499999,"seed":302,"samples":300000,"fails":37540,"fer":1.721e-06,"se":4.97e-08,"rel":0.029,"floor_fer":1.721e-06,"floor_se":4.97e-08,"big_fails":0,"maxshare":0.0194,"ess":1193.1,"meanw":0.997,"sets":215164,"sec":459}
+{"tag":"tlc_MSB_mc","rber":0.00499999,"seed":101,"frames":50000000,"ferr":81,"fer":1.62e-06,"undetected":0,"big":0,"avgit":2.013,"sec":511.7,"kfps":97.7}
+{"tag":"qlc_b0_is","rber":0.00500002,"seed":301,"samples":300000,"fails":37188,"fer":1.59e-06,"se":3.94e-08,"rel":0.025,"floor_fer":1.59e-06,"floor_se":3.94e-08,"big_fails":0,"maxshare":0.0150,"ess":1618.0,"meanw":0.985,"sets":215164,"sec":437}
+{"tag":"qlc_b0_is","rber":0.00500002,"seed":302,"samples":300000,"fails":37476,"fer":1.549e-06,"se":3.17e-08,"rel":0.020,"floor_fer":1.549e-06,"floor_se":3.17e-08,"big_fails":0,"maxshare":0.0080,"ess":2374.3,"meanw":0.981,"sets":215164,"sec":461}
+{"tag":"qlc_b0_mc","rber":0.00500002,"seed":101,"frames":50000000,"ferr":97,"fer":1.94e-06,"undetected":0,"big":0,"avgit":2.004,"sec":507.8,"kfps":98.5}

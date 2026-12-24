@@ -1,0 +1,5 @@
+{"tag":"orth_is","rber":0.005,"seed":301,"samples":300000,"fails":49701,"fer":1.363e-06,"se":1.69e-08,"rel":0.012,"floor_fer":1.363e-06,"floor_se":1.69e-08,"big_fails":0,"maxshare":0.0007,"ess":6398.5,"meanw":1.004,"sets":78830,"sec":141}
+{"tag":"orth_is","rber":0.005,"seed":302,"samples":300000,"fails":49600,"fer":1.355e-06,"se":1.68e-08,"rel":0.012,"floor_fer":1.355e-06,"floor_se":1.68e-08,"big_fails":0,"maxshare":0.0007,"ess":6336.1,"meanw":0.974,"sets":78830,"sec":142}
+{"tag":"orth_is","rber":0.003,"seed":301,"samples":300000,"fails":53618,"fer":1.1e-07,"se":1.24e-09,"rel":0.011,"floor_fer":1.1e-07,"floor_se":1.24e-09,"big_fails":0,"maxshare":0.0007,"ess":7714.6,"meanw":1.013,"sets":78830,"sec":119}
+{"tag":"orth_is","rber":0.003,"seed":302,"samples":300000,"fails":53665,"fer":1.103e-07,"se":1.23e-09,"rel":0.011,"floor_fer":1.103e-07,"floor_se":1.23e-09,"big_fails":0,"maxshare":0.0007,"ess":7772.4,"meanw":0.990,"sets":78830,"sec":115}
+{"tag":"orth_mc","rber":0.005,"seed":101,"frames":20000000,"ferr":28,"fer":1.4e-06,"undetected":0,"big":0,"avgit":3.416,"sec":1184.1,"kfps":16.9}

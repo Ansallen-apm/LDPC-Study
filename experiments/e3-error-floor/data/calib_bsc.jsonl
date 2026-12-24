@@ -1,0 +1,13 @@
+{"tag":"bsc_is","rber":0.003,"seed":201,"samples":18944,"fails":3997,"fer":1.747e-05,"se":2.53e-06,"rel":0.145,"floor_fer":1.747e-05,"floor_se":2.53e-06,"big_fails":0,"maxshare":0.1380,"ess":47.6,"meanw":1.016,"sets":215164,"sec":60}
+{"tag":"bsc_is","rber":0.003,"seed":202,"samples":15360,"fails":3273,"fer":1.493e-05,"se":5.7e-07,"rel":0.038,"floor_fer":1.493e-05,"floor_se":5.7e-07,"big_fails":0,"maxshare":0.0120,"ess":655.8,"meanw":1.003,"sets":215164,"sec":60}
+{"tag":"bsc_is","rber":0.002,"seed":201,"samples":25344,"fails":5343,"fer":2.426e-06,"se":6.98e-08,"rel":0.029,"floor_fer":2.426e-06,"floor_se":6.98e-08,"big_fails":0,"maxshare":0.0052,"ess":1152.6,"meanw":0.998,"sets":215164,"sec":61}
+{"tag":"bsc_is","rber":0.002,"seed":202,"samples":19968,"fails":4247,"fer":4.556e-06,"se":1.93e-06,"rel":0.425,"floor_fer":4.556e-06,"floor_se":1.93e-06,"big_fails":0,"maxshare":0.4243,"ess":5.5,"meanw":1.040,"sets":215164,"sec":60}
+{"tag":"bsc_is","rber":0.0015,"seed":201,"samples":25088,"fails":5211,"fer":7.231e-07,"se":2.19e-08,"rel":0.030,"floor_fer":7.231e-07,"floor_se":2.19e-08,"big_fails":0,"maxshare":0.0069,"ess":1043.8,"meanw":0.951,"sets":215164,"sec":60}
+{"tag":"bsc_is","rber":0.0015,"seed":202,"samples":26112,"fails":5544,"fer":7.561e-07,"se":2.68e-08,"rel":0.035,"floor_fer":7.561e-07,"floor_se":2.68e-08,"big_fails":0,"maxshare":0.0198,"ess":772.1,"meanw":0.977,"sets":215164,"sec":60}
+{"tag":"bsc_is","rber":0.0012,"seed":201,"samples":37376,"fails":7815,"fer":2.772e-07,"se":7.06e-09,"rel":0.025,"floor_fer":2.772e-07,"floor_se":7.06e-09,"big_fails":0,"maxshare":0.0049,"ess":1481.2,"meanw":0.987,"sets":215164,"sec":60}
+{"tag":"bsc_is","rber":0.0012,"seed":202,"samples":29184,"fails":6030,"fer":2.8e-07,"se":7.99e-09,"rel":0.029,"floor_fer":2.8e-07,"floor_se":7.99e-09,"big_fails":0,"maxshare":0.0089,"ess":1178.4,"meanw":0.847,"sets":215164,"sec":60}
+{"tag":"bsc_mc","rber":0.003,"seed":101,"frames":7619356,"ferr":150,"fer":1.969e-05,"undetected":0,"big":0,"avgit":2.467,"sec":99.0,"kfps":76.9}
+{"tag":"bsc_mc","rber":0.002,"seed":101,"frames":50000000,"ferr":143,"fer":2.86e-06,"undetected":0,"big":0,"avgit":1.984,"sec":511.6,"kfps":97.7}
+{"tag":"bsc_mc","rber":0.0015,"seed":101,"frames":160000000,"ferr":104,"fer":6.5e-07,"undetected":0,"big":0,"avgit":1.730,"sec":3029.5,"kfps":52.8}
+{"tag":"bsc_mc","rber":0.0012,"seed":101,"frames":400000000,"ferr":100,"fer":2.5e-07,"undetected":0,"big":0,"avgit":1.530,"sec":2604.2,"kfps":153.6}
+{"tag":"bsc_mc","rber":0.003,"seed":102,"frames":30000000,"ferr":519,"fer":1.73e-05,"undetected":0,"big":7,"avgit":2.467,"sec":491.1,"kfps":61.1}
