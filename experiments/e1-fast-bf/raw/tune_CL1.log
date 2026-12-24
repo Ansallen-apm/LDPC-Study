@@ -1,0 +1,10 @@
+start cost 8.2078 fail 0.0067
+18 cost 8.0989 fail 0.0067
+47 cost 8.0939 fail 0.0067
+231 cost 8.0725 fail 0.0067
+400 resample cost 8.1580 fail 0.0100
+424 cost 8.1423 fail 0.0092
+552 cost 8.1231 fail 0.0075
+717 cost 8.1158 fail 0.0075
+800 resample cost 8.0874 fail 0.0092
+807 cost 8.0727 fail 0.0083
