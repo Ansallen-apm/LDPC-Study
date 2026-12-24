@@ -1,0 +1,4 @@
+sim/ldpcsim
+sim/channels/*.dmc
+__pycache__/
+*.pdf

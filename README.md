@@ -1,0 +1,17 @@
+# LDPC-Study
+
+以 TLC/QLC NAND 為目標的 LDPC 解碼硬體研究。從 [00-overview.md](00-overview.md) 開始看。
+
+- `research/`：主題報告
+- `sim/`：模擬器、碼、合成的 TLC/QLC 通道
+- `results/`：實驗結果
+
+```bash
+cd sim
+g++ -O3 -march=native -ffast-math -std=c++17 -pthread -o ldpcsim ldpcsim.cpp
+python3 channels.py          # 需要 numpy、scipy
+./ldpcsim sim --code codes/C4.txt --chan file --dmc channels/tlc_CSB_g_r3_0.0160.dmc \
+  --dec nms --qm 4 --qp 6 --amp 7 --iters 20
+```
+
+通道是合成模型，不是任何元件的量測資料。
