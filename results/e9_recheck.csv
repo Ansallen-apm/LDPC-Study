@@ -7,3 +7,10 @@ rtl,p4,0.0112,777001,40,7,0,7,fresh build
 rtl,p4f4,0.0112,777002,40,9,0,9,fresh build
 fer,P20 u8,0.01036,888001,6000,53,,53,FER 0.0088; expected about 1e-2
 fer,C4 u8,0.00783,888002,6000,59,,59,FER 0.0098; expected about 1e-2
+cl2_escalation,P20 CL2 pc8 cap20,0.006,see note,150000,4,,,avg_iter 5.900; seeds 666002-666006
+cl2_escalation,P20 CL2 pc8 cap20,0.004,see note,150000,1,,,avg_iter 3.708; seeds 666002-666006
+cl2_escalation,P20 CL2 pc8 cap20,0.008,see note,10000,1586,,,avg_iter 13.954; seeds 666002-666006
+cl2_escalation,P20 CL2 pc8 cap20,0.002,see note,150000,0,,,avg_iter 2.515; seeds 666002-666006
+cl2_escalation,P20 CL2 pc4 cap15,0.006,see note,60000,2,,,avg_iter 5.825; seeds 666002-666006
+count58,P20,,,,483,,,matches E9a
+count58,P22,,,,124,,,matches E9a

@@ -8,3 +8,4 @@
 - 14:35 fw analysis (P(fail|w), scripts/fwfer.py) validated: 3/3 PREREG checks OK after infill (2nd table had P20 OUT). Waterfall-only RBER at 3.3e-11: C4 0.585, P18 0.698, P20 0.811 %. P22, P15 low-w points still in jobs.txt.
 - ~15:10 container died. Lost: P20 a7 0.6% seed 9111 (partial 4/1.26e7, discarded, rerun in full), P15 fw w=280..268. 16:04 requeued both plus P20 u8 0.8%, P22 u8 0.88%, P20 tlc u8, P15 u8. Dropped: P22 a7 0.8%.
 - fresh-seed confirmation of P20 and P22 (seed 9901) complete and OK. Report: scripts/{summ,tables,rows,fwfer,theory}.py give every table.
+- 17:30 DONE. All jobs finished, workers stopped; REPORT.md, dse_rows.csv, HANDOFF.md final.
