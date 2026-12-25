@@ -1,0 +1,10 @@
+SPECK C4-orth seed 777402 frames 10000000 rate_z 0.84 | lag fixed 0.4757 centred 0.7119 max_z 3.07 | gap fixed 0.5894 centred 0.5894
+SPECK C4-orth seed 777303 frames 10000000 rate_z -2.53 | lag fixed 0.0001 centred 0.0762 max_z -3.29 | gap fixed 0.0521 centred 0.0811
+SPECK P20 seed 777401 frames 10000000 rate_z 3.16 | lag fixed 0.0000 centred 0.1981 max_z -3.79 | gap fixed 0.8921 centred 0.9531
+SPECK P20 seed 777302 frames 10000000 rate_z -1.34 | lag fixed 0.1781 centred 0.7142 max_z 3.44 | gap fixed 0.0026 centred 0.0031
+SPECK C4-orth seed 777404 frames 10000000 rate_z 0.47 | lag fixed 0.3367 centred 0.3840 max_z -3.48 | gap fixed 0.1495 centred 0.1450
+CONTROL C4-orth seed 777412 frames 10000000 rate_z 0.45 | lag fixed 0.9810 centred 0.9792 max_z 3.14 | gap fixed 0.2707 centred 0.2635
+SPECK P20 seed 777403 frames 10000000 rate_z -1.26 | lag fixed 0.6916 centred 0.8389 max_z 3.18 | gap fixed 0.2155 centred 0.2321
+CONTROL P20 seed 777411 frames 10000000 rate_z -1.23 | lag fixed 0.0333 centred 0.1631 max_z -3.37 | gap fixed 0.9426 centred 0.9522
+CONTROL C4-orth seed 777413 frames 10000000 rate_z 0.67 | lag fixed 0.3609 centred 0.5353 max_z 4.04 | gap fixed 0.8348 centred 0.8359
+CONTROL P20 seed 777414 frames 10000000 rate_z -0.57 | lag fixed 0.1665 centred 0.2892 max_z -3.47 | gap fixed 0.7799 centred 0.7833

@@ -7,3 +7,6 @@ fer_vs_ldpcsim,P20 RBER 0.0102,777211 / 777212,400000 each,1824 failures,1795 fa
 replay,P20 RBER 0.0102,777201,487 failures,0 mismatch,0 mismatch,pass,no stuck-small
 slots_per_frame,M1 / S1 / M2 / S2,777203-777206,100000 each,89.34 / 104.11 / 67.77 / 74.20,89.34 / 104.2 / 67.78 / 74.19,pass,input of the time estimate
 decision_rule,PREREG thresholds,,,3.256e-11 / 3.23e-11 / 3.571e-11; false pass 8.9%,3.26e-11 / 3.23e-11 / 3.57e-11; <=10%,pass,own Poisson code
+generator_gentest,P20 / P20 / C4-orth,777301-777303,1e7 each,C4-orth lag p<0.0005; P20 gap p=0.002,,flagged,lag test uses a fixed expectation so an overall rate deviation (z=-2.52) inflates it; followed up below
+generator_followup,P20 / C4-orth fresh seeds,777401-777404,1e7 each,lag p centred on observed rate and gap p all >=0.145,>=0.00125 (fixed before run),pass,"777303 lag p becomes 0.076 when centred; 777302 gap p stays 0.003 and did not recur; one seed had rate z=3.16"
+generator_rate,P20 48 fresh seeds,777501-777548,2e6 each,sum z^2 = 46.9 on 48 (p=0.96); mean z p=0.49,both >=0.01 (fixed before run),pass,follow-up to the z=3.16 above

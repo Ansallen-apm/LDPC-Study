@@ -1,6 +1,6 @@
 # LDPC 解碼硬體研究：總覽
 
-日期：2026-12-25｜狀態：E1–E9 完成，E10（FPGA 驗證準備）進行中；`u8` 的 floor 驗證到約 1e-8；已有單元級 RTL，尚未做佈局繞線｜細節見 `experiments/`、`papers/`、`research/`
+日期：2026-12-25｜狀態：E1–E10 完成，FPGA 測試系統等實體板子；`u8` 的 floor 驗證到約 1e-8；已有單元級 RTL，尚未做佈局繞線｜細節見 `experiments/`、`papers/`、`research/`
 
 ## 1. 目前的答案
 
@@ -8,7 +8,7 @@
 
 1. **解碼器改用 `u8`，取代原基準。** 位寬不變，只把 check node 輸出改成非均勻表。可容忍 RBER 高約 2%，且直接模擬沒有再看到 floor。
 2. **原基準（振幅 7、×12/16）不能用，換碼也救不了。** 硬讀取 RBER 0.5% 的 FER 約 1e-6；同規格下重新搜尋碼只改善約三分之一。
-3. **`u8` 尚未證明達標。** BSC 0.55% 直接模擬零失敗：C4 0/2.98e8（FER 95% 上限 1.005e-8），C4-orth 0/1.53e8（1.96e-8），見 `results/u8_floor_recheck.csv`。1e-8 判準嚴格說仍未通過（C4 差約 0.5% frames）；3.3e-11 要靠 FPGA。
+3. **`u8` 尚未證明達標。** BSC 0.55% 直接模擬零失敗：C4 0/2.98e8（FER 95% 上限 1.005e-8），C4-orth 0/1.53e8（1.96e-8），見 `results/u8_floor_recheck.csv`。1e-8 判準嚴格說仍未通過（C4 差約 0.5% frames）；3.3e-11 要靠 FPGA；測試系統已備妥（[E10](experiments/e10-fpga-floor/REPORT.md)），VU9P 級的板子跑 P20 主判定點估計約 22 小時（150 MHz 為假設，未做 P&R）。
 4. **能耗上 CL2 第一級值得採用。** E9b 把同樣的省電做法也用在 min-sum 後，對最省電的 min-sum（C4-orth、每層 4 cycles）每 frame 估計省 85–89%（A/B 0.135／0.110／0.147，RBER 0.2／0.4／0.6%）；不利假設全部疊加仍省 66–73%。先前的 91–94% 偏向 CL2，已被取代。
 5. **正交分層的 C4-orth 沒有可測的 waterfall 損失**，但吞吐量優勢比預期小，舊解碼器的 floor 也較高。
 6. **選型：省電與吞吐量都用 P20（碼率 0.867）**，見 [E9c](experiments/e9c-selection/REPORT.md)。比 C4 多 2.7% cells，可容忍 RBER 高約 32%（硬讀取）與 27%（3 次讀取）。省電：1 顆 min-sum＋1 顆 CL2，0.46 mm²、0.4% 時 40 GB/s、0.37 pJ/bit [模型]。吞吐量：1＋6 顆，1.34 mm²、241 GB/s [模型]。spare 放不下就用 C4-orth。
@@ -29,6 +29,7 @@
 | [E8 CL2 初始 syndrome](experiments/e8-cl2-init/REPORT.md) | `bf_d`：初始 pass 12.75→5.92 nJ，解碼能耗也約減半，面積 −2.5%。導線減半或設為 0 時不到減半 | 新 seed 三點 180 frames（含 33 個失敗）零不一致；`C4z` 確為 C4 逐 column 旋轉；能耗分項加總相符；確認能耗用的是修正錯誤後的 RTL。**合成與功耗未獨立重做** |
 | [E9a 碼率 DSE](experiments/e9a-dse-code/REPORT.md) | P20 是最好的折衷；0.90 以上沒有合格的碼。舊解碼器的 floor 與 (5,8) 數成正比。`u8` 各碼率沒看到 floor，但上限只有 1e-7 級，**不能說低碼率的 floor 較低** | 凍結模擬器、新 seed：P20 1.036% FER 0.0088、C4 0.783% FER 0.0098（各 6 千 frames）；重算 P20／P22 的 (5,8) 為 483／124、無 6-cycle；外插另寫程式重算相符。floor 長跑未重做 |
 | [E9b 硬體 DSE](experiments/e9b-dse-hw/REPORT.md) | min-sum 每次迭代 95→76→54 nJ；每層 4 cycles 省面積 40–44%。D=3 未達 1 GHz；8-column CL2 未通過「效能不變」（損失 1.2% RBER）。建議設定用 P20 碼 | 重新編譯 `p4`、`p4f4`、`o4f4`、`bp8`，新 seed 共 420 frames（36 個失敗）零不一致，min-sum 失敗數與凍結模擬器相同（`results/e9_recheck.csv`）；抽核系統表算式。**合成與功耗未獨立重做** |
+| [E10 FPGA floor 量測](experiments/e10-fpga-floor/REPORT.md) | 測試系統 RTL 與軟體模型 0 mismatch；每個 F=4 core 約 247k LUT（不合併時 293k）。VU9P 放 3 個 core，四個測試點約 2.5 天 [估]。**沒有上板，沒有新的 floor 數據** | 另寫 Python 產生器與解碼器，新 seed 比對 RTL 800 frames（177 個失敗）零不一致；FER 與凍結模擬器合併 50 萬 frames 相符；487 個失敗全部重播成功；時間與判定門檻重算相符。亂數統計曾有兩項異常，追查後新 seed 通過（`results/e10_recheck.csv`）。**合成未獨立重做** |
 | [E5 碼搜尋](experiments/e5-code-search/REPORT.md) | **10 倍目標未達成**：最好的同規格碼只把舊解碼器的 floor 降到約 0.66 倍 [IS]；改用 `u8` 後新碼沒有已證明的價值。維持 C4／C4-orth | 另寫程式重算五個碼的 (5,8) 總數，完全相同（`results/count58.py`）；floor 與 waterfall 未重跑 |
 
 **IS 的限制**
@@ -71,8 +72,8 @@
 
 1. **用 FPGA 延長 `u8` 的 floor 驗證**：CPU 已跑到 C4 2.98e8、C4-orth 1.53e8 frames，零失敗；證明 3.3e-11 約需 9.2e10 frames。收集失敗樣本後重建 trapping set 清單。
 2. **找出 `u8` 的主導失敗結構**，之後才值得再搜尋碼；(5,8) 數量可能不再是正確的目標。
-3. **DSE（E9，進行中）**：參數空間與格式見 [`dse/`](dse/README.md)，評分用 [benchmark v1](benchmark/README.md)。
-4. **FPGA 驗證**：3.3e-11 需約 9.2e10 frames 零錯誤，軟體做不到。
+3. **DSE（E9，完成）**：選型見 [E9c](experiments/e9c-selection/REPORT.md)；參數空間與格式見 [`dse/`](dse/README.md)，評分用 [benchmark v1](benchmark/README.md)。
+4. **FPGA 驗證**：3.3e-11 需約 9.2e10 frames 零錯誤。RTL、主機程式與步驟已備妥，等板子與 Vivado，見 [HANDOFF](experiments/e10-fpga-floor/HANDOFF.md)。
 
 > §2 之後保留探索階段的內容，供追溯。與本節衝突時，以本節為準。
 

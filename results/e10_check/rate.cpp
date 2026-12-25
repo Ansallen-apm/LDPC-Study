@@ -1,0 +1,2 @@
+#include "model.h"
+int main(int ac,char**av){string root=av[1],cn="P20";long F=atof(av[2]);double p=.0075;Code c;c.load(codefile("P20",root.c_str()).c_str(),0);string t=root+"/experiments/e10-fpga-floor/tables/"+cn;Gen10 g(c,(t+".banks").c_str(),(t+".cw.hex").c_str());RunCfg r;r.seed(atoll(av[3]));r.setp(p);g.cfg(r);double o=0;for(long f=0;f<F;f++){g.frame(f);o+=g.weight;}printf("%s %.4f\n",av[3],(o-F*(double)c.N*p)/sqrt(F*(double)c.N*p*(1-p)));}

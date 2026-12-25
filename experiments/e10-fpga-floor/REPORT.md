@@ -35,6 +35,7 @@ key, index → Speck64/128 → 錯誤間距（查表）→ codeword ⊕ 錯誤 �
 | Netlist 對 RTL | min-sum 單元、lane、亂數單元各 4 萬 cycles，0 mismatch | 通過（額外） |
 
 - **V4 有兩處追加檢查**，都是看過資料後才加：P20 的重 frame 尾端（2e7 frames，≥3 sigma z＝−2.60、≥4 sigma z＝−0.93，門檻 3）與 C4-orth 的 circulant 內位置均勻性（2e7 frames，p＝0.275）都通過。後一次執行另有一項偏低：segment 0 與 2 的同位置錯誤多 0.13%（p＝0.002，該次 14 項修正後約 0.03）。先前三個 seeds 沒有一致的同向偏差，沒有再追查；若在意，可用新 seed 重跑 `gentest`。
+- **整合者抽查補充**：`gentest` 的 `lag1_1024` 以固定期望值計算，整體錯誤數稍偏時 p 值會過小（1e7 frames 時出現過 p<0.0005）。改以實測錯誤率置中後，新 seed 全部通過；48 個新 seed 的總錯誤數也沒有過度分散（p＝0.96）。見 `results/e10_recheck.csv`（repo 根目錄）。
 - **Netlist 檢查第一版有漏洞**：均勻亂數測不到比較器的低位元，故意改壞的 netlist 沒有被抓到。改用近似相等的輸入後，6 個改壞的 netlist 全部抓到。整個 core 的 netlist 沒有模擬。
 - **主機腳本的限制**：golden 檢查抓得到持續性錯誤，抓不到只發生在一般區段中的短暫錯誤（測試中有一例漏掉）。區段的統計檢查只能抓到較大的偏差。
 
