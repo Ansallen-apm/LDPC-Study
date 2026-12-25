@@ -20,13 +20,13 @@ def e(o, wk, r, k): # energy of a configuration; RBERs without a trace are scale
     return v['0.004'].get(k, 0)*(K['trend'][o['kind']].get(r, 1) if k == 'iter' else 1)
 def ms_eng(c, wk):
     o = J[c]; g = o['geom']; en, tk = WV[wk]; f = min(1000, o['time'][tk]['fmax_mhz']); gap = g['cyc_iter']/g['NS']; L = math.ceil(g['nb']/a.ld)
-    dec = lambda slots: (slots-1)*gap+K['ms'][c]; return dict(c=c, o=o, f=f, C=g['C'], L=L, dec=dec, area=o['area_um2'], code=o['code'], en=en, max=dec(20*g['NS']))
+    dec = lambda layers: (math.ceil(layers/g['P'])-1)*gap+K['ms'][c]; return dict(c=c, o=o, f=f, C=g['C'], L=L, dec=dec, area=o['area_um2'], code=o['code'], en=en, max=dec(20*g['mb']))
 def bf_eng(c, wk):
     o = J[c]; g = o['geom']; en, tk = WV[wk]; f = min(1000, o['time'][tk]['fmax_mhz']); wl = 3 if c != 'b4o' else 2; L = g['G']+4
     dec = lambda q: q['cl2_groups']+2*max(0, q['cl2_iter']-1)+wl*q['cl2_wph']+K['bf'][c][0]+K['bf'][c][1]*q['cl2_iter']; return dict(c=c, o=o, f=f, L=L, dec=dec, area=o['area_um2'], code=o['code'], pc=g['pc'], en=en, max=(g['G']+2)*20+wl*11+sum(K['bf'][c][i]*20**i for i in (0, 1)))
 def B(m, r):
     s = stats(f"{m['code']}_pc4_{r}"); d = [m['dec'](q['ms_slots']) for q in s]; t = [(m['L']+x)/m['f'] for x in d]; mean = sum(t)/len(t); rate = min(m['C']/mean, m['f']/m['L'])  # frames/us; one load port
-    lay = sum(q['ms_layers_ideal'] for q in s)/len(s); lr = sum(q['ms_slots'] for q in s)/len(s)*m['o']['geom']['P']; mb = m['o']['geom']['mb']; ei, el = e(m['o'], m['en'], r, 'iter'), e(m['o'], m['en'], r, 'load')
+    lay = sum(q['ms_layers_ideal'] for q in s)/len(s); lr = sum(q['ms_slots'] for q in s)/len(s); mb = m['o']['geom']['mb']; ei, el = e(m['o'], m['en'], r, 'iter'), e(m['o'], m['en'], r, 'load')
     return dict(gbs=rate*a.payload/1e3, area=m['area'], pj=(lay/mb*ei+el)*1e3/BITS, pj_rtlstop=(lr/mb*ei+el)*1e3/BITS, lat=mean*1e3, p999=sorted(t)[int(.999*len(t))]*1e3, worst=(m['L']+m['max'])/m['f']*1e3, util='', esc='')
 def A(m, b, N, r):
     if r == '0.008': x = B(m, r); x['area'] = m['area']+N*b['area']; x['worst'] = x['worst']; x['esc'] = 1; return x

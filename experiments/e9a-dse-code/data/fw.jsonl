@@ -74,3 +74,11 @@
 {"name": "P22", "w": 499, "frames": 512, "err20": 100, "err40": 29, "und": 0, "seed": 9900, "sec": 0}
 {"name": "P22", "w": 506, "frames": 512, "err20": 189, "err40": 105, "und": 0, "seed": 9907, "sec": 1}
 {"name": "P22", "w": 515, "frames": 256, "err20": 189, "err40": 131, "und": 0, "seed": 9916, "sec": 1}
+{"name": "P22", "w": 490, "frames": 2304, "err20": 105, "err40": 17, "und": 0, "seed": 9891, "sec": 1}
+{"name": "P22", "w": 480, "frames": 23808, "err20": 100, "err40": 11, "und": 0, "seed": 9881, "sec": 4}
+{"name": "P22", "w": 472, "frames": 214528, "err20": 100, "err40": 15, "und": 0, "seed": 9873, "sec": 32}
+{"name": "P22", "w": 466, "frames": 1023488, "err20": 66, "err40": 8, "und": 0, "seed": 9867, "sec": 150}
+{"name": "P22", "w": 461, "frames": 1105920, "err20": 14, "err40": 2, "und": 0, "seed": 9862, "sec": 150}
+{"name": "P22", "w": 456, "frames": 1190400, "err20": 2, "err40": 0, "und": 0, "seed": 9857, "sec": 150}
+{"name": "P15", "w": 292, "frames": 5888, "err20": 102, "err40": 42, "und": 0, "seed": 9693, "sec": 1}
+{"name": "P15", "w": 285, "frames": 52224, "err20": 100, "err40": 28, "und": 0, "seed": 9686, "sec": 8}
