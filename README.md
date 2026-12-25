@@ -4,7 +4,9 @@
 
 - `research/`：主題報告
 - `sim/`：模擬器、碼、合成的 TLC/QLC 通道
-- `experiments/`：三個實驗的報告、程式與資料
+- `experiments/`：各實驗的報告、程式與資料
+- `benchmark/`：benchmark v1 規格與執行程式
+- `dse/`：參數空間與共用結果格式
 - `papers/`：文獻清單、查核與 NAND 參考資料
 - `results/`：交叉驗證資料
 
