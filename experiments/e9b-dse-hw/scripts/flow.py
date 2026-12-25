@@ -6,7 +6,7 @@ synthesis (yosys/abc) -> placement and buffering (OpenROAD, estimated wires) -> 
 import argparse, json, os, re, subprocess, sys, collections
 from units import *
 a = argparse.ArgumentParser(); a.add_argument('lib'); a.add_argument('cfg'); a.add_argument('work'); a.add_argument('--units', default=''); a.add_argument('--rber', default='0.002,0.004,0.006')
-a.add_argument('--nosdf', action='store_true'); a.add_argument('--wire', type=float, default=1.0); a.add_argument('--tag', default=''); a.add_argument('--orfs', default=''); a = a.parse_args()
+a.add_argument('--nosdf', action='store_true'); a.add_argument('--wire', type=float, default=1.0); a.add_argument('--tag', default=''); a.add_argument('--orfs', default=''); a.add_argument('--impl', action='store_true'); a = a.parse_args()
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); W = os.path.abspath(a.work); C = CFG[a.cfg]
 PL = f"{a.orfs or W+'/../git/orfs'}/flow/platforms/{a.lib}"; L = f'{W}/lib/{a.lib}'; OR = f'{W}/dl/orpkg/bin/openroad'
 a.orfs = a.orfs or os.environ.get('ORFS', ''); PL = PL if not a.orfs else f'{a.orfs}/flow/platforms/{a.lib}'
@@ -166,7 +166,12 @@ if __name__ == '__main__':
     U, j = units(C, W); sel = [x for x in a.units.split(',') if x] or list(U); os.makedirs(f'{W}/res', exist_ok=True)
     def one(n):
         u = U[n]; b = u.get('same', n); d = f'{W}/impl/{a.lib}/{a.cfg}/{b}'; os.makedirs(d, exist_ok=True)
-        if not os.path.exists(f'{d}/unit.sdf'): synth(u, d); place(u, d)
+        if not os.path.exists(f'{d}/unit.sdf'): # units with the same source and parameters are implemented once and shared between configurations
+            import hashlib, shutil
+            src = ''.join(open(f'{H}/rtl/{x}').read() for x in ('common.sv', f"{C['kind']}_units.sv")); k = f'{W}/cache/{a.lib}_'+hashlib.md5(json.dumps([u['mod'], u['par'], u.get('abcd', 0), src]).encode()).hexdigest(); os.makedirs(W+'/cache', exist_ok=True)
+            if not os.path.exists(k+'/unit.sdf'): shutil.rmtree(k, ignore_errors=True); os.makedirs(k); synth(u, k); place(u, k)
+            for x in os.listdir(k): (os.path.exists(f'{d}/{x}') and os.remove(f'{d}/{x}')); os.link(f'{k}/{x}', f'{d}/{x}')
+        if a.impl: print(n, a.cfg, re.findall(r'worst slack \S+', open(f'{d}/place.log').read())[-1], re.findall(r'Design area \S+', open(f'{d}/place.log').read())[-1], flush=True); return
         if a.wire != 1.0:  # activity of the nominal run is reused (delays are not recomputed)
             jobs = [x for x in json.load(open(f'{d}/{n}.jobs.json'))['jobs'] if x[0] in a.rber.split(',')]
             power(u, n, d, jobs); json.dump(dict(jobs=jobs), open(f'{d}/{n}{a.tag}.jobs.json', 'w')); print(n, 'wire x', a.wire, flush=True); return

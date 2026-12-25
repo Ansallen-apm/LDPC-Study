@@ -75,6 +75,10 @@ CFG = {
  'm3': ms(LATCH=1, ORD=2, INV=1),                 # + complemented magnitudes on wires and selectors
  'm4': ms(**G),                                   # + destination gating at the check node
 }
+CFG.update({                                      # parallelism, all with the adopted options (see REPORT.md); names: code, D, F cycles per layer, C frames
+ 'c3':   ms(D=3, **G), 'c4f2': ms(D=4, F=2, **G), 'c4f4': ms(D=4, F=4, **G), 'c4c4': ms(D=4, C=4, **G), 'c3f2c2': ms(D=3, F=2, C=2, **G), 'c3c3': ms(D=3, C=3, **G),
+ 'o4':   ms('C4o', D=4, **G), 'o3': ms('C4o', D=3, **G), 'o4f2': ms('C4o', D=4, F=2, **G), 'o4f4': ms('C4o', D=4, F=4, **G), 'o4c2': ms('C4o', D=4, C=2, **G), 'o3p2c3': ms('C4o', D=3, P=2, C=3, **G),
+})
 bf = lambda code='C4', pc=4, wp=2: dict(kind='bf', code=code, pc=pc, MIS=1, ISO=1, LATCH=1, WP=wp, DMX=1, ORD=2, OM=1, **(dict(es=[2, 6, 11, 14], rs=[1, 5, 10, 11], sl=[(0, 0), (1, 3), (2, 6), (3, 1)]) if (code, pc) == ('C4', 4) else {}))
 CFG.update(b4o=bf(wp=1), b4=bf(), b2=bf(pc=2), b8=bf(pc=8))  # b4o: bf_d of E8 (control); others with the four-stage weight pipeline
 def params(c, W):

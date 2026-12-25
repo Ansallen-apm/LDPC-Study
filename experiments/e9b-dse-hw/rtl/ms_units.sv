@@ -149,10 +149,10 @@ module ms_cnu #(parameter int W = 37, QM = 4, QP = 6, NUM = 12, SM = 1, PIPE_Q =
     assign ch[k] = un & (sy ^ so4[k]);
   end
   if (LATCH != 0) begin : g_l latbank #(.W(W*QP)) u_l(.clk(clk), .en(v4), .d(lo), .q(ll)); end else begin : g_nl assign ll = lo; end
-  function automatic int off(int k); off = 0; for (int i = 0; i < k; i++) off += int'(LN[4*i +: 4]); endfunction
+  function automatic integer off(input integer k); integer i; begin off = 0; for (i = 0; i < k; i = i+1) off = off + LN[4*i +: 4]; end endfunction
   if (DMX != 0) begin : g_dm
     wire [TE-1:0] dl; latbank #(.W(TE)) u_s(.clk(clk), .en(1'b1), .d(ds), .q(dl));
-    for (genvar k = 0; k < W; k++) for (genvar n = 0; n < int'(LN[4*k +: 4]); n++) begin : o localparam int O = off(k)+n; assign l[O*QP +: QP] = ll[k*QP +: QP] & {QP{dl[O]}}; end
+    for (genvar k = 0; k < W; k++) for (genvar n = 0; n < LN[4*k +: 4]; n++) begin : o localparam int O = off(k)+n; assign l[O*QP +: QP] = ll[k*QP +: QP] & {QP{dl[O]}}; end
   end else begin : g_nd assign l = ll; end
   assign wr = {sn, st, i4};
   assign clean = ~par4 & ~(|ch);
