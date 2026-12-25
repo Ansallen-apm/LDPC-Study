@@ -1,4 +1,4 @@
-// E9a: copy of E4's e4.cpp; adds the iteration histogram to the output and --errs to mc.
+// E9a: copy of E4's e4.cpp; adds the iteration histogram to the output and --errs to mc; residuals up to 400 bits are written to --out.
 #include "dec.h"
 static double now(){return chrono::duration<double>(chrono::steady_clock::now().time_since_epoch()).count();}
 static vector<int> bitsOf(const vector<u64>&h,const vector<u64>&x){vector<int>o;for(size_t i=0;i<h.size();i++){u64 d=h[i]^x[i];while(d){o.push_back(i*64+__builtin_ctzll(d));d&=d-1;}}return o;}
@@ -16,7 +16,7 @@ int main(int ac,char**av){if(ac<2)return 2;string cmd=av[1];Args a(ac,av);Code c
   string cname=ch.q==2?"bsc":a.s("dmc","");cname=cname.substr(cname.rfind('/')+1);double t0=now();vector<Stat> st(ns);for(auto&s:st)s.hist.resize(400);
   auto run=[&](int i,Stat&s,FILE*fo,long id,const u64*state,double w)->bool{Out o=d.decode(sp[i],S);s.n++;s.its+=o.it;s.retry+=o.stages>1;s.save+=o.stages>1&&o.ok;s.hist[min(o.it,399)]++;s.mxit=max(s.mxit,o.it);if(o.ok&&!S.wrong(d))return false;s.fe++;s.und+=o.ok;auto b=residual(d,sp[i],o.stages-1,S);s.big+=b.size()>20;
     if(w>0){s.s1+=w;s.s2+=w*w;s.mx=max(s.mx,w);if(b.size()>20)s.sb+=w;}
-    if(fo){fprintf(fo,"%s;%ld;%d;%d;%zu;%.5g;%s",sp[i].name.c_str(),id,(int)o.ok,S.herr(),b.size(),w,b.size()>20?"-":js(b).c_str());if(state)fprintf(fo,";%lu:%lu:%lu:%lu",state[0],state[1],state[2],state[3]);fprintf(fo,"\n");}return true;};
+    if(fo){fprintf(fo,"%s;%ld;%d;%d;%zu;%.5g;%s",sp[i].name.c_str(),id,(int)o.ok,S.herr(),b.size(),w,b.size()>400?"-":js(b).c_str());if(state)fprintf(fo,";%lu:%lu:%lu:%lu",state[0],state[1],state[2],state[3]);fprintf(fo,"\n");}return true;};
   auto pr=[&](long n,const char*mode){for(int i=0;i<ns;i++){auto&s=st[i];printf("{\"mode\":\"%s\",\"tag\":\"%s\",\"code\":\"%s\",\"chan\":\"%s\",\"rber\":%.6g,\"mi\":%.6f,\"eps\":%g,\"spec\":\"%s\",\"txt\":\"%s\",\"seed\":%lu,\"frames\":%ld,\"ferr\":%ld,\"fer\":%.4g,\"und\":%ld,\"big\":%ld,",mode,tag.c_str(),code.c_str(),cname.c_str(),ch.rber,ch.mi(),eps,sp[i].name.c_str(),sp[i].txt.c_str(),seed,n,s.fe,(double)s.fe/n,s.und,s.big);
       long acc=0;int p=0;for(;p<399;p++){acc+=s.hist[p];if(acc>=.999*n)break;}
       if(!strcmp(mode,"is")){double m=s.s1/n,se=sqrt(max(0.,(s.s2/n-m*m)/n));printf("\"is\":%.4g,\"se\":%.3g,\"rel\":%.3f,\"maxshare\":%.4f,\"ess\":%.1f,\"bigshare\":%.4f,",m,se,m>0?se/m:0,s.s1>0?s.mx/s.s1:0,s.s2>0?s.s1*s.s1/s.s2:0,s.s1>0?s.sb/s.s1:0);}

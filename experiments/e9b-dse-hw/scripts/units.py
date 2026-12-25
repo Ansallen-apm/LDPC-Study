@@ -3,8 +3,8 @@ expression written to the activity trace. Used by gen_dump.py (RTL side) and flo
 import json, math, os, itertools
 def clog2(n): return max(1, math.ceil(math.log2(n)))
 R_ = os.path.dirname(os.path.abspath(__file__))+'/../../..'
-CODES = {'C4': f'{R_}/sim/codes/C4.txt', 'C4o': f'{R_}/sim/codes/C4-orth.txt'}  # name -> base matrix
-POOLS = {'C4': f'{R_}/experiments/e1-fast-bf/raw/pool_C4.txt.bin', 'C4o': f'{R_}/experiments/e1-fast-bf/raw/pool_C4-orth.txt.bin'}  # codewords
+CODES = {'C4': f'{R_}/sim/codes/C4.txt', 'C4o': f'{R_}/sim/codes/C4-orth.txt', 'P20': f'{os.path.dirname(os.path.dirname(os.path.abspath(__file__)))}/codes/P20.txt'}  # name -> base matrix
+POOLS = {'C4': f'{R_}/experiments/e1-fast-bf/raw/pool_C4.txt.bin', 'C4o': f'{R_}/experiments/e1-fast-bf/raw/pool_C4-orth.txt.bin', 'P20': os.environ.get('POOL_P20', '/tmp/claude-0/s/274633766428/scratchpad/e9b/raw/pool_P20.txt.bin')}  # codewords
 # check-node output tables: thresholds on |Q| and |R| per index
 TABLES = {'u8': ([1, 3, 4, 5, 6, 7, 11], [0, 1, 2, 3, 3, 4, 5, 8]), 'u8m': ([1, 3, 4, 6, 7, 11], [0, 1, 2, 3, 4, 5, 8])}  # same function
 def tabpar(cfg):
@@ -67,20 +67,21 @@ def tab(cfg): return cfg['code']+('_D%d_F%d_C%d_P%d' % tuple(cfg['geo']) if cfg[
 def units(cfg, W): j = json.load(open(f'{W}/gen/{tab(cfg)}.json')); return (ms_units if cfg['kind'] == 'ms' else bf_units)(j, cfg), j
 P4, P3 = (1, 1, 1), (1, 0, 1)
 def ms(code='C4', D=4, F=1, C=1, P=1, **k): return dict(dict(kind='ms', code=code, geo=(D, F, C, P), QM=4, QP=6, TAB='u8m', PIPE=P4 if D == 4 else P3, RDR=int(D == 3)), **k)
-G = dict(LATCH=1, INV=1, DMX=1, ORD=2)  # all E8-style options
+G = dict(LATCH=1, INV=1, ORD=2)  # adopted E8-style options (DMX was not adopted: same energy, more area)
 CFG = {
  'm0': ms(),                                      # ms_u8h of E7 (control)
  'm1': ms(LATCH=1),                               # + latch after the output adders
  'm2': ms(LATCH=1, ORD=2),                        # + radix-4 one-hot shifters
  'm3': ms(LATCH=1, ORD=2, INV=1),                 # + complemented magnitudes on wires and selectors
- 'm4': ms(**G),                                   # + destination gating at the check node
+ 'm4': ms(DMX=1, **G),                                   # + destination gating at the check node
 }
 CFG.update({                                      # parallelism, all with the adopted options (see REPORT.md); names: code, D, F cycles per layer, C frames
  'c3':   ms(D=3, **G), 'c4f2': ms(D=4, F=2, **G), 'c4f4': ms(D=4, F=4, **G), 'c4c4': ms(D=4, C=4, **G), 'c3f2c2': ms(D=3, F=2, C=2, **G), 'c3c3': ms(D=3, C=3, **G),
+ 'p4':   ms('P20', D=4, **G),  # rate 0.867 code of E9a
  'o4':   ms('C4o', D=4, **G), 'o3': ms('C4o', D=3, **G), 'o4f2': ms('C4o', D=4, F=2, **G), 'o4f4': ms('C4o', D=4, F=4, **G), 'o4c2': ms('C4o', D=4, C=2, **G), 'o3p2c3': ms('C4o', D=3, P=2, C=3, **G),
 })
 bf = lambda code='C4', pc=4, wp=2: dict(kind='bf', code=code, pc=pc, MIS=1, ISO=1, LATCH=1, WP=wp, DMX=1, ORD=2, OM=1, **(dict(es=[2, 6, 11, 14], rs=[1, 5, 10, 11], sl=[(0, 0), (1, 3), (2, 6), (3, 1)]) if (code, pc) == ('C4', 4) else {}))
-CFG.update(b4o=bf(wp=1), b4=bf(), b2=bf(pc=2), b8=bf(pc=8))  # b4o: bf_d of E8 (control); others with the four-stage weight pipeline
+CFG.update(b4o=bf(wp=1), b4=bf(), b2=bf(pc=2), b8=bf(pc=8), bo4=bf("C4o"))  # b4o: bf_d of E8 (control); others with the four-stage weight pipeline
 def params(c, W):
     if c['kind'] == 'bf': return ', '.join(f'{k} = {v}' for k, v in dict(NLUT=5, NT=3, WLAT=c['WP']+1, CH=32, MIS=c['MIS'], **{k: c.get(k, 0) for k in OPT}).items())
     t = tabpar(c); P = c['PIPE']; I = dict(QM=c['QM'], QP=c['QP'], NUM=0, SM=1, PIPE_P=P[0], PIPE_Q=P[1], PIPE_M=P[2], NT=t['NT'], RB=t['RB'], PTREE=1, TREE=1, PIPE_X=0, **{k: c.get(k, 0) for k in ('RDR', 'LATCH', 'DMX', 'INV', 'ORD')})

@@ -290,7 +290,7 @@ int main(int ac,char**av){ if(ac<2){fprintf(stderr,"usage: ldpcsim gen|info|sim 
         for(int i=0;i<c.N;i+=2){u64 v=r.next();for(int k=0;k<2&&i+k<c.N;k++){uint32_t u=k?v>>32:(uint32_t)v;const uint32_t*F=cdf[x[i+k]];int s=0;while(s<ch.q-1&&u>=F[s])s++;sym[i+k]=s;}}
         if(burst){int p=r.next()%(c.N-burst+1);for(int i=0;i<burst;i++)sym[p+i]=known?er:(r.next()>>63?0:ch.q-1);}
         u64 ds_=r.next();Res o=ds[t]->run(sym.data(),ds_);
-        if(pair){Res q=d2[t]->run(sym.data(),ds_);bool bad2=!q.ok;for(int i=0;i<c.N&&!bad2;i++)bad2=d2[t]->hd[i]!=x[i];J[(o.ok?o.it:g.iters+1)*22+(bad2?21:q.it)]++;}
+        if(pair){Res q{0,true};bool bad2=false;if(!o.ok||o.it>pair){/*E9a: u8 only on frames CL2 has not finished after `pair` iterations*/q=d2[t]->run(sym.data(),ds_);bad2=!q.ok;for(int i=0;i<c.N&&!bad2;i++)bad2=d2[t]->hd[i]!=x[i];}J[(o.ok?o.it:g.iters+1)*22+(bad2?21:q.it)]++;}
         long b=0;for(int i=0;i<c.N;i++)b+=ds[t]->hd[i]!=x[i];itsum+=o.it;hist[o.it]++;if(b||!o.ok){ferr++;berr+=b;if(o.ok)und++;}}});
     for(auto&t:th)t.join();done=end;if(batch<20000)batch*=2;}
   long acc=0;int p99=g.iters;for(int i=0;i<=g.iters;i++){acc+=hist[i];if(acc>=.999*done){p99=i;break;}}

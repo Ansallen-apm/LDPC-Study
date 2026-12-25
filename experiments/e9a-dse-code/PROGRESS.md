@@ -1,4 +1,5 @@
 # E9a PROGRESS
-- Work dir /tmp/claude-0/s/274633766428/scratchpad/e9a (bin, codes, log, ch). 結果一律 append 到 data/*.jsonl。
-- 11:38 codes P22 P20 P18 U15 done, HANDOFF v1. Running: qa.sh (P17,P15), qb.sh (G14 G12 G13: high rate, 6-cycles allowed).
-- Next: scripts/wf.py (waterfall, caps), scripts/cl2.py, floor MC (a7 0.6%, u8), then confirm with new seeds, REPORT.
+- Work dir /tmp/claude-0/s/274633766428/scratchpad/e9a (bin, codes, log, ch, out). Results are appended to data/*.jsonl.
+- Workers: scripts/queueA.sh (BSC waterfalls, CL2), queueB.sh (tlc waterfalls), then 2x queueC.sh takes jobs from W/jobs.txt (append lines to add work; touch W/stop to end).
+- 12:12 codes done, HANDOFF v2. Tables: scripts/summ.py. Floor runs: scripts/floor.py -> data/floor.jsonl, data/small_sets.jsonl.
+- Next: a7 floor, u8 floor search at each rate, fresh-seed confirmation (seed 9901+), REPORT.md, dse_rows.csv.

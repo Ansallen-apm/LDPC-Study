@@ -37,7 +37,7 @@ module bf_synd #(parameter int Z = 256, N = 7, ISO = 0, parameter logic [31:0] N
   if (OM != 0) begin : g_om
     wire [Z-1:0] d;
     localparam int SB = $clog2(NP); logic [NP*Z-1:0] m;
-    always_comb begin m = '0; for (int n = 0; n < N; n++) m[int'(GS[SB*n +: SB])*Z +: Z] |= f[n*Z +: Z] & {Z{sel[n] | NOSEL[n]}}; end
+    always_comb begin m = '0; for (int n = 0; n < N; n++) m[GS[SB*n +: SB]*Z +: Z] |= f[n*Z +: Z] & {Z{sel[n] | NOSEL[n]}}; end
     for (genvar z = 0; z < Z; z++) begin : x wire [NP-1:0] b; for (genvar i = 0; i < NP; i++) begin : y assign b[i] = m[i*Z+z]; end assign d[z] = ^b; end
     regbank #(.W(Z)) u_q(.clk(clk), .en(en | clr), .d((qr & {Z{~clr}}) ^ d), .q(qr));
   end else begin : g_x

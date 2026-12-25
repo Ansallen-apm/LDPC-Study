@@ -32,7 +32,7 @@ def caps(R):
     return f,n
 def interp(pts,t):
     """pts sorted (r,errors,frames); log-linear RBER at FER t; needs a bracket with >=10 errors each side"""
-    pts=sorted(pts)
+    pts=sorted(p for p in pts if p[1]>=10) # points with <10 errors are dropped, so the bracket is between usable points
     for (r0,e0,n0),(r1,e1,n1) in zip(pts,pts[1:]):
         if e0>=10 and e1>=10 and e0/n0<=t<=e1/n1: a,b=e0/n0,e1/n1;return r0+(math.log(t/a)/math.log(b/a))*(r1-r0) if b>a else r0
     return None
