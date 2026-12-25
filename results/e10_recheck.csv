@@ -1,0 +1,9 @@
+check,config,seed,frames,result,expected_or_reference,verdict,note
+rtl_vs_independent_python,P20 F=4 RBER 0.0113 base 1234567890123,777101,400,0 mismatch (98 failures),0 mismatch,pass,"generator, codeword and decoder rewritten in Python from the definitions; Speck64/128 published vector ok"
+rtl_vs_independent_python,C4-orth F=4 RBER 0.0086 base 987654321,777102,400,0 mismatch (79 failures),0 mismatch,pass,same
+rtl_vs_model,P20 F=4 inject 0x0501 RBER 0.004,777103,700,3 undetected residual 1,3,pass,flipped reference bit; frame index mod 256 = 5
+fer_vs_ldpcsim,P20 RBER 0.0102,777201 / 777202,100000 each,421 failures,478 failures,z=-1.90,borderline: larger run below decided after seeing this
+fer_vs_ldpcsim,P20 RBER 0.0102,777211 / 777212,400000 each,1824 failures,1795 failures,pass z=0.48,pooled 2245 vs 2273 z=-0.42
+replay,P20 RBER 0.0102,777201,487 failures,0 mismatch,0 mismatch,pass,no stuck-small
+slots_per_frame,M1 / S1 / M2 / S2,777203-777206,100000 each,89.34 / 104.11 / 67.77 / 74.20,89.34 / 104.2 / 67.78 / 74.19,pass,input of the time estimate
+decision_rule,PREREG thresholds,,,3.256e-11 / 3.23e-11 / 3.571e-11; false pass 8.9%,3.26e-11 / 3.23e-11 / 3.57e-11; <=10%,pass,own Poisson code
