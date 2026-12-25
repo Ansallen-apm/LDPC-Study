@@ -1,0 +1,84 @@
+exp,config_id,code,payload_bytes,rate,dv,Z,dec,qm,qp,amp,num,iters,par,D,fclk_mhz,lib,channel,rber,mi,metric,value,ci_lo,ci_hi,n,errors,seed,evidence,note
+E5,C4,C4,4096,0.8904,4,256,,,,,,,,,,,,,,ts58_orbits,4727.0,,,,,,measured,exact count / Z
+E5,C4,C4,4096,0.8904,4,256,,,,,,,,,,,,,,k23_orbits,5055.0,,,,,,measured,exact count / Z
+E5,C4,C4,4096,0.8904,4,256,,,,,,,,,,,,,,c8_orbits,67470.0,,,,,,measured,exact count / Z
+E5,C4-orth,C4-orth,4096,0.8904,4,256,,,,,,,,,,,,,,ts58_orbits,6063.0,,,,,,measured,exact count / Z
+E5,C4-orth,C4-orth,4096,0.8904,4,256,,,,,,,,,,,,,,k23_orbits,6063.0,,,,,,measured,exact count / Z
+E5,C4-orth,C4-orth,4096,0.8904,4,256,,,,,,,,,,,,,,c8_orbits,70870.5,,,,,,measured,exact count / Z
+E5,E5-U,E5-U,4096,0.8904,4,256,,,,,,,,,,,,,,ts58_orbits,3069.0,,,,,,measured,exact count / Z
+E5,E5-U,E5-U,4096,0.8904,4,256,,,,,,,,,,,,,,k23_orbits,3069.0,,,,,,measured,exact count / Z
+E5,E5-U,E5-U,4096,0.8904,4,256,,,,,,,,,,,,,,c8_orbits,63516.0,,,,,,measured,exact count / Z
+E5,E5-P22,E5-P22,4096,0.8904,4,256,,,,,,,,,,,,,,ts58_orbits,3569.0,,,,,,measured,exact count / Z
+E5,E5-P22,E5-P22,4096,0.8904,4,256,,,,,,,,,,,,,,k23_orbits,3569.0,,,,,,measured,exact count / Z
+E5,E5-P22,E5-P22,4096,0.8904,4,256,,,,,,,,,,,,,,c8_orbits,64792.0,,,,,,measured,exact count / Z
+E5,E5-M14,E5-M14,4096,0.8904,4+5,256,,,,,,,,,,,,,,ts58_orbits,2095.0,,,,,,measured,exact count / Z
+E5,E5-M14,E5-M14,4096,0.8904,4+5,256,,,,,,,,,,,,,,k23_orbits,6770.0,,,,,,measured,exact count / Z
+E5,E5-M14,E5-M14,4096,0.8904,4+5,256,,,,,,,,,,,,,,c8_orbits,83709.0,,,,,,measured,exact count / Z
+E5,U_harmful838,U_harmful838,4096,0.8904,4,256,,,,,,,,,,,,,,ts58_orbits,3865.0,,,,,,measured,exact count / Z
+E5,U_harmful838,U_harmful838,4096,0.8904,4,256,,,,,,,,,,,,,,k23_orbits,3865.0,,,,,,measured,exact count / Z
+E5,U_harmful838,U_harmful838,4096,0.8904,4,256,,,,,,,,,,,,,,c8_orbits,64690.0,,,,,,measured,exact count / Z
+E5,E5-rate-mb16,E5-rate-mb16,4096,0.8904,4,256,,,,,,,,,,,,,,ts58_orbits,3169.0,,,,,,measured,"75 s search, exact count / Z"
+E5,E5-rate-mb17,E5-rate-mb17,4096,0.8844,4,256,,,,,,,,,,,,,,ts58_orbits,1850.0,,,,,,measured,"75 s search, exact count / Z"
+E5,E5-rate-mb18,E5-rate-mb18,4096,0.8784,4,256,,,,,,,,,,,,,,ts58_orbits,1131.0,,,,,,measured,"75 s search, exact count / Z"
+E5,E5-rate-mb19,E5-rate-mb19,4096,0.8725,4,256,,,,,,,,,,,,,,ts58_orbits,675.0,,,,,,measured,"75 s search, exact count / Z"
+E5,E5-rate-mb20,E5-rate-mb20,4096,0.8667,4,256,,,,,,,,,,,,,,ts58_orbits,444.0,,,,,,measured,"75 s search, exact count / Z"
+E5,E5-rate-mb21,E5-rate-mb21,4096,0.8609,4,256,,,,,,,,,,,,,,ts58_orbits,235.0,,,,,,measured,"75 s search, exact count / Z"
+E5,E5-rate-mb18_a7,E5-rate-mb18,4096,0.8784,4,256,nms,4,6,7,12,20,,,,,BSC,0.005,0.954585,fer_58_union,2.332e-07,,,,,7,modelled,"conditional failure MC x union of (5,8) sets"
+E5,E5-rate-mb20_a7,E5-rate-mb20,4096,0.8667,4,256,nms,4,6,7,12,20,,,,,BSC,0.005,0.954585,fer_58_union,9.253e-08,,,,,7,modelled,"conditional failure MC x union of (5,8) sets"
+E5,E5-U,E5-U,4096,0.8904,4,256,,,,,,,1 layer,4,,,,,,cycles_per_iter,64.0,,,,,,modelled,"F=1 frames interleaved, layer hazards only"
+E5,E5-U,E5-U,4096,0.8904,4,256,,,,,,,1 layer,4,,,,,,cycles_per_iter,32.0,,,,,,modelled,"F=2 frames interleaved, layer hazards only"
+E5,E5-U,E5-U,4096,0.8904,4,256,,,,,,,1 layer,6,,,,,,cycles_per_iter,96.0,,,,,,modelled,"F=1 frames interleaved, layer hazards only"
+E5,E5-U,E5-U,4096,0.8904,4,256,,,,,,,1 layer,6,,,,,,cycles_per_iter,48.0,,,,,,modelled,"F=2 frames interleaved, layer hazards only"
+E5,E5-P22,E5-P22,4096,0.8904,4,256,,,,,,,1 layer,4,,,,,,cycles_per_iter,22.0,,,,,,modelled,"F=1 frames interleaved, layer hazards only"
+E5,E5-P22,E5-P22,4096,0.8904,4,256,,,,,,,1 layer,4,,,,,,cycles_per_iter,16.0,,,,,,modelled,"F=2 frames interleaved, layer hazards only"
+E5,E5-P22,E5-P22,4096,0.8904,4,256,,,,,,,1 layer,6,,,,,,cycles_per_iter,32.0,,,,,,modelled,"F=1 frames interleaved, layer hazards only"
+E5,E5-P22,E5-P22,4096,0.8904,4,256,,,,,,,1 layer,6,,,,,,cycles_per_iter,16.0,,,,,,modelled,"F=2 frames interleaved, layer hazards only"
+E5,E5-U_a7,E5-U,4096,0.8904,4,256,nms,4,6,7,12,20,,,,,BSC,0.005,0.954585,fer_is,6.705e-07,6.165e-07,7.246e-07,600000,71697,301+302,is,listed sets; max weight share 0.077
+E5,E5-P22_a7,E5-P22,4096,0.8904,4,256,nms,4,6,7,12,20,,,,,BSC,0.005,0.954585,fer_is,7.821e-07,7.684e-07,7.959e-07,600000,78301,301+302,is,listed sets; max weight share 0.001
+E5,E5-M14_a7,E5-M14,4096,0.8904,4+5,256,nms,4,6,7,12,20,,,,,BSC,0.005,0.954585,fer_is,4.372e-07,4.292e-07,4.452e-07,600000,71234,301+302,is,listed sets; max weight share 0.001
+E5,E5-U_a5,E5-U,4096,0.8904,4,256,nms,4,6,5,12,20,,,,,BSC,0.005,0.954585,fer_is,4.932e-12,4.525e-12,5.34e-12,200000,79290,301+302,is,listed sets; max weight share 0.059
+E5,E5-P22_a5,E5-P22,4096,0.8904,4,256,nms,4,6,5,12,20,,,,,BSC,0.005,0.954585,fer_is,8.025e-12,6.005e-12,1.004e-11,200000,76998,301+302,is,listed sets; max weight share 0.190
+E5,E5-U_a7,E5-U,4096,0.8904,4,256,nms,4,6,7,12,20,,,,,BSC,0.005,0.954585,fer_mc,8e-07,3.45e-07,1.58e-06,10000000,8,501+502,measured,floor
+E5,E5-M14_a7,E5-M14,4096,0.8904,4+5,256,nms,4,6,7,12,20,,,,,BSC,0.005,0.954585,fer_mc,6.667e-07,3.2e-07,1.23e-06,15000000,10,501+502+503,measured,floor
+E5,E5-P22_a7,E5-P22,4096,0.8904,4,256,nms,4,6,7,12,20,,,,,BSC,0.005,0.954585,fer_mc,1e-06,3.25e-07,2.33e-06,5000000,5,501,measured,floor
+E5,C4_a7,C4,4096,0.8904,4,256,nms,4,6,7,12,20,,,,,BSC,,,rber_at_fer1e-2,0.00768,,,400000,4622,2026,measured,"vs C4 0.0% CI [0.0, 0.0] (paired, same run)"
+E5,C4_a7,C4,4096,0.8904,4,256,nms,4,6,7,12,20,,,,,BSC,0.0075,0.936279,fer_mc,0.003695,0.003434,0.003971,200000,739,2026,measured,waterfall
+E5,C4_a7,C4,4096,0.8904,4,256,nms,4,6,7,12,20,,,,,BSC,0.0078,0.934173,fer_mc,0.019415,0.01881,0.02003,200000,3883,2026,measured,waterfall
+E5,C4-orth_a7,C4-orth,4096,0.8904,4,256,nms,4,6,7,12,20,,,,,BSC,,,rber_at_fer1e-2,0.0076761,,,400000,4742,2026,measured,"vs C4 -0.051% CI [-0.137, 0.045] (paired, same run)"
+E5,C4-orth_a7,C4-orth,4096,0.8904,4,256,nms,4,6,7,12,20,,,,,BSC,0.0075,0.936279,fer_mc,0.00374,0.003477,0.004017,200000,748,2026,measured,waterfall
+E5,C4-orth_a7,C4-orth,4096,0.8904,4,256,nms,4,6,7,12,20,,,,,BSC,0.0078,0.934173,fer_mc,0.01997,0.01936,0.02059,200000,3994,2026,measured,waterfall
+E5,E5-U_a7,E5-U,4096,0.8904,4,256,nms,4,6,7,12,20,,,,,BSC,,,rber_at_fer1e-2,0.0076757,,,400000,4730,2026,measured,"vs C4 -0.057% CI [-0.142, 0.04] (paired, same run)"
+E5,E5-U_a7,E5-U,4096,0.8904,4,256,nms,4,6,7,12,20,,,,,BSC,0.0075,0.936279,fer_mc,0.003795,0.00353,0.004074,200000,759,2026,measured,waterfall
+E5,E5-U_a7,E5-U,4096,0.8904,4,256,nms,4,6,7,12,20,,,,,BSC,0.0078,0.934173,fer_mc,0.019855,0.01925,0.02048,200000,3971,2026,measured,waterfall
+E5,E5-P22_a7,E5-P22,4096,0.8904,4,256,nms,4,6,7,12,20,,,,,BSC,,,rber_at_fer1e-2,0.0076693,,,400000,4833,2026,measured,"vs C4 -0.139% CI [-0.225, -0.05] (paired, same run)"
+E5,E5-P22_a7,E5-P22,4096,0.8904,4,256,nms,4,6,7,12,20,,,,,BSC,0.0075,0.936279,fer_mc,0.00404,0.003767,0.004328,200000,808,2026,measured,waterfall
+E5,E5-P22_a7,E5-P22,4096,0.8904,4,256,nms,4,6,7,12,20,,,,,BSC,0.0078,0.934173,fer_mc,0.020125,0.01951,0.02075,200000,4025,2026,measured,waterfall
+E5,E5-M14_a7,E5-M14,4096,0.8904,4+5,256,nms,4,6,7,12,20,,,,,BSC,,,rber_at_fer1e-2,0.0076931,,,200000,2102,2026,measured,"vs C4 0.147% CI [0.018, 0.284] (paired, same run)"
+E5,E5-M14_a7,E5-M14,4096,0.8904,4+5,256,nms,4,6,7,12,20,,,,,BSC,0.0075,0.936279,fer_mc,0.00371,0.003343,0.004107,100000,371,2026,measured,waterfall
+E5,E5-M14_a7,E5-M14,4096,0.8904,4+5,256,nms,4,6,7,12,20,,,,,BSC,0.0078,0.934173,fer_mc,0.01731,0.01651,0.01814,100000,1731,2026,measured,waterfall
+E5,C4_u8,C4,4096,0.8904,4,256,nms_u8,4,6,7,,20,,,,,BSC,,,rber_at_fer1e-2,0.007839,,,200000,4227,2027,measured,"vs C4 u8 0.0% CI [0.0, 0.0] (paired)"
+E5,C4_u8,C4,4096,0.8904,4,256,nms_u8,4,6,7,,20,,,,,BSC,0.0077,0.934873,fer_mc,0.00496,0.004534,0.005415,100000,496,2027,measured,waterfall
+E5,C4_u8,C4,4096,0.8904,4,256,nms_u8,4,6,7,,20,,,,,BSC,0.0081,0.932084,fer_mc,0.03731,0.03614,0.0385,100000,3731,2027,measured,waterfall
+E5,E5-U_u8,E5-U,4096,0.8904,4,256,nms_u8,4,6,7,,20,,,,,BSC,,,rber_at_fer1e-2,0.0078412,,,200000,4240,2027,measured,"vs C4 u8 0.028% CI [-0.147, 0.205] (paired)"
+E5,E5-U_u8,E5-U,4096,0.8904,4,256,nms_u8,4,6,7,,20,,,,,BSC,0.0077,0.934873,fer_mc,0.00486,0.004438,0.005311,100000,486,2027,measured,waterfall
+E5,E5-U_u8,E5-U,4096,0.8904,4,256,nms_u8,4,6,7,,20,,,,,BSC,0.0081,0.932084,fer_mc,0.03754,0.03637,0.03874,100000,3754,2027,measured,waterfall
+E5,E5-P22_u8,E5-P22,4096,0.8904,4,256,nms_u8,4,6,7,,20,,,,,BSC,,,rber_at_fer1e-2,0.0078317,,,200000,4325,2027,measured,"vs C4 u8 -0.093% CI [-0.255, 0.061] (paired)"
+E5,E5-P22_u8,E5-P22,4096,0.8904,4,256,nms_u8,4,6,7,,20,,,,,BSC,0.0077,0.934873,fer_mc,0.00519,0.004754,0.005655,100000,519,2027,measured,waterfall
+E5,E5-P22_u8,E5-P22,4096,0.8904,4,256,nms_u8,4,6,7,,20,,,,,BSC,0.0081,0.932084,fer_mc,0.03806,0.03688,0.03926,100000,3806,2027,measured,waterfall
+E5,E5-M14_u8,E5-M14,4096,0.8904,4+5,256,nms_u8,4,6,7,,20,,,,,BSC,,,rber_at_fer1e-2,0.0078912,,,200000,3363,2027,measured,"vs C4 u8 0.666% CI [0.504, 0.822] (paired)"
+E5,E5-M14_u8,E5-M14,4096,0.8904,4+5,256,nms_u8,4,6,7,,20,,,,,BSC,0.0077,0.934873,fer_mc,0.00366,0.003295,0.004054,100000,366,2027,measured,waterfall
+E5,E5-M14_u8,E5-M14,4096,0.8904,4+5,256,nms_u8,4,6,7,,20,,,,,BSC,0.0081,0.932084,fer_mc,0.02997,0.02892,0.03105,100000,2997,2027,measured,waterfall
+E5,C4_u8,C4,4096,0.8904,4,256,nms_u8,4,6,7,,20,,,,,tlc_MSB_t10_r3,,,rber_at_fer1e-2,0.0149787,,,200000,1230,2027,measured,"vs C4 u8 0.0% CI [0.0, 0.0] (paired)"
+E5,C4_u8,C4,4096,0.8904,4,256,nms_u8,4,6,7,,20,,,,,tlc_MSB_t10_r3,0.0145,0.928232,fer_mc,0.00138,0.001159,0.00163,100000,138,2027,measured,waterfall
+E5,C4_u8,C4,4096,0.8904,4,256,nms_u8,4,6,7,,20,,,,,tlc_MSB_t10_r3,0.015,0.926008,fer_mc,0.01092,0.01029,0.01158,100000,1092,2027,measured,waterfall
+E5,E5-U_u8,E5-U,4096,0.8904,4,256,nms_u8,4,6,7,,20,,,,,tlc_MSB_t10_r3,,,rber_at_fer1e-2,0.014987,,,200000,1194,2027,measured,"vs C4 u8 0.055% CI [-0.072, 0.191] (paired)"
+E5,E5-U_u8,E5-U,4096,0.8904,4,256,nms_u8,4,6,7,,20,,,,,tlc_MSB_t10_r3,0.0145,0.928232,fer_mc,0.0014,0.001178,0.001652,100000,140,2027,measured,waterfall
+E5,E5-U_u8,E5-U,4096,0.8904,4,256,nms_u8,4,6,7,,20,,,,,tlc_MSB_t10_r3,0.015,0.926008,fer_mc,0.01054,0.009916,0.01119,100000,1054,2027,measured,waterfall
+E5,E5-P22_u8,E5-P22,4096,0.8904,4,256,nms_u8,4,6,7,,20,,,,,tlc_MSB_t10_r3,,,rber_at_fer1e-2,0.0149822,,,200000,1224,2027,measured,"vs C4 u8 0.023% CI [-0.11, 0.155] (paired)"
+E5,E5-P22_u8,E5-P22,4096,0.8904,4,256,nms_u8,4,6,7,,20,,,,,tlc_MSB_t10_r3,0.0145,0.928232,fer_mc,0.00152,0.001288,0.001782,100000,152,2027,measured,waterfall
+E5,E5-P22_u8,E5-P22,4096,0.8904,4,256,nms_u8,4,6,7,,20,,,,,tlc_MSB_t10_r3,0.015,0.926008,fer_mc,0.01072,0.01009,0.01138,100000,1072,2027,measured,waterfall
+E5,E5-M14_u8,E5-M14,4096,0.8904,4+5,256,nms_u8,4,6,7,,20,,,,,tlc_MSB_t10_r3,,,rber_at_fer1e-2,0.0149698,,,200000,1307,2027,measured,"vs C4 u8 -0.059% CI [-0.196, 0.085] (paired)"
+E5,E5-M14_u8,E5-M14,4096,0.8904,4+5,256,nms_u8,4,6,7,,20,,,,,tlc_MSB_t10_r3,0.0145,0.928232,fer_mc,0.00197,0.001705,0.002265,100000,197,2027,measured,waterfall
+E5,E5-M14_u8,E5-M14,4096,0.8904,4+5,256,nms_u8,4,6,7,,20,,,,,tlc_MSB_t10_r3,0.015,0.926008,fer_mc,0.0111,0.01046,0.01177,100000,1110,2027,measured,waterfall
+E5,E5-P22_u8,E5-P22,4096,0.8904,4,256,nms_u8,4,6,7,,20,,,,,BSC,0.0055,0.950802,fer_mc,0,0,6.15e-07,6000000,0,511,measured,"floor check, upper limit only"
+E5,E5-U_u8,E5-U,4096,0.8904,4,256,nms_u8,4,6,7,,20,,,,,BSC,0.0055,0.950802,fer_mc,0,0,6.15e-07,6000000,0,511,measured,"floor check, upper limit only"

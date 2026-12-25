@@ -1,0 +1,19 @@
+{"tag":"start","code":"data/P_c.txt","sec":0,"temp":0.000,"c6":0,"c8":66056.5,"k23":4280.0,"harmful":1092.0,"rowwt":[34,37],"n3":8436,"n4":31}
+{"tag":"run","code":"data/P_c.txt","sec":30,"temp":1.079,"c6":5,"c8":65473.0,"k23":3887.0,"harmful":1347.0,"rowwt":[36,37],"n3":7662,"n4":28}
+{"tag":"run","code":"data/P_c.txt","sec":60,"temp":0.775,"c6":5,"c8":65285.0,"k23":3848.0,"harmful":1383.0,"rowwt":[35,37],"n3":7560,"n4":34}
+{"tag":"run","code":"data/P_c.txt","sec":90,"temp":0.556,"c6":3,"c8":65238.0,"k23":3791.0,"harmful":1383.0,"rowwt":[36,37],"n3":7458,"n4":31}
+{"tag":"run","code":"data/P_c.txt","sec":120,"temp":0.500,"c6":2,"c8":65298.0,"k23":3756.0,"harmful":1397.0,"rowwt":[36,37],"n3":7396,"n4":29}
+{"tag":"clean","code":"data/P_c.txt","sec":147,"temp":0.500,"c6":0,"c8":65316.0,"k23":3780.0,"harmful":1448.0,"rowwt":[35,37],"n3":7464,"n4":24}
+{"tag":"run","code":"data/P_c.txt","sec":150,"temp":0.500,"c6":0,"c8":65281.0,"k23":3765.0,"harmful":1429.0,"rowwt":[35,37],"n3":7434,"n4":24}
+{"tag":"run","code":"data/P_c.txt","sec":180,"temp":0.500,"c6":0,"c8":65257.5,"k23":3757.0,"harmful":1399.0,"rowwt":[35,37],"n3":7402,"n4":28}
+{"tag":"run","code":"data/P_c.txt","sec":200,"temp":0.500,"c6":0,"c8":65257.5,"k23":3757.0,"harmful":1399.0,"rowwt":[35,37],"n3":7402,"n4":28}
+steps 13843 (69/s), mean placements 335.2 (23170/s, 0.00e+00 sims/s), moved 0.47, blocks 3/474, dead ends 249
+{"tag":"final","code":"data/P_c.txt","sec":200,"temp":0.500,"c6":0,"c8":65257.5,"k23":3757.0,"harmful":1399.0,"rowwt":[35,37],"n3":7402,"n4":28}
+{"tag":"start","code":"data/P_d.txt","sec":0,"temp":0.000,"c6":0,"c8":65257.5,"k23":3757.0,"harmful":1399.0,"rowwt":[35,37],"n3":7402,"n4":28}
+{"tag":"run","code":"data/P_d.txt","sec":35,"temp":0.400,"c6":0,"c8":65351.0,"k23":3649.0,"harmful":1319.0,"rowwt":[35,37],"n3":7226,"n4":18}
+{"tag":"run","code":"data/P_d.txt","sec":67,"temp":0.400,"c6":0,"c8":65351.0,"k23":3649.0,"harmful":1319.0,"rowwt":[35,37],"n3":7226,"n4":18}
+{"tag":"run","code":"data/P_d.txt","sec":104,"temp":0.400,"c6":0,"c8":64907.0,"k23":3640.0,"harmful":1378.0,"rowwt":[35,37],"n3":7216,"n4":16}
+{"tag":"run","code":"data/P_d.txt","sec":136,"temp":0.400,"c6":0,"c8":64942.5,"k23":3598.0,"harmful":1346.0,"rowwt":[36,37],"n3":7124,"n4":18}
+{"tag":"run","code":"data/P_d.txt","sec":150,"temp":0.400,"c6":0,"c8":64792.0,"k23":3569.0,"harmful":1340.0,"rowwt":[36,37],"n3":7050,"n4":22}
+steps 2310 (15/s), mean placements 6152.2 (94579/s, 0.00e+00 sims/s), moved 0.47, blocks 22/112, dead ends 856
+{"tag":"final","code":"data/P_d.txt","sec":150,"temp":0.400,"c6":0,"c8":64792.0,"k23":3569.0,"harmful":1340.0,"rowwt":[36,37],"n3":7050,"n4":22}

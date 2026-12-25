@@ -1,0 +1,2 @@
+{"mode":"verify","code":"E5-P22","chan":"bsc","rber":0.0081,"spec":"a7","frames":2000,"mismatch":0,"ferr":144}
+{"mode":"verify","code":"E5-P22","chan":"bsc","rber":0.0081,"spec":"u8","frames":2000,"mismatch":0,"ferr":83}

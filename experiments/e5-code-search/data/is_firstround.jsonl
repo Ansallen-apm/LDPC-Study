@@ -1,0 +1,2 @@
+{"code":"E5-U","amp":7,"tag":"E5-U_is","rber":0.005,"seed":301,"samples":300000,"fails":41235,"fer":7.891e-07,"se":1.09e-08,"rel":0.014,"floor_fer":7.891e-07,"floor_se":1.09e-08,"big_fails":0,"maxshare":0.0007,"ess":5123.1,"meanw":0.989,"sets":69250,"sec":219}
+{"code":"E5-U","amp":7,"tag":"E5-U_is","rber":0.005,"seed":302,"samples":300000,"fails":41079,"fer":8.017e-07,"se":1.12e-08,"rel":0.014,"floor_fer":8.017e-07,"floor_se":1.12e-08,"big_fails":0,"maxshare":0.0007,"ess":5036.0,"meanw":0.986,"sets":69250,"sec":208}

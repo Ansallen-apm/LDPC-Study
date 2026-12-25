@@ -1,0 +1,14 @@
+codes/E5-U.txt rank 4095 tries 1
+codes/E5-P22.txt rank 4095 tries 6
+crit-union 1.16e-06 pilot-union(capped) 7.88e-07
+crit-union 1.5e-06 pilot-union(capped) 1.08e-06
+{"code": "C4", "amp": 7, "p": [0.0075, 0.0078], "errors": [739, 3883], "frames": 200000, "seed": 2026, "rber_at_fer1e2": 0.00768, "delta_pct": 0.0, "ci": [0.0, 0.0]}
+{"code": "C4-orth", "amp": 7, "p": [0.0075, 0.0078], "errors": [748, 3994], "frames": 200000, "seed": 2026, "rber_at_fer1e2": 0.0076761, "delta_pct": -0.051, "ci": [-0.137, 0.045]}
+{"code": "E5-U", "amp": 7, "p": [0.0075, 0.0078], "errors": [759, 3971], "frames": 200000, "seed": 2026, "rber_at_fer1e2": 0.0076757, "delta_pct": -0.057, "ci": [-0.142, 0.04]}
+{"code": "E5-P22", "amp": 7, "p": [0.0075, 0.0078], "errors": [808, 4025], "frames": 200000, "seed": 2026, "rber_at_fer1e2": 0.0076693, "delta_pct": -0.139, "ci": [-0.225, -0.05]}
+codes/E5-M14.txt rank 4096 tries 2
+{"code": "C4", "amp": 7, "p": [0.0075, 0.0078], "errors": [369, 1911], "frames": 100000, "seed": 2026, "rber_at_fer1e2": 0.0076819, "delta_pct": 0.0, "ci": [0.0, 0.0]}
+{"code": "C4-orth", "amp": 7, "p": [0.0075, 0.0078], "errors": [368, 2012], "frames": 100000, "seed": 2026, "rber_at_fer1e2": 0.0076765, "delta_pct": -0.069, "ci": [-0.206, 0.063]}
+{"code": "E5-U", "amp": 7, "p": [0.0075, 0.0078], "errors": [365, 1988], "frames": 100000, "seed": 2026, "rber_at_fer1e2": 0.0076784, "delta_pct": -0.045, "ci": [-0.167, 0.082]}
+{"code": "E5-P22", "amp": 7, "p": [0.0075, 0.0078], "errors": [411, 1964], "frames": 100000, "seed": 2026, "rber_at_fer1e2": 0.0076705, "delta_pct": -0.147, "ci": [-0.278, -0.012]}
+{"code": "E5-M14", "amp": 7, "p": [0.0075, 0.0078], "errors": [371, 1731], "frames": 100000, "seed": 2026, "rber_at_fer1e2": 0.0076931, "delta_pct": 0.147, "ci": [0.018, 0.284]}

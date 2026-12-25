@@ -1,0 +1,6 @@
+{"tag":"E5-U","rber":0.005,"seed":501,"frames":5000000,"ferr":5,"fer":1e-06,"undetected":0,"big":0,"avgit":3.307,"sec":514.0,"kfps":9.7}
+{"tag":"E5-M14","rber":0.005,"seed":501,"frames":5000000,"ferr":3,"fer":6e-07,"undetected":0,"big":0,"avgit":3.288,"sec":519.2,"kfps":9.6}
+{"tag":"E5-P22","rber":0.005,"seed":501,"frames":5000000,"ferr":5,"fer":1e-06,"undetected":0,"big":0,"avgit":3.340,"sec":586.7,"kfps":8.5}
+{"tag":"E5-M14","rber":0.005,"seed":502,"frames":5000000,"ferr":3,"fer":6e-07,"undetected":0,"big":0,"avgit":3.288,"sec":363.1,"kfps":13.8}
+{"tag":"E5-U","rber":0.005,"seed":502,"frames":5000000,"ferr":3,"fer":6e-07,"undetected":0,"big":0,"avgit":3.307,"sec":301.6,"kfps":16.6}
+{"tag":"E5-M14","rber":0.005,"seed":503,"frames":5000000,"ferr":4,"fer":8e-07,"undetected":0,"big":0,"avgit":3.288,"sec":519.8,"kfps":9.6}

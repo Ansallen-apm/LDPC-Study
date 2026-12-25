@@ -1,0 +1,26 @@
+init: 6-cycle orbits 0 after 0.3s
+{"tag":"start","code":"data/U_0.txt","sec":1,"temp":0.000,"c6":0,"c8":66234.5,"k23":4953.0,"harmful":1777.0,"rowwt":[36,37],"n3":9626,"n4":70}
+{"tag":"run","code":"data/U_0.txt","sec":3,"temp":1.000,"c6":0,"c8":65852.5,"k23":4610.0,"harmful":1415.0,"rowwt":[34,37],"n3":8988,"n4":58}
+steps 404 (177/s), mean placements 3.3 (589/s, 7.68e+04 sims/s), moved 0.59, blocks 0/0
+{"tag":"final","code":"data/U_0.txt","sec":3,"temp":1.000,"c6":0,"c8":65852.5,"k23":4610.0,"harmful":1415.0,"rowwt":[34,37],"n3":8988,"n4":58}
+{"tag":"start","code":"data/U_1.txt","sec":0,"temp":0.000,"c6":0,"c8":65852.5,"k23":4610.0,"harmful":1415.0,"rowwt":[34,37],"n3":8988,"n4":58}
+{"tag":"run","code":"data/U_1.txt","sec":209,"temp":0.300,"c6":0,"c8":64690.0,"k23":3865.0,"harmful":838.0,"rowwt":[33,37],"n3":7626,"n4":26}
+{"tag":"run","code":"data/U_1.txt","sec":379,"temp":0.300,"c6":0,"c8":64454.5,"k23":3763.0,"harmful":845.0,"rowwt":[35,37],"n3":7422,"n4":26}
+{"tag":"run","code":"data/U_1.txt","sec":420,"temp":0.300,"c6":0,"c8":64513.0,"k23":3764.0,"harmful":845.0,"rowwt":[35,37],"n3":7416,"n4":28}
+steps 4646 (11/s), mean placements 7599.1 (83982/s, 4.51e+05 sims/s), moved 0.48, blocks 4/28
+{"tag":"final","code":"data/U_1.txt","sec":420,"temp":0.300,"c6":0,"c8":64690.0,"k23":3865.0,"harmful":838.0,"rowwt":[33,37],"n3":7626,"n4":26}
+{"tag":"start","code":"data/U_2.txt","sec":0,"temp":0.000,"c6":0,"c8":64690.0,"k23":3865.0,"harmful":838.0,"rowwt":[33,37],"n3":7626,"n4":26}
+{"tag":"run","code":"data/U_2.txt","sec":60,"temp":0.716,"c6":13,"c8":64826.5,"k23":3912.0,"harmful":761.0,"rowwt":[35,37],"n3":7704,"n4":30}
+{"tag":"run","code":"data/U_2.txt","sec":120,"temp":0.641,"c6":20,"c8":65112.0,"k23":3926.0,"harmful":729.0,"rowwt":[35,37],"n3":7732,"n4":30}
+{"tag":"run","code":"data/U_2.txt","sec":181,"temp":0.573,"c6":22,"c8":65100.0,"k23":3936.0,"harmful":720.0,"rowwt":[34,37],"n3":7744,"n4":32}
+{"tag":"run","code":"data/U_2.txt","sec":242,"temp":0.513,"c6":23,"c8":65153.5,"k23":3965.0,"harmful":712.0,"rowwt":[34,37],"n3":7770,"n4":40}
+{"tag":"run","code":"data/U_2.txt","sec":303,"temp":0.459,"c6":26,"c8":65218.5,"k23":3991.0,"harmful":697.0,"rowwt":[34,37],"n3":7790,"n4":48}
+{"tag":"run","code":"data/U_2.txt","sec":364,"temp":0.410,"c6":27,"c8":65294.0,"k23":4017.0,"harmful":694.0,"rowwt":[34,37],"n3":7826,"n4":52}
+{"tag":"run","code":"data/U_2.txt","sec":425,"temp":0.367,"c6":26,"c8":65218.5,"k23":3991.0,"harmful":697.0,"rowwt":[34,37],"n3":7790,"n4":48}
+{"tag":"run","code":"data/U_2.txt","sec":494,"temp":0.350,"c6":25,"c8":65294.0,"k23":4004.0,"harmful":703.0,"rowwt":[34,37],"n3":7840,"n4":42}
+{"tag":"run","code":"data/U_2.txt","sec":561,"temp":0.350,"c6":25,"c8":65294.0,"k23":4004.0,"harmful":703.0,"rowwt":[34,37],"n3":7840,"n4":42}
+{"tag":"run","code":"data/U_2.txt","sec":624,"temp":0.350,"c6":4,"c8":64713.5,"k23":3992.0,"harmful":933.0,"rowwt":[35,37],"n3":7824,"n4":40}
+{"tag":"start","code":"data/U_2.txt","sec":0,"temp":0.000,"c6":0,"c8":64690.0,"k23":3865.0,"harmful":838.0,"rowwt":[33,37],"n3":7626,"n4":26}
+{"tag":"run","code":"data/U_2.txt","sec":60,"temp":0.300,"c6":0,"c8":64690.0,"k23":3865.0,"harmful":838.0,"rowwt":[33,37],"n3":7626,"n4":26}
+steps 6710 (111/s), mean placements 4.9 (542/s, 5.15e+04 sims/s), moved 0.51, blocks 0/0
+{"tag":"final","code":"data/U_2.txt","sec":60,"temp":0.300,"c6":0,"c8":64690.0,"k23":3865.0,"harmful":838.0,"rowwt":[33,37],"n3":7626,"n4":26}

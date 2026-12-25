@@ -1,0 +1,8 @@
+{"opts":"--Z 512 --mb 8 --nb 73","tag":"final","code":"data/smoke.txt","sec":13,"temp":0.500,"c6":0,"c8":31764.0,"k23":1637.0,"ts58":1637.0,"harmful":0.0,"rowwt":[35,37],"n3":3242,"n4":8}
+{"opts":"--payload 8192 --Z 512","tag":"final","code":"data/smoke.txt","sec":13,"temp":1.000,"c6":0,"c8":30514.5,"k23":493.0,"ts58":493.0,"harmful":0.0,"rowwt":[34,37],"n3":982,"n4":1}
+{"opts":"--payload 2048 --Z 128 --rate 0.89","out":"data/smoke.txt","girth8":0}
+{"opts":"--payload 4096 --rate 0.87","tag":"final","code":"data/smoke.txt","sec":13,"temp":1.000,"c6":0,"c8":33482.5,"k23":841.0,"ts58":841.0,"harmful":0.0,"rowwt":[29,32],"n3":1682,"n4":0}
+{"opts":"--payload 4096 --rate 0.91","out":"data/smoke.txt","girth8":0}
+{"opts":"--payload 4096 --mix 3:20,4:126","tag":"final","code":"data/smoke.txt","sec":15,"temp":1.000,"c6":0,"c8":46930.5,"k23":1693.0,"ts58":1198.0,"harmful":0.0,"rowwt":[34,36],"n3":3370,"n4":4}
+{"opts":"--payload 4096 --D 3 --T 16 --slots 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15","tag":"final","code":"data/smoke.txt","sec":13,"temp":1.000,"c6":0,"c8":65084.0,"k23":3603.0,"ts58":3603.0,"harmful":0.0,"rowwt":[35,37],"n3":7110,"n4":24}
+{"opts":"--Z 128 --mb 32 --nb 292","tag":"final","code":"data/smoke.txt","sec":19,"temp":1.000,"c6":0,"c8":127795.0,"k23":7095.0,"ts58":7095.0,"harmful":0.0,"rowwt":[35,37],"n3":13966,"n4":56}

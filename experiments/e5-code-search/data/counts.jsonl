@@ -1,0 +1,6 @@
+{"tag":"report","code":"../../sim/codes/C4.txt","sec":0,"temp":0.000,"c6":0,"c8":67470.0,"k23":5055.0,"ts58":4727.0,"harmful":1814.0,"rowwt":[36,37],"n3":9806,"n4":76}
+{"tag":"report","code":"../../sim/codes/C4-orth.txt","sec":0,"temp":0.000,"c6":0,"c8":70870.5,"k23":6063.0,"ts58":6063.0,"harmful":2132.0,"rowwt":[36,37],"n3":11502,"n4":156}
+{"tag":"report","code":"codes/E5-U.txt","sec":0,"temp":0.000,"c6":0,"c8":63516.0,"k23":3069.0,"ts58":3069.0,"harmful":1127.0,"rowwt":[35,37],"n3":6090,"n4":12}
+{"tag":"report","code":"codes/E5-P22.txt","sec":0,"temp":0.000,"c6":0,"c8":64792.0,"k23":3569.0,"ts58":3569.0,"harmful":1340.0,"rowwt":[36,37],"n3":7050,"n4":22}
+{"tag":"report","code":"codes/E5-M14.txt","sec":0,"temp":0.000,"c6":0,"c8":83709.0,"k23":6770.0,"ts58":2095.0,"harmful":802.0,"rowwt":[36,39],"n3":13068,"n4":118}
+{"tag":"report","code":"data/U_harmful838.txt","sec":0,"temp":0.000,"c6":0,"c8":64690.0,"k23":3865.0,"ts58":3865.0,"harmful":838.0,"rowwt":[33,37],"n3":7626,"n4":26}

@@ -1,0 +1,11 @@
+{"code": "C4", "dec": "u8", "channel": "bsc", "rbers": [0.0077, 0.0081], "errors": [496, 3731], "frames": 100000, "seed": 2027, "rber_at_fer1e2": 0.007838994948122225, "delta_pct": 0.0, "ci": [0.0, 0.0]}
+{"code": "E5-U", "dec": "u8", "channel": "bsc", "rbers": [0.0077, 0.0081], "errors": [486, 3754], "frames": 100000, "seed": 2027, "rber_at_fer1e2": 0.007841177409487787, "delta_pct": 0.028, "ci": [-0.147, 0.205]}
+{"code": "E5-P22", "dec": "u8", "channel": "bsc", "rbers": [0.0077, 0.0081], "errors": [519, 3806], "frames": 100000, "seed": 2027, "rber_at_fer1e2": 0.007831668634101055, "delta_pct": -0.093, "ci": [-0.255, 0.061]}
+{"code": "E5-M14", "dec": "u8", "channel": "bsc", "rbers": [0.0077, 0.0081], "errors": [366, 2997], "frames": 100000, "seed": 2027, "rber_at_fer1e2": 0.007891202895424944, "delta_pct": 0.666, "ci": [0.504, 0.822]}
+{"code": "C4", "dec": "u8", "channel": "tlc_MSB_t10_r3", "rbers": [0.0145, 0.015], "errors": [138, 1092], "frames": 100000, "seed": 2027, "rber_at_fer1e2": 0.01497872604624088, "delta_pct": 0.0, "ci": [0.0, 0.0]}
+{"code": "E5-U", "dec": "u8", "channel": "tlc_MSB_t10_r3", "rbers": [0.0145, 0.015], "errors": [140, 1054], "frames": 100000, "seed": 2027, "rber_at_fer1e2": 0.014986973717770979, "delta_pct": 0.055, "ci": [-0.072, 0.191]}
+{"code": "E5-P22", "dec": "u8", "channel": "tlc_MSB_t10_r3", "rbers": [0.0145, 0.015], "errors": [152, 1072], "frames": 100000, "seed": 2027, "rber_at_fer1e2": 0.01498220384113981, "delta_pct": 0.023, "ci": [-0.11, 0.155]}
+{"code": "E5-M14", "dec": "u8", "channel": "tlc_MSB_t10_r3", "rbers": [0.0145, 0.015], "errors": [197, 1110], "frames": 100000, "seed": 2027, "rber_at_fer1e2": 0.01496981915749695, "delta_pct": -0.059, "ci": [-0.196, 0.085]}
+crit-union 6.88e-12 pilot-union(capped) 1.77e-12
+crit-union 8.6e-12 pilot-union(capped) 8.97e-13
+done

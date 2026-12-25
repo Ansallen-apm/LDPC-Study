@@ -1,0 +1,9 @@
+{"tag":"start","code":"data/U_b.txt","sec":0,"temp":0.000,"c6":0,"c8":64690.0,"k23":3865.0,"harmful":838.0,"rowwt":[33,37],"n3":7626,"n4":26}
+{"tag":"run","code":"data/U_b.txt","sec":75,"temp":0.300,"c6":0,"c8":64690.0,"k23":3865.0,"harmful":838.0,"rowwt":[33,37],"n3":7626,"n4":26}
+{"tag":"run","code":"data/U_b.txt","sec":164,"temp":0.300,"c6":0,"c8":64690.0,"k23":3865.0,"harmful":838.0,"rowwt":[33,37],"n3":7626,"n4":26}
+{"tag":"run","code":"data/U_b.txt","sec":203,"temp":0.300,"c6":0,"c8":64690.0,"k23":3865.0,"harmful":838.0,"rowwt":[33,37],"n3":7626,"n4":26}
+{"tag":"run","code":"data/U_b.txt","sec":237,"temp":0.300,"c6":0,"c8":64690.0,"k23":3865.0,"harmful":838.0,"rowwt":[33,37],"n3":7626,"n4":26}
+{"tag":"run","code":"data/U_b.txt","sec":271,"temp":0.300,"c6":0,"c8":64690.0,"k23":3865.0,"harmful":838.0,"rowwt":[33,37],"n3":7626,"n4":26}
+{"tag":"run","code":"data/U_b.txt","sec":300,"temp":0.300,"c6":0,"c8":64690.0,"k23":3865.0,"harmful":838.0,"rowwt":[33,37],"n3":7626,"n4":26}
+steps 4968 (17/s), mean placements 2760.2 (45659/s, 4.09e+05 sims/s), moved 0.50, blocks 0/37, dead ends 21
+{"tag":"final","code":"data/U_b.txt","sec":300,"temp":0.300,"c6":0,"c8":64690.0,"k23":3865.0,"harmful":838.0,"rowwt":[33,37],"n3":7626,"n4":26}

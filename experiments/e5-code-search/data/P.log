@@ -1,0 +1,16 @@
+init: 6-cycle orbits 0 after 2.2s
+{"tag":"start","code":"data/P_0.txt","sec":3,"temp":0.000,"c6":0,"c8":73355.0,"k23":6540.0,"harmful":2345.0,"rowwt":[35,37],"n3":12496,"n4":146}
+{"tag":"run","code":"data/P_0.txt","sec":5,"temp":1.000,"c6":0,"c8":71702.5,"k23":5913.0,"harmful":1871.0,"rowwt":[35,37],"n3":11382,"n4":111}
+steps 278 (111/s), mean placements 3.5 (391/s, 5.81e+04 sims/s), moved 0.64, blocks 0/0
+{"tag":"final","code":"data/P_0.txt","sec":5,"temp":1.000,"c6":0,"c8":71702.5,"k23":5913.0,"harmful":1871.0,"rowwt":[35,37],"n3":11382,"n4":111}
+{"tag":"start","code":"data/P_1.txt","sec":0,"temp":0.000,"c6":0,"c8":71702.5,"k23":5913.0,"harmful":1871.0,"rowwt":[35,37],"n3":11382,"n4":111}
+{"tag":"run","code":"data/P_1.txt","sec":144,"temp":0.300,"c6":0,"c8":71702.5,"k23":5913.0,"harmful":1871.0,"rowwt":[35,37],"n3":11382,"n4":111}
+{"tag":"run","code":"data/P_1.txt","sec":311,"temp":0.300,"c6":0,"c8":71702.5,"k23":5913.0,"harmful":1871.0,"rowwt":[35,37],"n3":11382,"n4":111}
+{"tag":"run","code":"data/P_1.txt","sec":371,"temp":0.300,"c6":0,"c8":70518.0,"k23":5423.0,"harmful":1583.0,"rowwt":[35,37],"n3":10502,"n4":86}
+{"tag":"run","code":"data/P_1.txt","sec":380,"temp":0.300,"c6":0,"c8":70518.0,"k23":5423.0,"harmful":1583.0,"rowwt":[35,37],"n3":10502,"n4":86}
+steps 4917 (13/s), mean placements 7807.5 (100922/s, 3.73e+05 sims/s), moved 0.50, blocks 0/35
+{"tag":"final","code":"data/P_1.txt","sec":380,"temp":0.300,"c6":0,"c8":70518.0,"k23":5423.0,"harmful":1583.0,"rowwt":[35,37],"n3":10502,"n4":86}
+{"tag":"start","code":"data/P_2.txt","sec":0,"temp":0.000,"c6":0,"c8":70518.0,"k23":5423.0,"harmful":1583.0,"rowwt":[35,37],"n3":10502,"n4":86}
+{"tag":"run","code":"data/P_2.txt","sec":50,"temp":0.300,"c6":0,"c8":70343.5,"k23":5366.0,"harmful":1575.0,"rowwt":[35,37],"n3":10428,"n4":76}
+steps 8150 (162/s), mean placements 3.2 (512/s, 6.75e+04 sims/s), moved 0.50, blocks 0/0
+{"tag":"final","code":"data/P_2.txt","sec":50,"temp":0.300,"c6":0,"c8":70343.5,"k23":5366.0,"harmful":1575.0,"rowwt":[35,37],"n3":10428,"n4":76}

@@ -1,0 +1,31 @@
+heavy columns 11 after 20s, 47 tries
+heavy columns 13 after 42s, 94 tries
+heavy columns 14 after 63s, 144 tries
+heavy columns 14 after 83s, 211 tries
+heavy columns 14 after 104s, 289 tries
+heavy columns 14 after 124s, 381 tries
+heavy columns 14 after 145s, 477 tries
+heavy columns 14 after 165s, 584 tries
+heavy columns 14 after 187s, 660 tries
+heavy columns 14 after 207s, 722 tries
+heavy columns 14 after 227s, 839 tries
+heavy columns 14 after 240s, 889 tries
+{"tag":"start","code":"data/M_1.txt","sec":240,"temp":0.000,"c6":0,"c8":84659.5,"k23":7350.0,"ts58":2579.0,"harmful":0.0,"rowwt":[36,39],"n3":14144,"n4":139}
+{"tag":"run","code":"data/M_1.txt","sec":267,"temp":0.467,"c6":0,"c8":83774.5,"k23":7026.0,"ts58":2232.0,"harmful":0.0,"rowwt":[35,39],"n3":13508,"n4":136}
+{"tag":"run","code":"data/M_1.txt","sec":291,"temp":0.440,"c6":0,"c8":83817.5,"k23":7016.0,"ts58":2221.0,"harmful":0.0,"rowwt":[36,39],"n3":13504,"n4":132}
+{"tag":"run","code":"data/M_1.txt","sec":321,"temp":0.409,"c6":0,"c8":83496.5,"k23":6829.0,"ts58":2200.0,"harmful":0.0,"rowwt":[36,39],"n3":13162,"n4":124}
+{"tag":"run","code":"data/M_1.txt","sec":340,"temp":0.400,"c6":0,"c8":83843.0,"k23":6827.0,"ts58":2127.0,"harmful":0.0,"rowwt":[35,39],"n3":13166,"n4":122}
+steps 1494 (15/s), mean placements 1052.0 (15661/s, 0.00e+00 sims/s), moved 0.49, blocks 3/70, dead ends 5846
+{"tag":"final","code":"data/M_1.txt","sec":340,"temp":0.400,"c6":0,"c8":83843.0,"k23":6827.0,"ts58":2127.0,"harmful":0.0,"rowwt":[35,39],"n3":13166,"n4":122}
+heavy columns 14 after 20s, 76 tries
+heavy columns 14 after 40s, 164 tries
+heavy columns 14 after 61s, 267 tries
+heavy columns 14 after 81s, 346 tries
+heavy columns 14 after 91s, 391 tries
+{"tag":"start","code":"data/M_2.txt","sec":91,"temp":0.000,"c6":0,"c8":83843.0,"k23":6827.0,"ts58":2127.0,"harmful":0.0,"rowwt":[35,39],"n3":13166,"n4":122}
+{"tag":"run","code":"data/M_2.txt","sec":120,"temp":0.461,"c6":0,"c8":83843.0,"k23":6827.0,"ts58":2127.0,"harmful":0.0,"rowwt":[35,39],"n3":13166,"n4":122}
+{"tag":"run","code":"data/M_2.txt","sec":140,"temp":0.437,"c6":0,"c8":83843.0,"k23":6827.0,"ts58":2127.0,"harmful":0.0,"rowwt":[35,39],"n3":13166,"n4":122}
+{"tag":"run","code":"data/M_2.txt","sec":163,"temp":0.410,"c6":0,"c8":83843.0,"k23":6827.0,"ts58":2127.0,"harmful":0.0,"rowwt":[35,39],"n3":13166,"n4":122}
+{"tag":"run","code":"data/M_2.txt","sec":181,"temp":0.400,"c6":0,"c8":83709.0,"k23":6770.0,"ts58":2095.0,"harmful":0.0,"rowwt":[36,39],"n3":13068,"n4":118}
+steps 1299 (14/s), mean placements 742.1 (10673/s, 0.00e+00 sims/s), moved 0.50, blocks 0/49, dead ends 2602
+{"tag":"final","code":"data/M_2.txt","sec":181,"temp":0.400,"c6":0,"c8":83709.0,"k23":6770.0,"ts58":2095.0,"harmful":0.0,"rowwt":[36,39],"n3":13068,"n4":118}

@@ -1,13 +1,13 @@
 # LDPC 解碼硬體研究：總覽
 
-日期：2026-12-25｜狀態：E1–E4、E6 完成，E5 執行中；已有單元級 RTL，尚未做佈局繞線｜細節見 `experiments/`、`papers/`、`research/`
+日期：2026-12-25｜狀態：E1–E6 完成；`u8` 的加長 floor 驗證執行中；已有單元級 RTL，尚未做佈局繞線｜細節見 `experiments/`、`papers/`、`research/`
 
 ## 1. 目前的答案
 
 **第二輪找到明確的領先方案：CL2 bit-flipping 第一級，加上改良的 4-bit min-sum（`u8`）。最大的未知數仍是 error floor 能否到 3.3e-11。**
 
 1. **解碼器改用 `u8`，取代原基準。** 位寬不變，只把 check node 輸出改成非均勻表。可容忍 RBER 高約 2%，且直接模擬沒有再看到 floor。
-2. **原基準（振幅 7、×12/16）不能用。** 硬讀取 RBER 0.5% 的 FER 約 1e-6。
+2. **原基準（振幅 7、×12/16）不能用，換碼也救不了。** 硬讀取 RBER 0.5% 的 FER 約 1e-6；同規格下重新搜尋碼只改善約三分之一。
 3. **`u8` 尚未證明達標。** 直接模擬只能證明 BSC 0.55% 的 FER 低於約 4e-8（C4）；1e-8 的驗證執行中，3.3e-11 要靠 FPGA。
 4. **能耗上 CL2 第一級值得採用。** 每次迭代約為 min-sum 的 4%，每 frame 估計省 83–87%；所有不利假設疊加時只省 13–53%。代價約 17% 面積。
 5. **正交分層的 C4-orth 沒有可測的 waterfall 損失**，但吞吐量優勢比預期小，舊解碼器的 floor 也較高。
@@ -24,7 +24,7 @@
 | [E3 error floor](experiments/e3-error-floor/REPORT.md) | 工具在短碼上誤差約 ±20%；測到基準解碼器的高 floor | 新 seed 確認高 floor（`results/e3_recheck.csv`） |
 | [E4 壓低 floor](experiments/e4-floor-decoder/REPORT.md) | `u8` 有條件通過；備選為振幅 7 失敗後以 `u8` 重試 | 凍結模擬器、新 seed，RBER 0.78%：C4 失敗 187→81，C4-orth 198→87（各 1 萬 frames） |
 | [E6 RTL 能耗](experiments/e6-rtl-energy/REPORT.md) | ρ≈0.036，單因子範圍 0.027–0.068，過門檻 | 新 seed 重跑 RTL 對參考模型：CL2 150、min-sum 80 frames，零不一致。**功耗流程未獨立重做** |
-| E5 碼搜尋 | 執行中 | – |
+| [E5 碼搜尋](experiments/e5-code-search/REPORT.md) | **10 倍目標未達成**：最好的同規格碼只把舊解碼器的 floor 降到約 0.66 倍 [IS]；改用 `u8` 後新碼沒有已證明的價值。維持 C4／C4-orth | 另寫程式重算五個碼的 (5,8) 總數，完全相同（`results/count58.py`）；floor 與 waterfall 未重跑 |
 
 **IS 的限制**
 - E3 校準未完全符合事前判準：8 個點有 1 個（BSC 0.30%）信賴區間未重疊。
@@ -53,13 +53,16 @@ E6 的能耗以原 min-sum 量測，**`u8` 的 check node 尚未合成**。沒�
 | 3-bit min-sum 是候選預設 | E4 重新調參後仍損失約 6%，降為省面積選項 |
 | 3 次讀取可容忍 RBER 約 1.63% | 只適用於高斯通道；接近實測的尾端（t，ν=10）約 1.45–1.5% |
 | BF 收斂太慢，A 優勢大減（§3） | 只適用於 PGDBF；CL2 在 0.4% 平均 4.6 次 |
+| 有害的 (5,8) 為 1,830（C4）與 2,154（C4-orth）個 orbit（E3） | 那只是無雜訊時會卡住的子集；全部 4,727 與 6,063 個都有害，總數決定舊解碼器的 floor |
 | C4-orth 尚不存在 | 已完成，見 `sim/codes/C4-orth.txt` |
 | Momentum 無增益 | 未定論；文獻的 dv=4 設定我們沒測過 |
+
+**碼率是下一個值得探索的方向（舊解碼器）**：碼率 0.890→0.867 時 (5,8) 由 3,169 降到 444，推算 floor 約降為 C4 的 1/11。這只由結構推算，沒有模擬；`u8` 下是否成立未知。
 
 ### 下一步
 
 1. **延長 `u8` 的 floor 驗證**：BSC 0.55%，目標每個碼 3e8 frames；收集失敗樣本後重建 trapping set 清單。
-2. **E5 的新碼改用 `u8` 評估**，(5,8) 數量可能不再是正確的搜尋目標。
+2. **找出 `u8` 的主導失敗結構**，之後才值得再搜尋碼；(5,8) 數量可能不再是正確的目標。
 3. **合成 `u8` 的 check node**，並最佳化 CL2 的初始 syndrome 計算（占 A 在 0.2% 能耗的 55%）。
 4. **DSE**：參數空間與格式見 [`dse/`](dse/README.md)，評分用 [benchmark v1](benchmark/README.md)。
 5. **FPGA 驗證**：3.3e-11 需約 9.2e10 frames 零錯誤，軟體做不到。

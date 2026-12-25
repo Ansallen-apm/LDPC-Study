@@ -1,0 +1,5 @@
+{"tag":"start","code":"data/UT_2.txt","sec":0,"temp":0.000,"c6":0,"c8":63393.0,"k23":3093.0,"harmful":1089.0,"rowwt":[35,37],"n3":6118,"n4":17}
+{"tag":"run","code":"data/UT_2.txt","sec":220,"temp":0.500,"c6":0,"c8":63516.0,"k23":3069.0,"harmful":1127.0,"rowwt":[35,37],"n3":6090,"n4":12}
+{"tag":"run","code":"data/UT_2.txt","sec":240,"temp":0.500,"c6":0,"c8":63516.0,"k23":3069.0,"harmful":1127.0,"rowwt":[35,37],"n3":6090,"n4":12}
+steps 2269 (9/s), mean placements 15621.2 (147527/s, 0.00e+00 sims/s), moved 0.51, blocks 2/14, dead ends 7
+{"tag":"final","code":"data/UT_2.txt","sec":240,"temp":0.500,"c6":0,"c8":63516.0,"k23":3069.0,"harmful":1127.0,"rowwt":[35,37],"n3":6090,"n4":12}
