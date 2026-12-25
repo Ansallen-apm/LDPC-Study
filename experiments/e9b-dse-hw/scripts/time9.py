@@ -13,7 +13,7 @@ def sta(d, delays, outs):
     if key in memo: return memo[key]
     t = f'read_lef {PL}/lef/asap7_tech_1x_201209.lef\nread_lef {PL}/lef/asap7sc7p5t_28_R_1x_220121a.lef\nread_liberty {W}/lib/asap7/sta.lib\nread_db {d}/unit.odb\ncreate_clock -name c -period {PER} [get_ports clk]\nset_input_delay 0 -clock c [all_inputs]\nset_output_delay 0 -clock c [all_outputs]\nsource {PL}/setRC.tcl\nestimate_parasitics -placement\n'
     for b, v in delays.items(): t += f'set_input_delay {v} -clock c [get_ports {{{b}[*]}}]\n'
-    t += 'puts "W"\nreport_checks -path_delay max -format end -group_count 1 -to [all_registers -data_pins -edge_triggered]\nreport_checks -path_delay max -format end -group_count 1 -to [all_outputs]\n' + ''.join(f'puts "O {o}"\nreport_checks -path_delay max -format end -group_count 1 -to [get_ports {{{o}[*]}}]\n' for o in outs)+'puts END\nexit\n'
+    t += 'puts "W"\ncatch {report_checks -path_delay max -format end -group_count 1 -to [all_registers -data_pins -edge_triggered]}\nreport_checks -path_delay max -format end -group_count 1 -to [all_outputs]\n' + ''.join(f'puts "O {o}"\nreport_checks -path_delay max -format end -group_count 1 -to [get_ports {{{o}[*]}}]\n' for o in outs)+'puts END\nexit\n'
     f = f'{W}/sta_{os.getpid()}.tcl'; open(f, 'w').write(t); r = subprocess.run([f'{W}/dl/orpkg/bin/openroad', '-no_splash', '-exit', f], capture_output=True, text=True, env=env).stdout; os.remove(f)
     try: ws = min([float(x[-1]) for x in re.findall(r'^\S+ \([^)]*\)\s+(\S+)\s+(\S+)\s+(\S+)\s+\(\w+\)\s*$', r.split('\nW\n')[1].split('\nO ')[0], re.M)] or [PER]); q = {o: PER-float(re.search(r'\(output\)\s+(\S+)\s+(\S+)\s+(\S+)', r.split(f'O {o}\n')[1])[3]) for o in outs}
     except Exception: print(r[-1500:]); raise
