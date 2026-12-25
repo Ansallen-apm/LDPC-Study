@@ -1,0 +1,90 @@
+"""Named configurations and the sampled units of each decoder: module, parameters, ports, how many copies the full decoder has, and the RTL
+expression written to the activity trace. Used by gen_dump.py (RTL side) and flow.py (gate side). Codes: add an entry to CODES (e.g. from E9a)."""
+import json, math, os, itertools
+def clog2(n): return max(1, math.ceil(math.log2(n)))
+R_ = os.path.dirname(os.path.abspath(__file__))+'/../../..'
+CODES = {'C4': f'{R_}/sim/codes/C4.txt', 'C4o': f'{R_}/sim/codes/C4-orth.txt'}  # name -> base matrix
+POOLS = {'C4': f'{R_}/experiments/e1-fast-bf/raw/pool_C4.txt.bin', 'C4o': f'{R_}/experiments/e1-fast-bf/raw/pool_C4-orth.txt.bin'}  # codewords
+# check-node output tables: thresholds on |Q| and |R| per index
+TABLES = {'u8': ([1, 3, 4, 5, 6, 7, 11], [0, 1, 2, 3, 3, 4, 5, 8]), 'u8m': ([1, 3, 4, 6, 7, 11], [0, 1, 2, 3, 4, 5, 8])}  # same function
+def tabpar(cfg):
+    th, rc = TABLES[cfg['TAB']]; pk = lambda x, w: sum(v << (w*i) for i, v in enumerate(x)); rc = rc+[rc[-1]]*(8-len(rc))
+    return dict(NT=len(th), RB=max(rc).bit_length(), PTREE=1, TREE=1, THR=f"40'h{pk(th, 5):x}", REC=f"32'h{pk(rc, 4):x}")
+def ms_units(j, cfg):
+    Z, W, NS, QP, QM, F, C, P, CN = j['Z'], j['W'], j['NS'], cfg['QP'], cfg['QM'], j['F'], j['C'], j['P'], j['CN']; ZF = Z//F; SW = clog2(ZF); B = ZF*QP; U = {}; WT = W*P; WC = C*NS*F
+    pp, pq, pm = cfg['PIPE']; ni, no = j['ms_lane_inputs'], j['ms_col_lanes']; lat, dmx, inv, ord_, rdr = (cfg.get(x, 0) for x in ('LATCH', 'DMX', 'INV', 'ORD', 'RDR'))
+    six = sorted(range(WT), key=lambda k: (abs(ni[k]-sum(ni)/WT), k)); k = cfg.get('lane', sorted(six[:2])[-1]); N = ni[k]*F
+    U[f'ms_lane{k}'] = dict(grp='lane', mod='rdlane', count=WT, par=dict(Z=ZF, B=QP, N=N, REG=pp, ORD=ord_), ucg='en',
+        inp=[('en', 1, 'v1'), ('d', N*B, f'g_lane[{k}].di'), ('sel', N, f'sel[{k*CN*F} +: {N}]'), ('sh', SW, f'sh[{k*SW} +: {SW}]')], out=[('q', B, f'lane[{k*B} +: {B}]')])
+    RW = W+2*(QM-1)+clog2(W); ln = ni[:W] if dmx else [1]*W; TE = sum(ln)
+    for z in cfg.get('zs', [0]):
+        g = f'g_np[0].g_cnu[{z}]'
+        U[f'ms_cmem{z}'] = dict(grp='cmem', mod='ms_cmem', count=ZF*P, par=dict(MB=WC, RW=RW, RR=rdr), ucg='we|re' if rdr else 'we',
+            inp=[('we', 1, 'vv[S4]'), ('wsel', WC, 'wsel'), ('wd', RW, g+'.wr'), ('re', 1, 'vv[SR]'), ('rsel', WC, 'rsel')], out=[('rd', RW, g+'.rd')])
+        U[f'ms_cnu{z}'] = dict(grp='cnu', mod='ms_cnu', count=ZF*P, par=dict(W=W, QM=QM, QP=QP, NUM=0, SM=1, PIPE_Q=pq, PIPE_M=pm, HOLE=cfg.get('HOLE', 1), LATCH=lat, DMX=dmx, INV=inv, TE=TE, LN=f"{4*W}'h{sum(n << (4*i) for i, n in enumerate(ln)):x}", **tabpar(cfg)), ucg='v2|v3',
+            inp=[('v2', 1, 'vv[S2]'), ('first2', 1, 't2[TW-1]'), ('rd', RW, g+'.rd'), ('used', W, f'used2[0 +: {W}]'), ('p', W*QP, g+'.cp'), ('v3', 1, 'vv[S3]'), ('used4', W, f'used4[0 +: {W}]'), ('v4', 1, 'vv[S4]'), ('ds', TE, 'g_np[0].ds')],
+            out=[('wr', RW, g+'.wr'), ('l', TE*QP, g+'.cl'), ('clean', 1, f'clean[{z}]')])
+    nb = j['nb']; ty = [N for N in sorted(set(no)) if no.count(N) > .1*nb]
+    for N in ty:
+        cs = [c for c in range(nb) if no[c] == N]; c = cs[len(cs)//4]
+        U[f'ms_col{c}'] = dict(grp='col', mod='ms_appcol', count=len(cs)*F*nb/sum(no.count(n) for n in ty), par=dict(Z=ZF, QP=QP, N=N, C=C, GATED=dmx), ucg='(|ld)|((|we)&(|wc))',
+            inp=[('ld', C, f'g_col[{c}].ldc'), ('ld_d', B, f'g_col[{c}].g_f[0].ldf'), ('we', N, f'g_col[{c}].g_f[0].wef'), ('wc', C, 'wc'), ('wd', N*B, f'g_col[{c}].wd'), ('rsel', C, f'crs[{c*C} +: {C}]')], out=[('q', B, f'cq[{c*F*B} +: {B}]')])
+    return U
+OPT = ('ISO', 'LATCH', 'WP', 'DMX', 'ORD', 'OM')
+def spread(ids, val, n, key=lambda e: 0):
+    """n of ids whose mean val is closest to the overall mean, from as many different classes (key) as possible"""
+    m = sum(map(val, ids))/len(ids); best = min(itertools.combinations(ids, min(n, len(ids))), key=lambda c: (-len({key(e) for e in c}), round(abs(sum(map(val, c))/len(c)-m), 6), c)); return list(best)
+def bf_units(j, cfg):
+    Z, MB, G, NE, CN, pc = j['Z'], j['mb'], j['G'], j['NE'], j['CN'], j['pc']; SW = clog2(Z); CH = 32; U = {}; dv = j['dv_slot']; M = MB*Z; CW = clog2(M+1); SB = clog2(pc)
+    slot = [p for p in range(pc) for _ in range(dv[p])]; fix = j['bf_fix']; iso, lat, wp, dmx, ord_, om = (cfg.get(k, 0) for k in OPT); li, rl = j['bf_lane_inputs'], j['bf_layer_lanes']; nrot = NE-sum(fix)
+    es = cfg.get('es') or spread([e for e in range(NE) if not fix[e]], lambda e: li[e], 4, lambda e: slot[e]); assert lat and dmx and om and not any(fix[e] for e in es)
+    for e in es:
+        N = li[e]
+        U[f'bf_lane{e}'] = dict(grp='lane', mod='rdlane', count=nrot/len(es), par=dict(Z=Z, B=1, N=N, REG=1, ORD=ord_), ucg='en',
+            inp=[('en', 1, 'v1'), ('d', N*Z, f'g_e[{e}].di'), ('sel', N, f'sel[{e*CN} +: {N}]'), ('sh', SW, f'shr[{e*SW} +: {SW}]')], out=[('q', Z, f'sl[{e*Z} +: {Z}]')])
+        U[f'bf_flane{e}'] = dict(grp='flane', mod='bf_flane', count=nrot/len(es), par=dict(Z=Z, N=N, DMX=dmx, ORD=ord_), ucg="1'b1",
+            inp=[('en', 1, f'(v3 & anyf[{slot[e]}])'), ('d', Z, f'flip[{slot[e]*Z} +: {Z}]'), ('sh', SW, f'g_e[{e}].s3'), ('sel', N, f'(g_e[{e}].ds[0 +: {N}] & {{{N}{{v3 & anyf[{slot[e]}]}}}})')], out=[('q', N*Z, f'fd[{e*CN*Z} +: {N*Z}]')])
+    fx = {}
+    for e in range(NE):
+        if fix[e]: fx.setdefault(li[e], []).append(e)
+    for N, l in fx.items():
+        e = l[0]; U[f'bf_zlane{e}'] = dict(grp=f'zlane{N}', mod='sellane', count=len(l), par=dict(Z=Z, N=N), ucg='en',
+            inp=[('en', 1, 'v1'), ('d', N*Z, f'g_e[{e}].g_fix.dr'), ('sel', N, f'sel[{e*CN} +: {N}]')], out=[('q', Z, f'sl[{e*Z} +: {Z}]')])
+    first = {}; hi = [p for p in range(pc) if dv[p] > min(dv)]; lo = [p for p in range(pc) if dv[p] == min(dv)]; ps = sorted(hi[:1]+lo[:(3 if hi else 4)])
+    for p, c in cfg.get('sl') or [(p, (3*i) % (Z//CH)) for i, p in enumerate(ps)]:
+        n = f'bf_slice{p}_{c}'; first.setdefault(dv[p], n); k = len([x for x in ps if dv[x] == dv[p]])
+        U[n] = dict(grp='slice', mod='bf_slice', count=Z//CH*len(hi if p in hi else lo)/k, par=dict(DEPTH=G, W=CH, DV=dv[p], MIS=cfg['MIS']), ucg='en1|en2|ld', same=first[dv[p]],
+            inp=[('en1', 1, 'v1'), ('rsel', G, 'rsel'), ('en2', 1, '(v2&~done)'), ('wsel', G, 'wsel'), ('ld', 1, 'ld2'), ('ld_d', CH, f'ldd2[{p*Z+c*CH} +: {CH}]'), ('s', dv[p]*CH, f'g_p[{p}].g_c[{c}].si'), ('act', 40, 'act')],
+            out=[('flip', CH, f'flip[{p*Z+c*CH} +: {CH}]'), ('y', G*CH, f'g_p[{p}].g_c[{c}].y'), ('m', G*CH, f'g_p[{p}].g_c[{c}].m'), ('anyn', 1, f'g_p[{p}].an[{c}]')])
+    rs = cfg.get('rs') or spread(list(range(MB)), lambda r: rl[r], 4)
+    for r in rs:
+        l = rl[r]; le = [e for e in range(NE) if r in j['bf_el'][e]]; ns = sum((not fix[e]) << n for n, e in enumerate(le))
+        U[f'bf_synd{r}'] = dict(grp='synd', mod='bf_synd', count=MB/len(rs), par=dict(Z=Z, N=l, ISO=iso, NOSEL=f"32'd{ns}", OM=1, NP=pc, GS=f"64'd{sum(slot[e] << SB*n for n, e in enumerate(le))}"), ucg='clr|en',
+            inp=[('clr', 1, 'clr'), ('en', 1, f'g_s[{r}].sen'), ('iso', 1, 'run'), ('sel', l, f'(g_s[{r}].s & g_s[{r}].act_l & {{{l}{{(OM == 0) | v3}}}})'), ('f', l*Z, f'g_s[{r}].f')], out=[('q', Z, f'syn[{r*Z} +: {Z}]'), ('nz', 1, f'nz[{r}]')])
+    U['bf_phase'] = dict(grp='weight', mod='bf_phase', count=1, par=dict(M=M, NT=3, NLUT=5, ST=wp+2), ucg='enp|en1|en2|en2b|en3', inp=[('enp', 1, 'ph_p'), ('en1', 1, 'ph_1'), ('s', M, 'syn'), ('en2', 1, 'ph_2'), ('en2b', 1, 'ph_3'), ('en3', 1, 'act_en'), ('kicked', 1, 'kicked'), ('thr', 3*CW, 'thr'), ('lut', 200, 'lut')], out=[('act', 40, 'act')])
+    return U
+def tab(cfg): return cfg['code']+('_D%d_F%d_C%d_P%d' % tuple(cfg['geo']) if cfg['kind'] == 'ms' else '_pc%d' % cfg['pc'])
+def units(cfg, W): j = json.load(open(f'{W}/gen/{tab(cfg)}.json')); return (ms_units if cfg['kind'] == 'ms' else bf_units)(j, cfg), j
+P4, P3 = (1, 1, 1), (1, 0, 1)
+def ms(code='C4', D=4, F=1, C=1, P=1, **k): return dict(dict(kind='ms', code=code, geo=(D, F, C, P), QM=4, QP=6, TAB='u8m', PIPE=P4 if D == 4 else P3, RDR=int(D == 3)), **k)
+G = dict(LATCH=1, INV=1, DMX=1, ORD=2)  # all E8-style options
+CFG = {
+ 'm0': ms(),                                      # ms_u8h of E7 (control)
+ 'm1': ms(LATCH=1),                               # + latch after the output adders
+ 'm2': ms(LATCH=1, ORD=2),                        # + radix-4 one-hot shifters
+ 'm3': ms(LATCH=1, ORD=2, INV=1),                 # + complemented magnitudes on wires and selectors
+ 'm4': ms(**G),                                   # + destination gating at the check node
+}
+bf = lambda code='C4', pc=4, wp=2: dict(kind='bf', code=code, pc=pc, MIS=1, ISO=1, LATCH=1, WP=wp, DMX=1, ORD=2, OM=1, **(dict(es=[2, 6, 11, 14], rs=[1, 5, 10, 11], sl=[(0, 0), (1, 3), (2, 6), (3, 1)]) if (code, pc) == ('C4', 4) else {}))
+CFG.update(b4o=bf(wp=1), b4=bf(), b2=bf(pc=2), b8=bf(pc=8))  # b4o: bf_d of E8 (control); others with the four-stage weight pipeline
+def params(c, W):
+    if c['kind'] == 'bf': return ', '.join(f'{k} = {v}' for k, v in dict(NLUT=5, NT=3, WLAT=c['WP']+1, CH=32, MIS=c['MIS'], **{k: c.get(k, 0) for k in OPT}).items())
+    t = tabpar(c); P = c['PIPE']; I = dict(QM=c['QM'], QP=c['QP'], NUM=0, SM=1, PIPE_P=P[0], PIPE_Q=P[1], PIPE_M=P[2], NT=t['NT'], RB=t['RB'], PTREE=1, TREE=1, PIPE_X=0, **{k: c.get(k, 0) for k in ('RDR', 'LATCH', 'DMX', 'INV', 'ORD')})
+    return ', '.join(f'{k} = {v}' for k, v in I.items())+f", parameter [39:0] THR = {t['THR']}, parameter [31:0] REC = {t['REC']}"
+if __name__ == '__main__': # units.py CONFIG WORK : shell assignments for run.sh; makes the table file if it is missing
+    import sys, subprocess
+    c = CFG[sys.argv[1]]; W = sys.argv[2]; t = tab(c); o = f'{W}/gen/{t}.svh'
+    if not os.path.exists(o):
+        x = [f'--{k}={v}' for k, v in zip('DFCP', c['geo'])] if c['kind'] == 'ms' else [f"--pc={c['pc']}"]
+        subprocess.run([sys.executable, os.path.dirname(os.path.abspath(__file__))+'/gen9.py', c['kind'], CODES[c['code']], o]+x, check=True, stdout=sys.stderr)
+    th, rc = TABLES[c.get('TAB', 'u8m')]; g = c.get('geo', (0, 1, 1, 1)); print(f'KIND={c["kind"]}; PARAMS="{params(c, W)}"; TABF={o}; CODE={CODES[c["code"]]}; POOL={POOLS[c["code"]]}; QM={c.get("QM", 0)}; QP={c.get("QP", 0)}; THR={",".join(map(str, th))}; REC={",".join(map(str, rc))}; CF="-DPIPED={g[0]+g[1]} -DCXN={g[2]} -DNPN={g[3]} -DFON={g[1]} -DINVN={c.get("INV", 0)} -DPCN={c.get("pc", 4)}"; OFFS={o.replace(".svh", ".offs")}')
