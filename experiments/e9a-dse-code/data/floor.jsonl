@@ -1,0 +1,1 @@
+{"name": "P18", "chan": "bsc", "rber": 0.006, "mi": 0.947085, "dec": "a7", "seed": 9101, "frames": 10000000, "ferr": 20, "avgit": 3.59, "maxit": 20, "und": 0, "sec": 672, "cls": {"n": 20, "undetected": 0, "slow40": 0, "slow200": 0, "stuck_small": 20, "stuck_large": 0, "small20": 20, "small20_58": 20, "small200_58": 20}}

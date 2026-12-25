@@ -1,0 +1,15 @@
+{"sets": 4727, "sum_condfail": 1239.2, "mean": 0.2622, "fer_58_union": 9.914e-07, "name": "C4", "p": 0.005}
+{"sets": 4727, "sum_condfail": 1234.8, "mean": 0.2612, "fer_58_union": 2.458e-06, "name": "C4", "p": 0.006}
+{"sets": 4727, "sum_condfail": 1234.3, "mean": 0.2611, "fer_58_union": 5.311e-06, "name": "C4", "p": 0.007}
+{"sets": 3380, "sum_condfail": 940.3, "mean": 0.2782, "fer_58_union": 7.522e-07, "name": "P18", "p": 0.005}
+{"sets": 3380, "sum_condfail": 926.9, "mean": 0.2742, "fer_58_union": 1.845e-06, "name": "P18", "p": 0.006}
+{"sets": 3380, "sum_condfail": 902.3, "mean": 0.267, "fer_58_union": 3.882e-06, "name": "P18", "p": 0.007}
+{"sets": 1131, "sum_condfail": 291.7, "mean": 0.2579, "fer_58_union": 5.806e-07, "name": "U18", "p": 0.006}
+{"sets": 483, "sum_condfail": 134.1, "mean": 0.2775, "fer_58_union": 1.072e-07, "name": "P20", "p": 0.005}
+{"sets": 483, "sum_condfail": 129.3, "mean": 0.2677, "fer_58_union": 2.574e-07, "name": "P20", "p": 0.006}
+{"sets": 483, "sum_condfail": 127.5, "mean": 0.2639, "fer_58_union": 5.484e-07, "name": "P20", "p": 0.007}
+{"sets": 483, "sum_condfail": 126.5, "mean": 0.2619, "fer_58_union": 1.061e-06, "name": "P20", "p": 0.008}
+{"sets": 124, "sum_condfail": 33.9, "mean": 0.2733, "fer_58_union": 6.747e-08, "name": "P22", "p": 0.006}
+{"sets": 124, "sum_condfail": 32.7, "mean": 0.2635, "fer_58_union": 2.741e-07, "name": "P22", "p": 0.008}
+{"sets": 6063, "sum_condfail": 1658.3, "mean": 0.2735, "fer_58_union": 3.301e-06, "name": "C4-orth", "p": 0.006}
+{"sets": 7094, "sum_condfail": 1894.7, "mean": 0.2671, "fer_58_union": 3.772e-06, "name": "P15", "p": 0.006}

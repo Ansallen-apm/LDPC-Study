@@ -1,0 +1,9 @@
+{"name": "P18", "chan": "bsc", "rber": 0.0095853, "ab200": [20, 48], "solved": true, "it": 201.0, "res2000": 0}
+{"name": "P22", "chan": "bsc", "rber": 0.0119618, "ab200": [15, 46], "solved": true, "it": 201.0, "res2000": 0}
+{"name": "C4-orth", "chan": "bsc", "rber": 0.0080579, "ab200": [9, 26], "solved": true, "it": 201.0, "res2000": 0}
+{"name": "P20", "chan": "tlc_MSB", "rber": 0.01927, "ab200": [5, 14], "solved": true, "it": 201.0, "res2000": 0}
+{"name": "P18", "chan": "tlc_MSB", "rber": 0.01724, "ab200": [2, 6], "solved": true, "it": 201.0, "res2000": 0}
+{"name": "P22", "chan": "tlc_MSB", "rber": 0.02216, "ab200": [4, 16], "solved": true, "it": 201.0, "res2000": 0}
+{"name": "P22", "chan": "tlc_MSB", "rber": 0.02216, "ab200": [1, 4], "solved": true, "it": 201.0, "res2000": 0}
+{"name": "P15", "chan": "tlc_MSB", "rber": 0.01438, "ab200": [7, 26], "solved": true, "it": 201.0, "res2000": 0}
+{"name": "P15", "chan": "tlc_MSB", "rber": 0.01466, "ab200": [9, 28], "solved": true, "it": 201.0, "res2000": 0}

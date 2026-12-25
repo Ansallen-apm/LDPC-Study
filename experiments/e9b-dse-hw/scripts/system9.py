@@ -53,7 +53,7 @@ if __name__ == '__main__':
             for bc in BF:
                 b = bf_eng(bc, wk)
                 if b['code'] != m['code']: continue
-                for N in (1, 2, 3, 4, 6, 8, 12, 16, 24, 32) if wk == 'x1' else (1, 2, 4, 8, 16):
+                for N in (1, 2, 3, 4, 6, 8, 12, 16, 24, 32) if wk == 'x1' else (1, 2, 4, 8, 16, 32):
                     for r in RB: rows.append(dict(arch='A', ms=c, cl2=bc, N=N, rber=r, wire=wk, f_ms=round(m['f']), f_cl2=round(b['f']), **A(m, b, N, r)))
     H = ['arch', 'ms', 'cl2', 'N', 'rber', 'wire', 'f_ms', 'f_cl2', 'gbs', 'area', 'gbs_mm2', 'pj', 'pj_rtlstop', 'lat', 'p999', 'worst', 'util', 'esc', 'wait999', 'msmax']
     for x in rows:
