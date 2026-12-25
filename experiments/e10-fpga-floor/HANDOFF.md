@@ -13,7 +13,7 @@
 python3 scripts/gen10.py ../e9b-dse-hw/codes/P20.txt tables/P20.banks tables/P20.cw.hex BUILD --FO 4 --CX 4      # e10_tab.svh 與 rom*.hex
 ```
 - 原始檔：`rtl/e9b_common.sv`、`e9b_ms_units.sv`、`e10_gen.sv`、`e10_dec.sv`、`e10_core.sv`、`e10_top.sv`；include 路徑加 `BUILD`，`rom*.hex` 要在工具找得到的目錄。
-- 換碼要重新產生 bitstream。支援的組合：F=2（CX=8）、F=4（CX=4）、F=8（CX=4）。
+- C4-orth 用 `../../sim/codes/C4-orth.txt` 與 `tables/C4-orth.*`。換碼要重新產生 bitstream。支援的組合：F=2（CX=8）、F=4（CX=4）、F=8（CX=4）。
 - Core 數：`NCORE`（≤64）。Core 編號進入 frame index，因此各 core 的 frames 必然不同。同時用兩塊板子時，用 `C0` 錯開編號，或用不同 key。
 
 ## 3. Bring-up 檢查表（前一項沒過不要往下）
