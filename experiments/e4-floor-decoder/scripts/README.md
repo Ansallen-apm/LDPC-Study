@@ -1,0 +1,6 @@
+Run from the experiment folder. Order: `./build.sh` (raw/ is scratch, git-ignored); scans (seed 7) with `./e4 wf` / `./e4 crit` on specs_scan, specs2, specs3;
+`scripts/prep.sh <C4|C4-orth> <spec>` builds IS weights; `thrA.sh`, `thrA2.sh` (u8 floor MC, list run), `thrB.sh` (waterfall, seed 101), `thrB2.sh` (hard IS, C4-orth a7 failures), `thrB3.sh` (soft, outliers), `thrB6.sh` -> `thrB4.sh` (C4-orth soft IS, soft calibration).
+The scripts append to data/*.jsonl: move the old files first. a7 failure harvest: `./e4 mc --code ../../sim/codes/C4.txt --specs specs_ret.txt --p 0.0060 --frames 3e7 --tmax 1500 --seed 21 --out raw/disc60.txt`.
+Runs stop on wall time (--tmax), so a rerun reproduces the same frame sequence but not the same frame count; use --frames with the count in the jsonl to repeat exactly.
+`python3 scripts/show.py f.jsonl`, `python3 scripts/an_wf.py data/wf_final.jsonl` (RBER at FER 1e-2), `python3 scripts/cover4.py code list dump spec` (list check), `python3 scripts/mkrows.py` (dse_rows.csv).
+Failure dumps: data/fail_*.txt.gz, fields spec;frame;ok;hard errors;residual bits;IS weight;bits;RNG state. `./e4 replay --in dump --sel a7 ...` with the same channel options reruns any spec on them.

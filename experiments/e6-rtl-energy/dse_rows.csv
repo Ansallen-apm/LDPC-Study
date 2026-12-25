@@ -1,0 +1,64 @@
+exp,config_id,code,payload_bytes,rate,dv,Z,dec,qm,qp,amp,num,iters,par,D,fclk_mhz,lib,channel,rber,mi,metric,value,ci_lo,ci_hi,n,errors,seed,evidence,note
+e6,bf,C4,4096,0.89,4,256,cl2,,,,,20,4 columns,2,1000,asap7,bsc,0.002,,energy_pj_per_iter,3321.4,,,6,,2100,synth,"sampled units, post-placement estimate, recorded toggles"
+e6,bf,C4,4096,0.89,4,256,cl2,,,,,20,4 columns,2,1000,asap7,bsc,0.002,,cycles_per_iter,36.67,,,6,,2100,measured,
+e6,bf,C4,4096,0.89,4,256,cl2,,,,,20,4 columns,2,1000,asap7,bsc,0.002,,energy_pj_per_frame_init,12795.5,,,6,,2100,synth,load (MS) or load and initial syndrome (CL2)
+e6,bf,C4,4096,0.89,4,256,cl2,,,,,20,4 columns,2,1000,asap7,bsc,0.004,,energy_pj_per_iter,3335.8,,,6,,2100,synth,"sampled units, post-placement estimate, recorded toggles"
+e6,bf,C4,4096,0.89,4,256,cl2,,,,,20,4 columns,2,1000,asap7,bsc,0.004,,cycles_per_iter,35.07,,,6,,2100,measured,
+e6,bf,C4,4096,0.89,4,256,cl2,,,,,20,4 columns,2,1000,asap7,bsc,0.004,,energy_pj_per_frame_init,12888.4,,,6,,2100,synth,load (MS) or load and initial syndrome (CL2)
+e6,bf,C4,4096,0.89,4,256,cl2,,,,,20,4 columns,2,1000,asap7,bsc,0.006,,energy_pj_per_iter,3741.9,,,6,,2100,synth,"sampled units, post-placement estimate, recorded toggles"
+e6,bf,C4,4096,0.89,4,256,cl2,,,,,20,4 columns,2,1000,asap7,bsc,0.006,,cycles_per_iter,37.62,,,6,,2100,measured,
+e6,bf,C4,4096,0.89,4,256,cl2,,,,,20,4 columns,2,1000,asap7,bsc,0.006,,energy_pj_per_frame_init,12818.8,,,6,,2100,synth,load (MS) or load and initial syndrome (CL2)
+e6,bf,C4,4096,0.89,4,256,cl2,,,,,20,4 columns,2,1000,asap7,bsc,,,area_um2,97458,,,,,2100,synth,"standard cells, sampled units scaled by count, no control"
+e6,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.002,,energy_pj_per_iter,89622.2,,,3,,2100,synth,"sampled units, post-placement estimate, recorded toggles"
+e6,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.002,,cycles_per_iter,64.81,,,3,,2100,measured,
+e6,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.002,,energy_pj_per_frame_init,5597.4,,,3,,2100,synth,load (MS) or load and initial syndrome (CL2)
+e6,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.004,,energy_pj_per_iter,93727.1,,,3,,2100,synth,"sampled units, post-placement estimate, recorded toggles"
+e6,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.004,,cycles_per_iter,64.60,,,3,,2100,measured,
+e6,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.004,,energy_pj_per_frame_init,5578.2,,,3,,2100,synth,load (MS) or load and initial syndrome (CL2)
+e6,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.006,,energy_pj_per_iter,102478.8,,,3,,2100,synth,"sampled units, post-placement estimate, recorded toggles"
+e6,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.006,,cycles_per_iter,64.45,,,3,,2100,measured,
+e6,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.006,,energy_pj_per_frame_init,5616.9,,,3,,2100,synth,load (MS) or load and initial syndrome (CL2)
+e6,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,,,area_um2,586923,,,,,2100,synth,"standard cells, sampled units scaled by count, no control"
+e6,ms_d4tc,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.004,,energy_pj_per_iter,111414.5,,,2,,2100,synth,"sampled units, post-placement estimate, recorded toggles"
+e6,ms_d4tc,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.004,,cycles_per_iter,64.60,,,2,,2100,measured,
+e6,ms_d4tc,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.004,,energy_pj_per_frame_init,7614.0,,,2,,2100,synth,load (MS) or load and initial syndrome (CL2)
+e6,ms_d4tc,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,,,area_um2,621122,,,,,2100,synth,"standard cells, sampled units scaled by count, no control"
+e6,ms_d3,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,3,1000,asap7,bsc,0.004,,energy_pj_per_iter,88926.3,,,2,,2100,synth,"sampled units, post-placement estimate, recorded toggles"
+e6,ms_d3,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,3,1000,asap7,bsc,0.004,,cycles_per_iter,48.60,,,2,,2100,measured,
+e6,ms_d3,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,3,1000,asap7,bsc,0.004,,energy_pj_per_frame_init,5638.0,,,2,,2100,synth,load (MS) or load and initial syndrome (CL2)
+e6,ms_d3,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,3,1000,asap7,bsc,,,area_um2,570946,,,,,2100,synth,"standard cells, sampled units scaled by count, no control"
+e6,ms3_d4,C4,4096,0.89,4,256,nms,3,5,3,12,20,1 layer,4,1000,asap7,bsc,0.004,,energy_pj_per_iter,62125.5,,,2,,2100,synth,"sampled units, post-placement estimate, recorded toggles"
+e6,ms3_d4,C4,4096,0.89,4,256,nms,3,5,3,12,20,1 layer,4,1000,asap7,bsc,0.004,,cycles_per_iter,64.56,,,2,,2100,measured,
+e6,ms3_d4,C4,4096,0.89,4,256,nms,3,5,3,12,20,1 layer,4,1000,asap7,bsc,0.004,,energy_pj_per_frame_init,3447.8,,,2,,2100,synth,load (MS) or load and initial syndrome (CL2)
+e6,ms3_d4,C4,4096,0.89,4,256,nms,3,5,3,12,20,1 layer,4,1000,asap7,bsc,,,area_um2,479723,,,,,2100,synth,"standard cells, sampled units scaled by count, no control"
+e6,bf,C4,4096,0.89,4,256,cl2,,,,,20,4 columns,2,400,nangate45,bsc,0.004,,energy_pj_per_iter,15245.3,,,6,,2100,synth,"sampled units, post-placement estimate, recorded toggles"
+e6,bf,C4,4096,0.89,4,256,cl2,,,,,20,4 columns,2,400,nangate45,bsc,0.004,,cycles_per_iter,35.07,,,6,,2100,measured,
+e6,bf,C4,4096,0.89,4,256,cl2,,,,,20,4 columns,2,400,nangate45,bsc,0.004,,energy_pj_per_frame_init,65374.8,,,6,,2100,synth,load (MS) or load and initial syndrome (CL2)
+e6,bf,C4,4096,0.89,4,256,cl2,,,,,20,4 columns,2,400,nangate45,bsc,,,area_um2,1239763,,,,,2100,synth,"standard cells, sampled units scaled by count, no control"
+e6,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,400,nangate45,bsc,0.004,,energy_pj_per_iter,555385.9,,,3,,2100,synth,"sampled units, post-placement estimate, recorded toggles"
+e6,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,400,nangate45,bsc,0.004,,cycles_per_iter,64.60,,,3,,2100,measured,
+e6,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,400,nangate45,bsc,0.004,,energy_pj_per_frame_init,52431.9,,,3,,2100,synth,load (MS) or load and initial syndrome (CL2)
+e6,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,400,nangate45,bsc,,,area_um2,8140247,,,,,2100,synth,"standard cells, sampled units scaled by count, no control"
+e6,rho:nominal,C4,4096,0.89,4,256,cl2+nms,,,,,20,4 columns,2,1000,asap7,bsc,0.002,,rho,0.0371,,,,,2100,synth,e(CL2)/e(MS) per iteration
+e6,rho:nominal,C4,4096,0.89,4,256,cl2+nms,,,,,20,4 columns,2,1000,asap7,bsc,0.004,,rho,0.0356,0.0274,0.0679,,,2100,synth,e(CL2)/e(MS) per iteration
+e6,rho:nominal,C4,4096,0.89,4,256,cl2+nms,,,,,20,4 columns,2,1000,asap7,bsc,0.006,,rho,0.0365,,,,,2100,synth,e(CL2)/e(MS) per iteration
+e6,"rho:no glitches (settled toggles), both",C4,4096,0.89,4,256,cl2+nms,,,,,20,4 columns,2,1000,asap7,bsc,0.004,,rho,0.0384,,,,,2100,synth,e(CL2)/e(MS) per iteration
+e6,rho:no glitches in MS only,C4,4096,0.89,4,256,cl2+nms,,,,,20,4 columns,2,1000,asap7,bsc,0.004,,rho,0.0493,,,,,2100,synth,e(CL2)/e(MS) per iteration
+e6,"rho:library default delays (more glitches), both",C4,4096,0.89,4,256,cl2+nms,,,,,20,4 columns,2,1000,asap7,bsc,0.004,,rho,0.0339,,,,,2100,synth,e(CL2)/e(MS) per iteration
+e6,"rho:wire cap inside units x2, both",C4,4096,0.89,4,256,cl2+nms,,,,,20,4 columns,2,1000,asap7,bsc,0.004,,rho,0.0357,,,,,2100,synth,e(CL2)/e(MS) per iteration
+e6,rho:inter-unit wire factor 0.0,C4,4096,0.89,4,256,cl2+nms,,,,,20,4 columns,2,1000,asap7,bsc,0.004,,rho,0.0552,,,,,2100,modelled,e(CL2)/e(MS) per iteration
+e6,rho:inter-unit wire factor 0.25,C4,4096,0.89,4,256,cl2+nms,,,,,20,4 columns,2,1000,asap7,bsc,0.004,,rho,0.0425,,,,,2100,modelled,e(CL2)/e(MS) per iteration
+e6,rho:inter-unit wire factor 1.0,C4,4096,0.89,4,256,cl2+nms,,,,,20,4 columns,2,1000,asap7,bsc,0.004,,rho,0.0282,,,,,2100,modelled,e(CL2)/e(MS) per iteration
+e6,rho:clock tree 5x,C4,4096,0.89,4,256,cl2+nms,,,,,20,4 columns,2,1000,asap7,bsc,0.004,,rho,0.0416,,,,,2100,modelled,e(CL2)/e(MS) per iteration
+e6,rho:MS two's complement storage,C4,4096,0.89,4,256,cl2+nms,,,,,20,4 columns,2,1000,asap7,bsc,0.004,,rho,0.0299,,,,,2100,synth,e(CL2)/e(MS) per iteration
+e6,rho:MS one pipeline stage less (D=3),C4,4096,0.89,4,256,cl2+nms,,,,,20,4 columns,2,1000,asap7,bsc,0.004,,rho,0.0375,,,,,2100,synth,e(CL2)/e(MS) per iteration
+e6,"rho:MS 3-bit message, 5-bit posterior",C4,4096,0.89,4,256,cl2+nms,,,,,20,4 columns,2,1000,asap7,bsc,0.004,,rho,0.0537,,,,,2100,synth,e(CL2)/e(MS) per iteration
+e6,rho:Nangate45,C4,4096,0.89,4,256,cl2+nms,,,,,20,4 columns,2,400,nangate45,bsc,0.004,,rho,0.0274,,,,,2100,synth,e(CL2)/e(MS) per iteration
+e6,rho:MS C2V storage free (bound for any SRAM),C4,4096,0.89,4,256,cl2+nms,,,,,20,4 columns,2,1000,asap7,bsc,0.004,,rho,0.0364,,,,,2100,modelled,e(CL2)/e(MS) per iteration
+e6,rho:MS C2V and posterior storage free (bound),C4,4096,0.89,4,256,cl2+nms,,,,,20,4 columns,2,1000,asap7,bsc,0.004,,rho,0.0392,,,,,2100,modelled,e(CL2)/e(MS) per iteration
+e6,rho:no clock gating (upper bound: added on top),C4,4096,0.89,4,256,cl2+nms,,,,,20,4 columns,2,1000,asap7,bsc,0.004,,rho,0.0679,,,,,2100,modelled,e(CL2)/e(MS) per iteration
+e6,"rho:corner: all against A, 4-bit MS",C4,4096,0.89,4,256,cl2+nms,,,,,20,4 columns,2,1000,asap7,bsc,0.004,,rho,0.1200,,,,,2100,modelled,e(CL2)/e(MS) per iteration
+e6,"rho:corner: all against A, 3-bit MS",C4,4096,0.89,4,256,cl2+nms,,,,,20,4 columns,2,1000,asap7,bsc,0.004,,rho,0.1681,,,,,2100,modelled,e(CL2)/e(MS) per iteration
+e6,archA_vs_B,C4,4096,0.89,4,256,cl2+nms,,,,,20,4 columns,2,1000,asap7,bsc,0.002,,energy_ratio_A_over_B,0.1676,,,,,2100,modelled,against min-sum with ideal per-layer stop; E1 mean iterations
+e6,archA_vs_B,C4,4096,0.89,4,256,cl2+nms,,,,,20,4 columns,2,1000,asap7,bsc,0.004,,energy_ratio_A_over_B,0.1273,,,,,2100,modelled,against min-sum with ideal per-layer stop; E1 mean iterations
+e6,archA_vs_B,C4,4096,0.89,4,256,cl2+nms,,,,,20,4 columns,2,1000,asap7,bsc,0.006,,energy_ratio_A_over_B,0.1541,,,,,2100,modelled,against min-sum with ideal per-layer stop; E1 mean iterations

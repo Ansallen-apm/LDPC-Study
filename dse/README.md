@@ -11,8 +11,9 @@
 | 碼 | `code` | C4、C4-orth | 新碼 |
 | 解碼器 | `dec` | nms | nms、cl2、cl2+nms |
 | Message／posterior 位寬 | `qm`、`qp` | 4、6 | 3–5、5–8 |
-| LLR 振幅 | `amp` | 7（待 E4 更新） | 3–7 |
-| 縮放（分子／16） | `num` | 12 | 10–15 |
+| LLR 振幅 | `amp` | 7 | 3–7 |
+| Check node 輸出表 | `lut`（目前寫在 `config_id`／`note`） | `u8`（見 E4） | 均勻縮放、非均勻表 |
+| 縮放（分子／16） | `num` | 不適用於 `u8`；舊基準為 12 | 10–15 |
 | 最大迭代 | `iters` | 20 | 8–40 |
 | 平行度（每 cycle 的 layer 或 column 數） | `par` | 1 layer／4 columns | 依架構 |
 | Pipeline 更新延遲（cycles） | `D` | 4 | 1–8 |

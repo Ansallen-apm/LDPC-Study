@@ -48,6 +48,8 @@ python3 ../sim/channels.py && python3 ../sim/channels_measured_tail.py && python
 python3 run.py --code ../sim/codes/C4.txt --amp 5 --out amp5.csv
 ```
 
+`u8` 解碼器（E4 建議）：`--qm 8 --extra="--llrmax 7 --thr 1,3,4,5,6,7,11 --rec 0,1,2,3,3,4,5,8" --id C4-u8`。`--qm 8` 只是讓共用模擬器不要提早截斷，實際 message 仍為 4 bits。
+
 碼、位寬、振幅、縮放、迭代數、讀取頁面與模擬器程式都是選項，輸出為 DSE 格式。`--sim` 可換成介面相容的其他解碼器。
 
 `baseline/` 為 C4 與 C4-orth 在振幅 7 的結果。**這個設定有已知的高 floor，只當比較基準，不是建議設定。**

@@ -1,0 +1,2 @@
+{"mode":"is","tag":"","code":"C4","chan":"bsc","rber":0.005,"mi":0.954585,"eps":0,"spec":"a6","txt":"a=6,n=12","seed":7,"frames":100000,"ferr":25256,"fer":0.2526,"und":0,"big":0,"is":3.186e-09,"se":3.32e-11,"rel":0.010,"maxshare":0.0006,"ess":8415.8,"bigshare":0.0000,"sec":142}
+{"mode":"is","tag":"","code":"C4","chan":"bsc","rber":0.005,"mi":0.954585,"eps":0,"spec":"a7n11","txt":"a=7,n=11","seed":7,"frames":100000,"ferr":30262,"fer":0.3026,"und":0,"big":0,"is":8.789e-09,"se":1.01e-09,"rel":0.114,"maxshare":0.0553,"ess":76.2,"bigshare":0.0000,"sec":142}
