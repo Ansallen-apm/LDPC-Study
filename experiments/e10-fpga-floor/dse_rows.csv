@@ -1,0 +1,87 @@
+exp,config_id,code,payload_bytes,rate,dv,Z,dec,qm,qp,amp,num,iters,par,D,fclk_mhz,lib,channel,rber,mi,metric,value,ci_lo,ci_hi,n,errors,seed,evidence,note
+e10,u8_model,P20,4096,0.8667,4,256,nms,4,6,7,,20,,,,,bsc,0.0110,,fer_mc,0.1195,0.1114,0.128,6000,717,50500,measured,"E10 generator, ldpcsim stop rule"
+e10,u8_hw,P20,4096,0.8667,4,256,nms,4,6,7,,20,,,,,bsc,0.0110,,fer_mc,0.12733,0.119,0.136,6000,764,50500,measured,"E10 generator, hardware stop rule"
+e10,u8_ldpcsim,P20,4096,0.8667,4,256,nms,4,6,7,,20,,,,,bsc,0.0110,,fer_mc,0.1185,0.1104,0.1269,6000,711,60500,measured,frozen simulator
+e10,u8_model,P20,4096,0.8667,4,256,nms,4,6,7,,20,,,,,bsc,0.0104,,fer_mc,0.0117,0.01067,0.0128,40000,468,50501,measured,"E10 generator, ldpcsim stop rule"
+e10,u8_hw,P20,4096,0.8667,4,256,nms,4,6,7,,20,,,,,bsc,0.0104,,fer_mc,0.012725,0.01165,0.01387,40000,509,50501,measured,"E10 generator, hardware stop rule"
+e10,u8_ldpcsim,P20,4096,0.8667,4,256,nms,4,6,7,,20,,,,,bsc,0.0104,,fer_mc,0.0111,0.0101,0.01218,40000,444,60501,measured,frozen simulator
+e10,u8_model,P20,4096,0.8667,4,256,nms,4,6,7,,20,,,,,bsc,0.0100,,fer_mc,0.00149,0.001261,0.001749,100000,149,50502,measured,"E10 generator, ldpcsim stop rule"
+e10,u8_hw,P20,4096,0.8667,4,256,nms,4,6,7,,20,,,,,bsc,0.0100,,fer_mc,0.00169,0.001445,0.001965,100000,169,50502,measured,"E10 generator, hardware stop rule"
+e10,u8_ldpcsim,P20,4096,0.8667,4,256,nms,4,6,7,,20,,,,,bsc,0.0100,,fer_mc,0.00162,0.00138,0.001889,100000,162,60502,measured,frozen simulator
+e10,u8_model,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,,,,,bsc,0.0084,,fer_mc,0.11633,0.1083,0.1247,6000,698,50503,measured,"E10 generator, ldpcsim stop rule"
+e10,u8_hw,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,,,,,bsc,0.0084,,fer_mc,0.12183,0.1137,0.1304,6000,731,50503,measured,"E10 generator, hardware stop rule"
+e10,u8_ldpcsim,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,,,,,bsc,0.0084,,fer_mc,0.11633,0.1083,0.1247,6000,698,60503,measured,frozen simulator
+e10,u8_model,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,,,,,bsc,0.0079,,fer_mc,0.0146,0.01327,0.01602,30000,438,50504,measured,"E10 generator, ldpcsim stop rule"
+e10,u8_hw,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,,,,,bsc,0.0079,,fer_mc,0.015767,0.01439,0.01724,30000,473,50504,measured,"E10 generator, hardware stop rule"
+e10,u8_ldpcsim,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,,,,,bsc,0.0079,,fer_mc,0.0145,0.01318,0.01592,30000,435,60504,measured,frozen simulator
+e10,u8_model,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,,,,,bsc,0.0075,,fer_mc,0.00149,0.001261,0.001749,100000,149,50505,measured,"E10 generator, ldpcsim stop rule"
+e10,u8_hw,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,,,,,bsc,0.0075,,fer_mc,0.0017,0.001454,0.001975,100000,170,50505,measured,"E10 generator, hardware stop rule"
+e10,u8_ldpcsim,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,,,,,bsc,0.0075,,fer_mc,0.00141,0.001187,0.001663,100000,141,60505,measured,frozen simulator
+e10,u8_model,P20,4096,0.8667,4,256,nms,4,6,7,,20,,,,,tlc_MSB_t10_r3_symmetrised,0.01927,,fer_mc,0.01655,0.01532,0.01785,40000,662,50506,measured,"E10 generator, ldpcsim stop rule"
+e10,u8_hw,P20,4096,0.8667,4,256,nms,4,6,7,,20,,,,,tlc_MSB_t10_r3_symmetrised,0.01927,,fer_mc,0.0185,0.0172,0.01987,40000,740,50506,measured,"E10 generator, hardware stop rule"
+e10,u8_ldpcsim,P20,4096,0.8667,4,256,nms,4,6,7,,20,,,,,tlc_MSB_t10_r3_symmetrised,0.01927,,fer_mc,0.0162,0.01499,0.01749,40000,648,60506,measured,frozen simulator
+e10,core_F4,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/4,,,,bsc,0.0117,,cycles_per_frame,1314.1,,,1000,488,50101,measured,RTL simulation incl. start and drain
+e10,core_F4,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/4,,,,bsc,0.0104,,cycles_per_frame,713.8,,,1000,20,50102,measured,RTL simulation incl. start and drain
+e10,core_F4,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/4,,,,bsc,0.004,,cycles_per_frame,259.2,,,300,0,50103,measured,RTL simulation incl. start and drain
+e10,core_F4,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/4,,,,soft,,,cycles_per_frame,908.6,,,300,0,50104,measured,RTL simulation incl. start and drain
+e10,core_F4,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,1/4,,,,bsc,0.009,,cycles_per_frame,1026.5,,,1000,487,50111,measured,RTL simulation incl. start and drain
+e10,core_F4,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,1/4,,,,bsc,0.0055,,cycles_per_frame,292.6,,,400,0,50112,measured,RTL simulation incl. start and drain
+e10,core_F4,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,1/4,,,,soft,,,cycles_per_frame,731.7,,,200,0,50113,measured,RTL simulation incl. start and drain
+e10,core_F8,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/8,,,,bsc,0.0112,,cycles_per_frame,2082.4,,,200,40,50121,measured,RTL simulation incl. start and drain
+e10,core_F2,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/2,,,,bsc,0.0112,,cycles_per_frame,535.3,,,200,37,50122,measured,RTL simulation incl. start and drain
+e10,core_F4,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/4,,,,bsc,0.0112,,cycles_per_frame,1041.7,,,200,36,50141,measured,RTL simulation incl. start and drain
+e10,core_F4,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/4,,,,bsc,0.0075,,cycles_per_frame,379.1,,,500,0,50142,measured,RTL simulation incl. start and drain
+e10,core_F2,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/2,,,,bsc,0.0075,,cycles_per_frame,191.2,,,500,0,50143,measured,RTL simulation incl. start and drain
+e10,core_F8,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/8,,,,bsc,0.0075,,cycles_per_frame,753.3,,,300,0,50144,measured,RTL simulation incl. start and drain
+e10,core_F8,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/8,,,ultrascale+,,,,fpga_lut,152913,,,,,,synth,"yosys, small LUTs paired, incl. LUT memories"
+e10,core_F8,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/8,,,ultrascale+,,,,fpga_ff,96117,,,,,,synth,yosys
+e10,core_F8,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/8,,,ultrascale+,,,,fpga_bram36,66,,,,,,synth,yosys
+e10,core_F4,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/4,,,ultrascale+,,,,fpga_lut,247487,,,,,,synth,"yosys, small LUTs paired, incl. LUT memories"
+e10,core_F4,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/4,,,ultrascale+,,,,fpga_ff,172702,,,,,,synth,yosys
+e10,core_F4,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/4,,,ultrascale+,,,,fpga_bram36,70,,,,,,synth,yosys
+e10,core_F2,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/2,,,ultrascale+,,,,fpga_lut,510680,,,,,,synth,"yosys, small LUTs paired, incl. LUT memories"
+e10,core_F2,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/2,,,ultrascale+,,,,fpga_ff,325954,,,,,,synth,yosys
+e10,core_F2,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/2,,,ultrascale+,,,,fpga_bram36,123,,,,,,synth,yosys
+e10,core_F4,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,1/4,,,ultrascale+,,,,fpga_lut,238435,,,,,,synth,"yosys, small LUTs paired, incl. LUT memories"
+e10,core_F4,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,1/4,,,ultrascale+,,,,fpga_ff,168622,,,,,,synth,yosys
+e10,core_F4,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,1/4,,,ultrascale+,,,,fpga_bram36,70,,,,,,synth,yosys
+e10,1xF8_ZU7EV,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/8,,150,ZU7EV,bsc,0.0075,,hours,129.8,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,1xF8_ZU7EV,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/8,,150,ZU7EV,bsc,0.0085,,hours,16.4,,,10000000000,,,modelled,"clock assumed, no place and route"
+e10,1xF8_ZU7EV,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,1/8,,150,ZU7EV,bsc,0.0055000000000000005,,hours,99.8,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,1xF8_ZU7EV,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,1/8,,150,ZU7EV,bsc,0.006,,hours,108.7,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,1xF8_ZU9EG,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/8,,150,ZU9EG,bsc,0.0075,,hours,129.8,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,1xF8_ZU9EG,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/8,,150,ZU9EG,bsc,0.0085,,hours,16.4,,,10000000000,,,modelled,"clock assumed, no place and route"
+e10,1xF8_ZU9EG,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,1/8,,150,ZU9EG,bsc,0.0055000000000000005,,hours,99.8,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,1xF8_ZU9EG,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,1/8,,150,ZU9EG,bsc,0.006,,hours,108.7,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,3xF4_VU9P,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/4,,150,VU9P,bsc,0.0075,,hours,21.6,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,3xF4_VU9P,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/4,,150,VU9P,bsc,0.0085,,hours,2.7,,,10000000000,,,modelled,"clock assumed, no place and route"
+e10,3xF4_VU9P,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,1/4,,150,VU9P,bsc,0.0055000000000000005,,hours,16.6,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,3xF4_VU9P,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,1/4,,150,VU9P,bsc,0.006,,hours,18.1,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,3xF4_VU37P,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/4,,150,VU37P,bsc,0.0075,,hours,21.6,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,3xF4_VU37P,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/4,,150,VU37P,bsc,0.0085,,hours,2.7,,,10000000000,,,modelled,"clock assumed, no place and route"
+e10,3xF4_VU37P,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,1/4,,150,VU37P,bsc,0.0055000000000000005,,hours,16.6,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,3xF4_VU37P,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,1/4,,150,VU37P,bsc,0.006,,hours,18.1,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,4xF4_VU13P,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/4,,150,VU13P,bsc,0.0075,,hours,16.2,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,4xF4_VU13P,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/4,,150,VU13P,bsc,0.0085,,hours,2.0,,,10000000000,,,modelled,"clock assumed, no place and route"
+e10,4xF4_VU13P,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,1/4,,150,VU13P,bsc,0.0055000000000000005,,hours,12.5,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,4xF4_VU13P,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,1/4,,150,VU13P,bsc,0.006,,hours,13.6,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,1xF8_ZU7EV,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/8,,200,ZU7EV,bsc,0.0075,,hours,97.3,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,1xF8_ZU7EV,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/8,,200,ZU7EV,bsc,0.0085,,hours,12.3,,,10000000000,,,modelled,"clock assumed, no place and route"
+e10,1xF8_ZU7EV,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,1/8,,200,ZU7EV,bsc,0.0055000000000000005,,hours,74.8,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,1xF8_ZU7EV,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,1/8,,200,ZU7EV,bsc,0.006,,hours,81.5,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,1xF8_ZU9EG,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/8,,200,ZU9EG,bsc,0.0075,,hours,97.3,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,1xF8_ZU9EG,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/8,,200,ZU9EG,bsc,0.0085,,hours,12.3,,,10000000000,,,modelled,"clock assumed, no place and route"
+e10,1xF8_ZU9EG,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,1/8,,200,ZU9EG,bsc,0.0055000000000000005,,hours,74.8,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,1xF8_ZU9EG,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,1/8,,200,ZU9EG,bsc,0.006,,hours,81.5,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,3xF4_VU9P,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/4,,200,VU9P,bsc,0.0075,,hours,16.2,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,3xF4_VU9P,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/4,,200,VU9P,bsc,0.0085,,hours,2.0,,,10000000000,,,modelled,"clock assumed, no place and route"
+e10,3xF4_VU9P,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,1/4,,200,VU9P,bsc,0.0055000000000000005,,hours,12.5,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,3xF4_VU9P,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,1/4,,200,VU9P,bsc,0.006,,hours,13.6,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,3xF4_VU37P,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/4,,200,VU37P,bsc,0.0075,,hours,16.2,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,3xF4_VU37P,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/4,,200,VU37P,bsc,0.0085,,hours,2.0,,,10000000000,,,modelled,"clock assumed, no place and route"
+e10,3xF4_VU37P,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,1/4,,200,VU37P,bsc,0.0055000000000000005,,hours,12.5,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,3xF4_VU37P,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,1/4,,200,VU37P,bsc,0.006,,hours,13.6,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,4xF4_VU13P,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/4,,200,VU13P,bsc,0.0075,,hours,12.2,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,4xF4_VU13P,P20,4096,0.8667,4,256,nms,4,6,7,,20,1/4,,200,VU13P,bsc,0.0085,,hours,1.5,,,10000000000,,,modelled,"clock assumed, no place and route"
+e10,4xF4_VU13P,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,1/4,,200,VU13P,bsc,0.0055000000000000005,,hours,9.4,,,92000000000,,,modelled,"clock assumed, no place and route"
+e10,4xF4_VU13P,C4-orth,4096,0.8904,4,256,nms,4,6,7,,20,1/4,,200,VU13P,bsc,0.006,,hours,10.2,,,92000000000,,,modelled,"clock assumed, no place and route"
