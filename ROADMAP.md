@@ -9,7 +9,7 @@
 | E9a | DSE 糾錯端：碼率、迭代次數、`u8` 在其他碼率的 floor | 進行中 | 每個碼率有 waterfall 與 floor 證據；勝出設定以新 seed 重跑 |
 | E9b | DSE 硬體端：平行度、D、CL2 columns/cycle；把 E8 技巧用到 min-sum 求公平比較 | 進行中 | 省電與吞吐量各有面積／能耗／吞吐量 Pareto；RTL 0 mismatch |
 | E9c | 合併 E9a、E9b，選出省電與吞吐量兩個設定 | 待辦 | 兩個設定的完整數字與不確定範圍 |
-| E10 | FPGA floor 驗證規劃與 RTL 準備（約 9.2e10 frames） | 待辦 | 資源與時間估算；可合成的雜訊產生、解碼、錯誤收集 RTL，模擬驗證 |
+| E10 | FPGA floor 驗證規劃與 RTL 準備（約 9.2e10 frames） | 進行中（碼用 P20 與 C4-orth） | 資源與時間估算；可合成的雜訊產生、解碼、錯誤收集 RTL，模擬驗證 |
 
 ## 規則
 - 共用規則：`experiments/COMMON.md`、`COMMON2.md`、`COMMON3.md`。結果先獨立抽查，再寫入 `00-overview.md`。
