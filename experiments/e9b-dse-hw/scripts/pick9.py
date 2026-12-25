@@ -23,7 +23,11 @@ for w in ('x1', 'x0', 'x0.5', 'x2'):
                 if f(D[k][r], 'gbs_mm2') > best: best = f(D[k][r], 'gbs_mm2'); print('  ', nm(k), 'pJ/bit', D[k][r]['pj'], 'GB/s/mm2', D[k][r]['gbs_mm2'], 'GB/s', D[k][r]['gbs'], 'mm2', D[k][r]['area'])
         print('all B:'); [line(k) for k in sorted(K) if k[1] == 'B']; print('largest N that keeps the sharing rule:')
         for m, c in sorted({(k[2], k[3]) for k in K if k[1] == 'A'}):
-            n = {r: max([k[4] for k in K if k[1:4] == ('A', m, c) and f(D[k][r], 'util') <= .7 and f(D[k][r], 'wait999') <= f(D[k][r], 'msmax')] or [0]) for r in R3}; print('  ', m, c, n)
+            n = {r: max([k[4] for k in K if k[1:4] == ('A', m, c) and f(D[k][r], 'util') <= .7 and f(D[k][r], 'wait999') <= f(D[k][r], 'msmax')] or [0]) for r in R3+(('0.008',) if m[0] == 'p' else ())}; print('  ', m, c, n)
+for k in D: # fixed reference points for the report
+    if k[2:] in (('p4f4', 'bp8', 4), ('p4f4', 'bp4', 1), ('p4f4', 'bp4', 2), ('p4f2', 'bp8', 8), ('p4', 'bp8', 8), ('p4', 'bp8', 16), ('p4f2', '', 0), ('p4f4', '', 0), ('o4f4', '', 0), ('m0', '', 0), ('m3', '', 0), ('c4f4', 'b4', 1), ('c4f4', 'b8', 4)):
+        pick.add(k)
+        if k[0] == 'x1': print('reference'); line(k)
 pick = [k for k in D if any(k[1:] == p[1:] for p in pick)]
 with open(f'{O}/system_pick.csv', 'w', newline='') as g:
     W = csv.DictWriter(g, T[0].keys()); W.writeheader()

@@ -4,7 +4,7 @@
 per iteration for CL2; load = nJ per frame outside decoding (CL2: includes the initial syndrome)."""
 import sys, os, json, csv
 from units import *; from collect import collect, frames
-W, OUT = sys.argv[1:3]; RB = ['0.002', '0.004', '0.006']
+W, OUT = sys.argv[1:3]; RB = ['0.002', '0.004', '0.006', '0.008']
 VAR = {'nominal': {}, 'wire0': dict(wl=0.), 'wire0.5': dict(wl=.25), 'wire2': dict(wl=1.), 'tree5': dict(tree=5.), 'settled': dict(tag='_set'), 'libdelay': dict(tag='_nosdf'), 'cellwire2': dict(tag='_w2'), 'settled_wire0.5': dict(tag='_set', wl=.25), 'libdelay_wire2_tree5': dict(tag='_nosdf', wl=1., tree=5.)}
 T = {}
 if os.path.exists(f'{W}/time9.jsonl'):

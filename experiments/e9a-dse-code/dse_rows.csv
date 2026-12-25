@@ -516,6 +516,8 @@ E9a,P22-u8-i20,P22,4096,0.8553,4,256,nms,4,6,7,,20,1 layer,,,,tlc_MSB,0.02136,0.
 E9a,P22-u8-i20,P22,4096,0.8553,4,256,nms,4,6,7,,20,1 layer,,,,tlc_MSB,0.02136,0.898538,avg_iters,9.5938,,,60000,,9901,measured,u8 table (E4)
 E9a,P22-u8-i20,P22,4096,0.8553,4,256,nms,4,6,7,,20,1 layer,,,,bsc,0.0109032,0.913277,fer_mc,0.00017723457350272233,0.00014420737672178274,0.00021556059780358317,564224,100,9901,measured,u8 table (E4)
 E9a,P22-u8-i20,P22,4096,0.8553,4,256,nms,4,6,7,,20,1 layer,,,,bsc,0.0109032,0.913277,avg_iters,6.3122,,,564224,,9901,measured,u8 table (E4)
+E9a,P22-u8-i20,P22,4096,0.8553,4,256,nms,4,6,7,,20,1 layer,,,,bsc,0.0107299,0.914406,fer_mc,4.175574559059327e-05,3.3109843849359974e-05,5.196837447534128e-05,1915904,80,9901,measured,u8 table (E4)
+E9a,P22-u8-i20,P22,4096,0.8553,4,256,nms,4,6,7,,20,1 layer,,,,bsc,0.0107299,0.914406,avg_iters,6.0378,,,1915904,,9901,measured,u8 table (E4)
 E9a,C4-u8-i20,C4,4096,0.8904,4,256,nms,4,6,7,,20,1 layer,,,,bsc,0.002,0.979186,fer_mc,0.0,0,5.991285062455488e-05,50000,0,9301,measured,u8 table (E4); indicative
 E9a,C4-u8-i20,C4,4096,0.8904,4,256,nms,4,6,7,,20,1 layer,,,,bsc,0.002,0.979186,avg_iters,2.0118,,,50000,,9301,measured,u8 table (E4)
 E9a,C4-u8-i20,C4,4096,0.8904,4,256,nms,4,6,7,,20,1 layer,,,,bsc,0.004,0.962378,fer_mc,0.0,0,5.991285062455488e-05,50000,0,9301,measured,u8 table (E4); indicative
@@ -801,12 +803,14 @@ E9a,P20-u8-i25,P20,4096,0.8667,4,256,nms,4,6,7,,25,1 layer,,,,tlc_MSB,,,rber_at_
 E9a,P20-u8-i30,P20,4096,0.8667,4,256,nms,4,6,7,,30,1 layer,,,,tlc_MSB,,,rber_at_fer1e-2,0.0191937,,,,,9901,measured,u8 table (E4)
 E9a,P20-u8-i40,P20,4096,0.8667,4,256,nms,4,6,7,,40,1 layer,,,,tlc_MSB,,,rber_at_fer1e-2,0.0192478,,,,,9901,measured,u8 table (E4)
 E9a,P20-u8-i20,P20,4096,0.8667,4,256,nms,4,6,7,,20,1 layer,,,,tlc_MSB,,,mi_at_fer1e-2,0.90842,,,,,9901,measured,u8 table (E4)
-E9a,P22-u8-i8,P22,4096,0.8553,4,256,nms,4,6,7,,8,1 layer,,,,bsc,,,rber_at_fer1e-2,0.0106033,,,,,9901,measured,u8 table (E4)
+E9a,P22-u8-i8,P22,4096,0.8553,4,256,nms,4,6,7,,8,1 layer,,,,bsc,,,rber_at_fer1e-2,0.0106047,,,,,9901,measured,u8 table (E4)
 E9a,P22-u8-i10,P22,4096,0.8553,4,256,nms,4,6,7,,10,1 layer,,,,bsc,,,rber_at_fer1e-2,0.011028,,,,,9901,measured,u8 table (E4)
 E9a,P22-u8-i12,P22,4096,0.8553,4,256,nms,4,6,7,,12,1 layer,,,,bsc,,,rber_at_fer1e-2,0.0112844,,,,,9901,measured,u8 table (E4)
 E9a,P22-u8-i15,P22,4096,0.8553,4,256,nms,4,6,7,,15,1 layer,,,,bsc,,,rber_at_fer1e-2,0.0114629,,,,,9901,measured,u8 table (E4)
 E9a,P22-u8-i20,P22,4096,0.8553,4,256,nms,4,6,7,,20,1 layer,,,,bsc,,,rber_at_fer1e-2,0.0116272,,,,,9901,measured,u8 table (E4)
+E9a,P22-u8-i20,P22,4096,0.8553,4,256,nms,4,6,7,,20,1 layer,,,,bsc,,,rber_at_fer1e-4,0.0108346,,,,,9901,measured,u8 table (E4)
 E9a,P22-u8-i25,P22,4096,0.8553,4,256,nms,4,6,7,,25,1 layer,,,,bsc,,,rber_at_fer1e-2,0.0117038,,,,,9901,measured,u8 table (E4)
+E9a,P22-u8-i25,P22,4096,0.8553,4,256,nms,4,6,7,,25,1 layer,,,,bsc,,,rber_at_fer1e-4,0.0108938,,,,,9901,measured,u8 table (E4)
 E9a,P22-u8-i30,P22,4096,0.8553,4,256,nms,4,6,7,,30,1 layer,,,,bsc,,,rber_at_fer1e-2,0.011742,,,,,9901,measured,u8 table (E4)
 E9a,P22-u8-i30,P22,4096,0.8553,4,256,nms,4,6,7,,30,1 layer,,,,bsc,,,rber_at_fer1e-4,0.0109329,,,,,9901,measured,u8 table (E4)
 E9a,P22-u8-i40,P22,4096,0.8553,4,256,nms,4,6,7,,40,1 layer,,,,bsc,,,rber_at_fer1e-2,0.0117848,,,,,9901,measured,u8 table (E4)
@@ -1328,3 +1332,11 @@ E9a,P22-u8-i20,P22,4096,0.8553,4,256,nms,4,6,7,,20,1 layer,,,,fixed weight,,,p_f
 E9a,P22-u8-i20,P22,4096,0.8553,4,256,nms,4,6,7,,20,1 layer,,,,fixed weight,,,p_fail_given_weight,0.1953125,0.16183882163060814,0.2323486328694232,512,100,9900,measured,exactly 499 channel errors
 E9a,P22-u8-i20,P22,4096,0.8553,4,256,nms,4,6,7,,20,1 layer,,,,fixed weight,,,p_fail_given_weight,0.369140625,0.3272246600047388,0.4125770178341629,512,189,9907,measured,exactly 506 channel errors
 E9a,P22-u8-i20,P22,4096,0.8553,4,256,nms,4,6,7,,20,1 layer,,,,fixed weight,,,p_fail_given_weight,0.73828125,0.6799129959058037,0.7910399125384909,256,189,9916,measured,exactly 515 channel errors
+E9a,P22-u8-i20,P22,4096,0.8553,4,256,nms,4,6,7,,20,1 layer,,,,fixed weight,,,p_fail_given_weight,0.045572916666666664,0.03742285601878378,0.05490196782336961,2304,105,9891,measured,exactly 490 channel errors
+E9a,P22-u8-i20,P22,4096,0.8553,4,256,nms,4,6,7,,20,1 layer,,,,fixed weight,,,p_fail_given_weight,0.004200268817204301,0.003418773810303521,0.005106330322848185,23808,100,9881,measured,exactly 480 channel errors
+E9a,P22-u8-i20,P22,4096,0.8553,4,256,nms,4,6,7,,20,1 layer,,,,fixed weight,,,p_fail_given_weight,0.0004661396181384248,0.0003792853899996864,0.0005669220924227467,214528,100,9873,measured,exactly 472 channel errors
+E9a,P22-u8-i20,P22,4096,0.8553,4,256,nms,4,6,7,,20,1 layer,,,,fixed weight,,,p_fail_given_weight,6.448536768384193e-05,4.987331871971379e-05,8.204047860821483e-05,1023488,66,9867,measured,exactly 466 channel errors
+E9a,P22-u8-i20,P22,4096,0.8553,4,256,nms,4,6,7,,20,1 layer,,,,fixed weight,,,p_fail_given_weight,1.2659143518518518e-05,6.920888288594573e-06,2.1239800656977395e-05,1105920,14,9862,measured,exactly 461 channel errors
+E9a,P22-u8-i20,P22,4096,0.8553,4,256,nms,4,6,7,,20,1 layer,,,,fixed weight,,,p_fail_given_weight,1.6801075268817204e-06,2.0346888074378534e-07,6.06911274616918e-06,1190400,2,9857,measured,exactly 456 channel errors
+E9a,P15-u8-i20,P15,4096,0.8966,4,256,nms,4,6,7,,20,1 layer,,,,fixed weight,,,p_fail_given_weight,0.017323369565217392,0.014146643629115989,0.020990304488003812,5888,102,9693,measured,exactly 292 channel errors
+E9a,P15-u8-i20,P15,4096,0.8966,4,256,nms,4,6,7,,20,1 layer,,,,fixed weight,,,p_fail_given_weight,0.001914828431372549,0.0015582440610503244,0.0023284620438093527,52224,100,9686,measured,exactly 285 channel errors

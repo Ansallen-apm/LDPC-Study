@@ -2,7 +2,7 @@
 """system9.py WORK OUT [--ld 4] : system model (all outputs are MODELLED) from the synthesised unit results (WORK/res9.json), the RTL cycle counts and the
 per-frame statistics of the reference models (WORK/stats). Writes OUT/system.csv (every engine combination, RBER and wire factor).
 B = one min-sum engine. A = N CL2 engines sharing one min-sum engine; a frame that CL2 does not solve in 20 iterations waits (its CL2 engine is
-blocked, the channel bits stay there) until the min-sum is free and has loaded it. At RBER 0.8% A sends every frame straight to the min-sum.
+blocked, the channel bits stay there) until the min-sum is free and has loaded it. At RBER 0.8% A sends every frame straight to the min-sum, except with the P20 code.
 Clock: min(1 GHz, unit-crossing fmax with the wire delay of that wire factor). Load: --ld columns per cycle, unload overlaps the next load."""
 import argparse, json, csv, heapq, math, random, os
 a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('out'); a.add_argument('--ld', type=int, default=4); a.add_argument('--payload', type=int, default=4096); a.add_argument('--nf', type=int, default=30000); a.add_argument('--csv', default='system.csv'); a = a.parse_args()
@@ -29,9 +29,10 @@ def B(m, r):
     lay = sum(q['ms_layers_ideal'] for q in s)/len(s); lr = sum(q['ms_slots'] for q in s)/len(s); mb = m['o']['geom']['mb']; ei, el = e(m['o'], m['en'], r, 'iter'), e(m['o'], m['en'], r, 'load')
     return dict(gbs=rate*a.payload/1e3, area=m['area'], pj=(lay/mb*ei+el)*1e3/BITS, pj_rtlstop=(lr/mb*ei+el)*1e3/BITS, lat=mean*1e3, p999=sorted(t)[int(.999*len(t))]*1e3, worst=(m['L']+m['max'])/m['f']*1e3, util='', esc='')
 def A(m, b, N, r):
-    if r == '0.008': x = B(m, r); x['area'] = m['area']+N*b['area']; x['worst'] = x['worst']; x['esc'] = 1; return x
-    s = stats(f"{b['code']}_pc{b['pc']}_{r}"); fail = [q for q in s if not q['cl2_ok']]; esc = len(fail)/len(s)
-    if len(fail) < 5: esc = max(esc, K['esc_low'][r]) # too few failures in the sample: use the rate of the 96000-frame runs of E1
+    s = stats(f"{b['code']}_pc{b['pc']}_{r}") if r != '0.008' or b['code'] == 'P20' else None # at 0.8% CL2 is only useful with the P20 code
+    if s is None: x = B(m, r); x['area'] = m['area']+N*b['area']; x['worst'] = x['worst']; x['esc'] = 1; return x
+    fail = [q for q in s if not q['cl2_ok']]; esc = len(fail)/len(s)
+    if len(fail) < 5: esc = max(esc, K['esc_low'].get(r, 1e-4) if b['code'] != 'P20' else 7e-5) # too few failures in the sample: use the rate of the 96000-frame runs of E1
     good = [b['dec'](q)/b['f'] for q in s if q['cl2_ok']]; msl = [q['ms_slots'] for q in (fail if len(fail) >= 5 else stats(f"{b['code']}_pc4_{r}"))]; bmax = (b['max'])/b['f']; bl = b['L']/b['f']; ml = m['L']/m['f']
     rng = random.Random(1); ev = [(rng.random(), i) for i in range(N)]; heapq.heapify(ev); srv = [0.]*m['C']; busy = 0; lat = []; wait = []; port = 0.; last = 0; n = 0
     while n < a.nf:
