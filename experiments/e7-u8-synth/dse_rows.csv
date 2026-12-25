@@ -1,0 +1,167 @@
+exp,config_id,code,payload_bytes,rate,dv,Z,dec,qm,qp,amp,num,iters,par,D,fclk_mhz,lib,channel,rber,mi,metric,value,ci_lo,ci_hi,n,errors,seed,evidence,note
+e7,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,,,,area_um2,586923,,,,,,synth,"standard cells, no control; x12/16, E6 RTL"
+e7,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,,,,cnu_area_um2,198912,,,,,,synth,256 check nodes without C2V storage
+e7,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.002,,energy_pj_per_iter,89622.2,,,3,,2100,synth,"x12/16, E6 RTL; nominal"
+e7,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.002,,cycles_per_iter,64.81,,,3,,2100,measured,
+e7,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.002,,energy_pj_per_iter,89671.0,,,3,,2100,synth,"x12/16, E6 RTL; 5 units"
+e7,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.004,,energy_pj_per_iter,93727.1,,,3,,2100,synth,"x12/16, E6 RTL; nominal"
+e7,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.004,,cycles_per_iter,64.60,,,3,,2100,measured,
+e7,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.004,,energy_pj_per_iter,94543.5,,,3,,2100,synth,"x12/16, E6 RTL; 5 units"
+e7,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.006,,energy_pj_per_iter,102478.8,,,3,,2100,synth,"x12/16, E6 RTL; nominal"
+e7,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.006,,cycles_per_iter,64.45,,,3,,2100,measured,
+e7,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.006,,energy_pj_per_iter,102538.2,,,3,,2100,synth,"x12/16, E6 RTL; 5 units"
+e7,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.004,,energy_pj_per_iter,90120.5,,,3,,2200,synth,"x12/16, E6 RTL; 5 units"
+e7,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.002,,energy_pj_per_iter,86398.6,,,12,,2300,synth,"x12/16, E6 RTL; 5 units"
+e7,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.004,,energy_pj_per_iter,93600.4,,,12,,2300,synth,"x12/16, E6 RTL; 5 units"
+e7,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.006,,energy_pj_per_iter,101779.4,,,12,,2300,synth,"x12/16, E6 RTL; 5 units"
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,,,,area_um2,607915,,,,,,synth,"standard cells, no control; u8, E6 structure"
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,,,,cnu_area_um2,219904,,,,,,synth,256 check nodes without C2V storage
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.002,,energy_pj_per_iter,94517.1,,,3,,2100,synth,"u8, E6 structure; nominal"
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.002,,cycles_per_iter,64.77,,,3,,2100,measured,
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.002,,energy_pj_per_iter,94564.5,,,3,,2100,synth,"u8, E6 structure; 5 units"
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,energy_pj_per_iter,97778.9,,,3,,2100,synth,"u8, E6 structure; nominal"
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,cycles_per_iter,64.57,,,3,,2100,measured,
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,energy_pj_per_iter,98632.3,,,3,,2100,synth,"u8, E6 structure; 5 units"
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,energy_pj_per_iter,69923.1,,,3,,2100,synth,"u8, E6 structure; set"
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,energy_pj_per_iter,120812.1,,,3,,2100,synth,"u8, E6 structure; nosdf"
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,energy_pj_per_iter,113973.3,,,3,,2100,synth,"u8, E6 structure; w2"
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.006,,energy_pj_per_iter,106373.0,,,3,,2100,synth,"u8, E6 structure; nominal"
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.006,,cycles_per_iter,64.44,,,3,,2100,measured,
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.006,,energy_pj_per_iter,106430.0,,,3,,2100,synth,"u8, E6 structure; 5 units"
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,energy_pj_per_iter,98984.5,,,3,,2200,synth,"u8, E6 structure; 5 units"
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.002,,energy_pj_per_iter,93818.2,,,12,,2300,synth,"u8, E6 structure; 5 units"
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,energy_pj_per_iter,100820.7,,,12,,2300,synth,"u8, E6 structure; 5 units"
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.006,,energy_pj_per_iter,106810.8,,,12,,2300,synth,"u8, E6 structure; 5 units"
+e7,ms_d4h,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,,,,area_um2,586155,,,,,,synth,"standard cells, no control; x12/16, new trees"
+e7,ms_d4h,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,,,,cnu_area_um2,198144,,,,,,synth,256 check nodes without C2V storage
+e7,ms_d4h,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.002,,energy_pj_per_iter,90573.3,,,3,,2100,synth,"x12/16, new trees; nominal"
+e7,ms_d4h,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.002,,cycles_per_iter,64.81,,,3,,2100,measured,
+e7,ms_d4h,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.002,,energy_pj_per_iter,90623.4,,,3,,2100,synth,"x12/16, new trees; 5 units"
+e7,ms_d4h,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.004,,energy_pj_per_iter,93921.9,,,3,,2100,synth,"x12/16, new trees; nominal"
+e7,ms_d4h,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.004,,cycles_per_iter,64.60,,,3,,2100,measured,
+e7,ms_d4h,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.004,,energy_pj_per_iter,94384.2,,,3,,2100,synth,"x12/16, new trees; 5 units"
+e7,ms_d4h,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.006,,energy_pj_per_iter,101185.8,,,3,,2100,synth,"x12/16, new trees; nominal"
+e7,ms_d4h,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.006,,cycles_per_iter,64.45,,,3,,2100,measured,
+e7,ms_d4h,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,1000,asap7,bsc,0.006,,energy_pj_per_iter,101244.4,,,3,,2100,synth,"x12/16, new trees; 5 units"
+e7,ms_u8h,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,,,,area_um2,595883,,,,,,synth,"standard cells, no control; u8, new trees"
+e7,ms_u8h,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,,,,cnu_area_um2,207872,,,,,,synth,256 check nodes without C2V storage
+e7,ms_u8h,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.002,,energy_pj_per_iter,92326.3,,,3,,2100,synth,"u8, new trees; nominal"
+e7,ms_u8h,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.002,,cycles_per_iter,64.77,,,3,,2100,measured,
+e7,ms_u8h,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.002,,energy_pj_per_iter,92374.0,,,3,,2100,synth,"u8, new trees; 5 units"
+e7,ms_u8h,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,energy_pj_per_iter,95074.2,,,3,,2100,synth,"u8, new trees; nominal"
+e7,ms_u8h,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,cycles_per_iter,64.57,,,3,,2100,measured,
+e7,ms_u8h,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,energy_pj_per_iter,96161.0,,,3,,2100,synth,"u8, new trees; 5 units"
+e7,ms_u8h,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,energy_pj_per_iter,69127.8,,,3,,2100,synth,"u8, new trees; set"
+e7,ms_u8h,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.006,,energy_pj_per_iter,102762.2,,,3,,2100,synth,"u8, new trees; nominal"
+e7,ms_u8h,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.006,,cycles_per_iter,64.44,,,3,,2100,measured,
+e7,ms_u8h,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.006,,energy_pj_per_iter,102818.8,,,3,,2100,synth,"u8, new trees; 5 units"
+e7,ms_u8h,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,energy_pj_per_iter,96402.0,,,3,,2200,synth,"u8, new trees; 5 units"
+e7,ms_u8h,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,energy_pj_per_iter,97999.1,,,12,,2300,synth,"u8, new trees; 5 units"
+e7,ms_u8b3,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,3,1000,asap7,,,,area_um2,601410,,,,,,synth,"standard cells, no control; u8, E6 structure, D=3"
+e7,ms_u8b3,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,3,1000,asap7,,,,cnu_area_um2,211968,,,,,,synth,256 check nodes without C2V storage
+e7,ms_u8b3,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,3,1000,asap7,bsc,0.004,,energy_pj_per_iter,97799.2,,,2,,2100,synth,"u8, E6 structure, D=3; nominal"
+e7,ms_u8b3,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,3,1000,asap7,bsc,0.004,,cycles_per_iter,48.56,,,2,,2100,measured,
+e7,ms_u8b3,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,3,1000,asap7,bsc,0.004,,energy_pj_per_iter,97799.2,,,2,,2100,synth,"u8, E6 structure, D=3; 5 units"
+e7,ms_u8h3,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,3,1000,asap7,,,,area_um2,587074,,,,,,synth,"standard cells, no control; u8, new trees, D=3"
+e7,ms_u8h3,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,3,1000,asap7,,,,cnu_area_um2,197632,,,,,,synth,256 check nodes without C2V storage
+e7,ms_u8h3,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,3,1000,asap7,bsc,0.004,,energy_pj_per_iter,92236.3,,,2,,2100,synth,"u8, new trees, D=3; nominal"
+e7,ms_u8h3,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,3,1000,asap7,bsc,0.004,,cycles_per_iter,48.56,,,2,,2100,measured,
+e7,ms_u8h3,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,3,1000,asap7,bsc,0.004,,energy_pj_per_iter,92236.3,,,2,,2100,synth,"u8, new trees, D=3; 5 units"
+e7,ms_u8t5,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,5,1000,asap7,,,,area_um2,640578,,,,,,synth,"standard cells, no control; u8, balanced parity, tournament cut in two, D=5"
+e7,ms_u8t5,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,5,1000,asap7,,,,cnu_area_um2,251136,,,,,,synth,256 check nodes without C2V storage
+e7,ms_u8t5,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,5,1000,asap7,bsc,0.004,,energy_pj_per_iter,99504.8,,,2,,2100,synth,"u8, balanced parity, tournament cut in two, D=5; nominal"
+e7,ms_u8t5,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,5,1000,asap7,bsc,0.004,,cycles_per_iter,80.56,,,2,,2100,measured,
+e7,ms_u8t5,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,5,1000,asap7,bsc,0.004,,energy_pj_per_iter,99504.8,,,2,,2100,synth,"u8, balanced parity, tournament cut in two, D=5; 5 units"
+e7,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,400,nangate45,,,,area_um2,8140247,,,,,,synth,"standard cells, no control; x12/16, E6 RTL"
+e7,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,400,nangate45,,,,cnu_area_um2,2788864,,,,,,synth,256 check nodes without C2V storage
+e7,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,400,nangate45,bsc,0.004,,energy_pj_per_iter,555385.9,,,3,,2100,synth,"x12/16, E6 RTL; nominal"
+e7,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,400,nangate45,bsc,0.004,,cycles_per_iter,64.60,,,3,,2100,measured,
+e7,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,400,nangate45,bsc,0.004,,energy_pj_per_iter,555385.9,,,3,,2100,synth,"x12/16, E6 RTL; 5 units"
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,400,nangate45,,,,area_um2,8358384,,,,,,synth,"standard cells, no control; u8, E6 structure"
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,400,nangate45,,,,cnu_area_um2,3005184,,,,,,synth,256 check nodes without C2V storage
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,400,nangate45,bsc,0.004,,energy_pj_per_iter,598328.1,,,3,,2100,synth,"u8, E6 structure; nominal"
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,400,nangate45,bsc,0.004,,cycles_per_iter,64.57,,,3,,2100,measured,
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,400,nangate45,bsc,0.004,,energy_pj_per_iter,598328.1,,,3,,2100,synth,"u8, E6 structure; 5 units"
+e7,ms_u8h,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,400,nangate45,,,,area_um2,8491760,,,,,,synth,"standard cells, no control; u8, new trees"
+e7,ms_u8h,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,400,nangate45,,,,cnu_area_um2,3138560,,,,,,synth,256 check nodes without C2V storage
+e7,ms_u8h,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,400,nangate45,bsc,0.004,,energy_pj_per_iter,590782.2,,,3,,2100,synth,"u8, new trees; nominal"
+e7,ms_u8h,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,400,nangate45,bsc,0.004,,cycles_per_iter,64.57,,,3,,2100,measured,
+e7,ms_u8h,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,400,nangate45,bsc,0.004,,energy_pj_per_iter,590782.2,,,3,,2100,synth,"u8, new trees; 5 units"
+e7,rho:ms_d4:nominal,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.002,,rho,0.0371,,,,,2100,synth,e(CL2)/e(MS) per iteration; E7
+e7,rho:ms_d4:nominal,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,rho,0.0356,,,,,2100,synth,e(CL2)/e(MS) per iteration; E7
+e7,rho:ms_d4:nominal,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.006,,rho,0.0365,,,,,2100,synth,e(CL2)/e(MS) per iteration; E7
+e7,rho:ms_u8b:nominal,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.002,,rho,0.0351,,,,,2100,synth,e(CL2)/e(MS) per iteration; E7
+e7,rho:ms_u8b:nominal,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,rho,0.0341,,,,,2100,synth,e(CL2)/e(MS) per iteration; E7
+e7,rho:ms_u8b:nominal,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.006,,rho,0.0352,,,,,2100,synth,e(CL2)/e(MS) per iteration; E7
+e7,"rho:ms_u8b:no glitches, both",C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,rho,0.0372,,,,,2100,synth,e(CL2)/e(MS) per iteration; E7
+e7,rho:ms_u8b:no glitches in MS only,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,rho,0.0477,,,,,2100,synth,e(CL2)/e(MS) per iteration; E7
+e7,"rho:ms_u8b:library default delays, both",C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,rho,0.0313,,,,,2100,synth,e(CL2)/e(MS) per iteration; E7
+e7,"rho:ms_u8b:wire cap inside units x2, both",C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,rho,0.0343,,,,,2100,synth,e(CL2)/e(MS) per iteration; E7
+e7,rho:ms_u8b:inter-unit wire factor 0.0,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,rho,0.0508,,,,,2100,modelled,e(CL2)/e(MS) per iteration; E7
+e7,rho:ms_u8b:inter-unit wire factor 0.25,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,rho,0.0402,,,,,2100,modelled,e(CL2)/e(MS) per iteration; E7
+e7,rho:ms_u8b:inter-unit wire factor 1.0,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,rho,0.0275,,,,,2100,modelled,e(CL2)/e(MS) per iteration; E7
+e7,rho:ms_u8b:clock tree 5x,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,rho,0.0399,,,,,2100,modelled,e(CL2)/e(MS) per iteration; E7
+e7,rho:ms_u8b:C2V storage free,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,rho,0.0348,,,,,2100,modelled,e(CL2)/e(MS) per iteration; E7
+e7,rho:ms_u8b:C2V and posterior storage free,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,rho,0.0375,,,,,2100,modelled,e(CL2)/e(MS) per iteration; E7
+e7,"rho:ms_u8b:no clock gating, both",C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,rho,0.0663,,,,,2100,modelled,e(CL2)/e(MS) per iteration; E7
+e7,rho:ms_u8b:D=3,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,rho,0.0341,,,,,2100,synth,e(CL2)/e(MS) per iteration; E7
+e7,rho:ms_u8b:two's complement storage,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,rho,0.0287,,,,,2100,modelled,e(CL2)/e(MS) per iteration; E6 ratio carried over
+e7,rho:ms_u8b:Nangate45,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,400,nangate45,bsc,0.004,,rho,0.0255,,,,,2100,synth,e(CL2)/e(MS) per iteration; E7
+e7,rho:ms_u8b:corner: all against A,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,rho,0.1143,,,,,2100,modelled,e(CL2)/e(MS) per iteration; E7
+e7,rho:ms_u8h:nominal,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.002,,rho,0.0360,,,,,2100,synth,e(CL2)/e(MS) per iteration; E7
+e7,rho:ms_u8h:nominal,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,rho,0.0351,,,,,2100,synth,e(CL2)/e(MS) per iteration; E7
+e7,rho:ms_u8h:nominal,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.006,,rho,0.0364,,,,,2100,synth,e(CL2)/e(MS) per iteration; E7
+e7,"rho:ms_u8h:no glitches, both",C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,rho,0.0376,,,,,2100,synth,e(CL2)/e(MS) per iteration; E7
+e7,rho:ms_u8h:no glitches in MS only,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,rho,0.0483,,,,,2100,synth,e(CL2)/e(MS) per iteration; E7
+e7,rho:ms_u8h:inter-unit wire factor 0.0,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,rho,0.0527,,,,,2100,modelled,e(CL2)/e(MS) per iteration; E7
+e7,rho:ms_u8h:inter-unit wire factor 0.25,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,rho,0.0414,,,,,2100,modelled,e(CL2)/e(MS) per iteration; E7
+e7,rho:ms_u8h:inter-unit wire factor 1.0,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,rho,0.0282,,,,,2100,modelled,e(CL2)/e(MS) per iteration; E7
+e7,rho:ms_u8h:clock tree 5x,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,rho,0.0410,,,,,2100,modelled,e(CL2)/e(MS) per iteration; E7
+e7,rho:ms_u8h:C2V storage free,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,rho,0.0359,,,,,2100,modelled,e(CL2)/e(MS) per iteration; E7
+e7,rho:ms_u8h:C2V and posterior storage free,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,rho,0.0387,,,,,2100,modelled,e(CL2)/e(MS) per iteration; E7
+e7,"rho:ms_u8h:no clock gating, both",C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,rho,0.0673,,,,,2100,modelled,e(CL2)/e(MS) per iteration; E7
+e7,rho:ms_u8h:two's complement storage,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,rho,0.0295,,,,,2100,modelled,e(CL2)/e(MS) per iteration; E6 ratio carried over
+e7,rho:ms_u8h:Nangate45,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,400,nangate45,bsc,0.004,,rho,0.0258,,,,,2100,synth,e(CL2)/e(MS) per iteration; E7
+e7,rho:ms_u8h:corner: all against A,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,rho,0.1157,,,,,2100,modelled,e(CL2)/e(MS) per iteration; E7
+e7,archA_vs_B:ms_u8b,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.002,,energy_ratio_A_over_B,0.1530,,,,,2100,modelled,against min-sum with ideal per-layer stop; u8 mean iterations
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,400,,bsc,0.002,,avg_iters,2.012,,,20000,0,3107,measured,
+e7,archA_vs_B:ms_u8b,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,energy_ratio_A_over_B,0.1199,,,,,2100,modelled,against min-sum with ideal per-layer stop; u8 mean iterations
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,400,,bsc,0.004,,avg_iters,2.938,,,20000,0,3107,measured,
+e7,archA_vs_B:ms_u8b,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.006,,energy_ratio_A_over_B,0.1468,,,,,2100,modelled,against min-sum with ideal per-layer stop; u8 mean iterations
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,400,,bsc,0.006,,avg_iters,4.111,,,20000,0,3107,measured,
+e7,archA_vs_B:ms_u8h,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.002,,energy_ratio_A_over_B,0.1565,,,,,2100,modelled,against min-sum with ideal per-layer stop; u8 mean iterations
+e7,ms_u8h,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,400,,bsc,0.002,,avg_iters,2.012,,,20000,0,3107,measured,
+e7,archA_vs_B:ms_u8h,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.004,,energy_ratio_A_over_B,0.1233,,,,,2100,modelled,against min-sum with ideal per-layer stop; u8 mean iterations
+e7,ms_u8h,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,400,,bsc,0.004,,avg_iters,2.938,,,20000,0,3107,measured,
+e7,archA_vs_B:ms_u8h,C4,4096,0.89,4,256,cl2+nms,4,6,7,,20,1 layer,4,1000,asap7,bsc,0.006,,energy_ratio_A_over_B,0.1513,,,,,2100,modelled,against min-sum with ideal per-layer stop; u8 mean iterations
+e7,ms_u8h,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,400,,bsc,0.006,,avg_iters,4.111,,,20000,0,3107,measured,
+e7,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,,asap7,,,,fmax_mhz,862.4,,,,,,synth,"placed units including paths that cross unit boundaries, no inter-unit wire delay"
+e7,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,,asap7,,,,fmax_unit_mhz,862.4,,,,,,synth,"inside units only, as in E6"
+e7,ms_d4n,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,,asap7,,,,fmax_mhz,858.8,,,,,,synth,"placed units including paths that cross unit boundaries, no inter-unit wire delay"
+e7,ms_d4n,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,,asap7,,,,fmax_unit_mhz,858.8,,,,,,synth,"inside units only, as in E6"
+e7,ms_d4t,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,,asap7,,,,fmax_mhz,970.1,,,,,,synth,"placed units including paths that cross unit boundaries, no inter-unit wire delay"
+e7,ms_d4t,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,,asap7,,,,fmax_unit_mhz,970.1,,,,,,synth,"inside units only, as in E6"
+e7,ms_d4h,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,,asap7,,,,fmax_mhz,1297.5,,,,,,synth,"placed units including paths that cross unit boundaries, no inter-unit wire delay"
+e7,ms_d4h,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,,asap7,,,,fmax_unit_mhz,1297.5,,,,,,synth,"inside units only, as in E6"
+e7,ms_u8a,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,,asap7,,,,fmax_mhz,850.2,,,,,,synth,"placed units including paths that cross unit boundaries, no inter-unit wire delay"
+e7,ms_u8a,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,,asap7,,,,fmax_unit_mhz,850.2,,,,,,synth,"inside units only, as in E6"
+e7,ms_u8at,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,,asap7,,,,fmax_mhz,934.5,,,,,,synth,"placed units including paths that cross unit boundaries, no inter-unit wire delay"
+e7,ms_u8at,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,,asap7,,,,fmax_unit_mhz,934.5,,,,,,synth,"inside units only, as in E6"
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,,asap7,,,,fmax_mhz,885.7,,,,,,synth,"placed units including paths that cross unit boundaries, no inter-unit wire delay"
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,,asap7,,,,fmax_unit_mhz,885.7,,,,,,synth,"inside units only, as in E6"
+e7,ms_u8bt,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,,asap7,,,,fmax_mhz,926.8,,,,,,synth,"placed units including paths that cross unit boundaries, no inter-unit wire delay"
+e7,ms_u8bt,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,,asap7,,,,fmax_unit_mhz,926.8,,,,,,synth,"inside units only, as in E6"
+e7,ms_u8h,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,,asap7,,,,fmax_mhz,1266.4,,,,,,synth,"placed units including paths that cross unit boundaries, no inter-unit wire delay"
+e7,ms_u8h,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,,asap7,,,,fmax_unit_mhz,1266.4,,,,,,synth,"inside units only, as in E6"
+e7,ms_u8h3,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,3,,asap7,,,,fmax_mhz,861.7,,,,,,synth,"placed units including paths that cross unit boundaries, no inter-unit wire delay"
+e7,ms_u8h3,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,3,,asap7,,,,fmax_unit_mhz,1055.7,,,,,,synth,"inside units only, as in E6"
+e7,ms_u8b3,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,3,,asap7,,,,fmax_mhz,561.2,,,,,,synth,"placed units including paths that cross unit boundaries, no inter-unit wire delay"
+e7,ms_u8b3,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,3,,asap7,,,,fmax_unit_mhz,637.5,,,,,,synth,"inside units only, as in E6"
+e7,ms_u8t5,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,5,,asap7,,,,fmax_mhz,1228.9,,,,,,synth,"placed units including paths that cross unit boundaries, no inter-unit wire delay"
+e7,ms_u8t5,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,5,,asap7,,,,fmax_unit_mhz,1238.5,,,,,,synth,"inside units only, as in E6"
+e7,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,,nangate45,,,,fmax_mhz,543.5,,,,,,synth,"placed units including paths that cross unit boundaries, no inter-unit wire delay"
+e7,ms_d4,C4,4096,0.89,4,256,nms,4,6,7,12,20,1 layer,4,,nangate45,,,,fmax_unit_mhz,543.5,,,,,,synth,"inside units only, as in E6"
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,,nangate45,,,,fmax_mhz,540.5,,,,,,synth,"placed units including paths that cross unit boundaries, no inter-unit wire delay"
+e7,ms_u8b,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,,nangate45,,,,fmax_unit_mhz,540.5,,,,,,synth,"inside units only, as in E6"
+e7,ms_u8h,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,,nangate45,,,,fmax_mhz,877.2,,,,,,synth,"placed units including paths that cross unit boundaries, no inter-unit wire delay"
+e7,ms_u8h,C4,4096,0.89,4,256,nms,4,6,7,,20,1 layer,4,,nangate45,,,,fmax_unit_mhz,877.2,,,,,,synth,"inside units only, as in E6"

@@ -1,0 +1,66 @@
+exp,config_id,code,payload_bytes,rate,dv,Z,dec,qm,qp,amp,num,iters,par,D,fclk_mhz,lib,channel,rber,mi,metric,value,ci_lo,ci_hi,n,errors,seed,evidence,note
+e8,bf0,C4,4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.002,,energy_pj_per_frame_init,12748.1,,,6,,2100,synth,load and initial syndrome
+e8,bf0,C4,4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.002,,energy_pj_per_iter,3361.1,,,6,,2100,synth,
+e8,bf0,C4,4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.002,,cycles_per_iter,36.67,,,6,,2100,measured,
+e8,bf0,C4,4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,,,area_um2,97422,,,,,2100,synth,"standard cells, no control"
+e8,bf0,C4,4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.004,,energy_pj_per_frame_init,12843.5,,,6,,2100,synth,load and initial syndrome
+e8,bf0,C4,4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.004,,energy_pj_per_iter,3375.3,,,6,,2100,synth,
+e8,bf0,C4,4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.004,,cycles_per_iter,35.07,,,6,,2100,measured,
+e8,bf0,C4,4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.006,,energy_pj_per_frame_init,12771.9,,,6,,2100,synth,load and initial syndrome
+e8,bf0,C4,4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.006,,energy_pj_per_iter,3786.7,,,6,,2100,synth,
+e8,bf0,C4,4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.006,,cycles_per_iter,37.62,,,6,,2100,measured,
+e8,bf_g,C4,4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.002,,energy_pj_per_frame_init,7810.0,,,6,,2100,synth,load and initial syndrome
+e8,bf_g,C4,4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.002,,energy_pj_per_iter,2252.3,,,6,,2100,synth,
+e8,bf_g,C4,4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.002,,cycles_per_iter,36.67,,,6,,2100,measured,
+e8,bf_g,C4,4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,,,area_um2,99000,,,,,2100,synth,"standard cells, no control"
+e8,bf_g,C4,4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.004,,energy_pj_per_frame_init,7808.8,,,6,,2100,synth,load and initial syndrome
+e8,bf_g,C4,4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.004,,energy_pj_per_iter,2296.2,,,6,,2100,synth,
+e8,bf_g,C4,4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.004,,cycles_per_iter,35.07,,,6,,2100,measured,
+e8,bf_g,C4,4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.006,,energy_pj_per_frame_init,7808.5,,,6,,2100,synth,load and initial syndrome
+e8,bf_g,C4,4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.006,,energy_pj_per_iter,2704.4,,,6,,2100,synth,
+e8,bf_g,C4,4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.006,,cycles_per_iter,37.62,,,6,,2100,measured,
+e8,bf_n,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.002,,energy_pj_per_frame_init,6829.9,,,6,,2100,synth,load and initial syndrome
+e8,bf_n,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.002,,energy_pj_per_iter,2046.1,,,6,,2100,synth,
+e8,bf_n,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.002,,cycles_per_iter,37.33,,,6,,2100,measured,
+e8,bf_n,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,,,area_um2,93665,,,,,2100,synth,"standard cells, no control"
+e8,bf_n,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.004,,energy_pj_per_frame_init,6822.9,,,6,,2100,synth,load and initial syndrome
+e8,bf_n,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.004,,energy_pj_per_iter,2096.4,,,6,,2100,synth,
+e8,bf_n,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.004,,cycles_per_iter,35.63,,,6,,2100,measured,
+e8,bf_n,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.006,,energy_pj_per_frame_init,6821.6,,,6,,2100,synth,load and initial syndrome
+e8,bf_n,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.006,,energy_pj_per_iter,2459.1,,,6,,2100,synth,
+e8,bf_n,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.006,,cycles_per_iter,38.15,,,6,,2100,measured,
+e8,bf_r,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.002,,energy_pj_per_frame_init,6581.8,,,6,,2100,synth,load and initial syndrome
+e8,bf_r,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.002,,energy_pj_per_iter,1753.7,,,6,,2100,synth,
+e8,bf_r,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.002,,cycles_per_iter,37.33,,,6,,2100,measured,
+e8,bf_r,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,,,area_um2,95261,,,,,2100,synth,"standard cells, no control"
+e8,bf_r,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.004,,energy_pj_per_frame_init,6570.5,,,6,,2100,synth,load and initial syndrome
+e8,bf_r,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.004,,energy_pj_per_iter,1814.3,,,6,,2100,synth,
+e8,bf_r,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.004,,cycles_per_iter,35.63,,,6,,2100,measured,
+e8,bf_r,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.006,,energy_pj_per_frame_init,6568.8,,,6,,2100,synth,load and initial syndrome
+e8,bf_r,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.006,,energy_pj_per_iter,2120.9,,,6,,2100,synth,
+e8,bf_r,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.006,,cycles_per_iter,38.15,,,6,,2100,measured,
+e8,bf_d,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.002,,energy_pj_per_frame_init,5924.4,,,6,,2100,synth,load and initial syndrome
+e8,bf_d,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.002,,energy_pj_per_iter,1752.7,,,6,,2100,synth,
+e8,bf_d,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.002,,cycles_per_iter,37.33,,,6,,2100,measured,
+e8,bf_d,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,,,area_um2,94969,,,,,2100,synth,"standard cells, no control"
+e8,bf_d,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.004,,energy_pj_per_frame_init,5913.7,,,6,,2100,synth,load and initial syndrome
+e8,bf_d,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.004,,energy_pj_per_iter,1814.8,,,6,,2100,synth,
+e8,bf_d,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.004,,cycles_per_iter,35.63,,,6,,2100,measured,
+e8,bf_d,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.006,,energy_pj_per_frame_init,5912.1,,,6,,2100,synth,load and initial syndrome
+e8,bf_d,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.006,,energy_pj_per_iter,2121.9,,,6,,2100,synth,
+e8,bf_d,C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.006,,cycles_per_iter,38.15,,,6,,2100,measured,
+e8,bf0+ms_d4(E6),C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.002,,energy_ratio_A_over_B,0.1681,,,,,2100,modelled,"E6 min-sum, ideal per-layer stop, E1 mean iterations"
+e8,bf0+ms_d4(E6),C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.004,,energy_ratio_A_over_B,0.1279,,,,,2100,modelled,"E6 min-sum, ideal per-layer stop, E1 mean iterations"
+e8,bf0+ms_d4(E6),C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.006,,energy_ratio_A_over_B,0.1551,,,,,2100,modelled,"E6 min-sum, ideal per-layer stop, E1 mean iterations"
+e8,bf_g+ms_d4(E6),C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.002,,energy_ratio_A_over_B,0.1074,,,,,2100,modelled,"E6 min-sum, ideal per-layer stop, E1 mean iterations"
+e8,bf_g+ms_d4(E6),C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.004,,energy_ratio_A_over_B,0.0829,,,,,2100,modelled,"E6 min-sum, ideal per-layer stop, E1 mean iterations"
+e8,bf_g+ms_d4(E6),C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.006,,energy_ratio_A_over_B,0.1136,,,,,2100,modelled,"E6 min-sum, ideal per-layer stop, E1 mean iterations"
+e8,bf_n+ms_d4(E6),C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.002,,energy_ratio_A_over_B,0.0956,,,,,2100,modelled,"E6 min-sum, ideal per-layer stop, E1 mean iterations"
+e8,bf_n+ms_d4(E6),C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.004,,energy_ratio_A_over_B,0.0743,,,,,2100,modelled,"E6 min-sum, ideal per-layer stop, E1 mean iterations"
+e8,bf_n+ms_d4(E6),C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.006,,energy_ratio_A_over_B,0.1045,,,,,2100,modelled,"E6 min-sum, ideal per-layer stop, E1 mean iterations"
+e8,bf_r+ms_d4(E6),C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.002,,energy_ratio_A_over_B,0.0872,,,,,2100,modelled,"E6 min-sum, ideal per-layer stop, E1 mean iterations"
+e8,bf_r+ms_d4(E6),C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.004,,energy_ratio_A_over_B,0.0673,,,,,2100,modelled,"E6 min-sum, ideal per-layer stop, E1 mean iterations"
+e8,bf_r+ms_d4(E6),C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.006,,energy_ratio_A_over_B,0.0949,,,,,2100,modelled,"E6 min-sum, ideal per-layer stop, E1 mean iterations"
+e8,bf_d+ms_d4(E6),C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.002,,energy_ratio_A_over_B,0.0824,,,,,2100,modelled,"E6 min-sum, ideal per-layer stop, E1 mean iterations"
+e8,bf_d+ms_d4(E6),C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.004,,energy_ratio_A_over_B,0.0643,,,,,2100,modelled,"E6 min-sum, ideal per-layer stop, E1 mean iterations"
+e8,bf_d+ms_d4(E6),C4 (bit labels rotated per block column),4096,0.89,4,256,cl2,,,,,30,4 columns,2,1000,asap7,bsc,0.006,,energy_ratio_A_over_B,0.0932,,,,,2100,modelled,"E6 min-sum, ideal per-layer stop, E1 mean iterations"

@@ -1,6 +1,6 @@
 # LDPC 解碼硬體研究：總覽
 
-日期：2026-12-25｜狀態：E1–E6 完成；`u8` 的 floor 驗證到約 1e-8；已有單元級 RTL，尚未做佈局繞線｜細節見 `experiments/`、`papers/`、`research/`
+日期：2026-12-25｜狀態：E1–E8 完成，E9（DSE）進行中；`u8` 的 floor 驗證到約 1e-8；已有單元級 RTL，尚未做佈局繞線｜細節見 `experiments/`、`papers/`、`research/`
 
 ## 1. 目前的答案
 
@@ -9,7 +9,7 @@
 1. **解碼器改用 `u8`，取代原基準。** 位寬不變，只把 check node 輸出改成非均勻表。可容忍 RBER 高約 2%，且直接模擬沒有再看到 floor。
 2. **原基準（振幅 7、×12/16）不能用，換碼也救不了。** 硬讀取 RBER 0.5% 的 FER 約 1e-6；同規格下重新搜尋碼只改善約三分之一。
 3. **`u8` 尚未證明達標。** BSC 0.55% 直接模擬零失敗：C4 0/2.98e8（FER 95% 上限 1.005e-8），C4-orth 0/1.53e8（1.96e-8），見 `results/u8_floor_recheck.csv`。1e-8 判準嚴格說仍未通過（C4 差約 0.5% frames）；3.3e-11 要靠 FPGA。
-4. **能耗上 CL2 第一級值得採用。** 每次迭代約為 min-sum 的 4%，每 frame 估計省 83–87%；所有不利假設疊加時只省 13–53%。代價約 17% 面積。
+4. **能耗上 CL2 第一級值得採用。** 用 `u8` min-sum 與最佳化後的 CL2（E8 `bf_d`），每 frame 估計省 91–94%（A/B 0.062–0.090）；只把 min-sum 的 glitch 全部去掉時仍省 88–91%。代價約 16% 面積。最不利假設疊加只算過 CL2 舊設計：省 44–56%。
 5. **正交分層的 C4-orth 沒有可測的 waterfall 損失**，但吞吐量優勢比預期小，舊解碼器的 floor 也較高。
 6. **軟讀取規格應以可用資訊量（MI）為主。** 各頁的 RBER 門檻為 1.45–1.51%，MI 門檻都在 0.927–0.928。
 
@@ -24,6 +24,8 @@
 | [E3 error floor](experiments/e3-error-floor/REPORT.md) | 工具在短碼上誤差約 ±20%；測到基準解碼器的高 floor | 新 seed 確認高 floor（`results/e3_recheck.csv`） |
 | [E4 壓低 floor](experiments/e4-floor-decoder/REPORT.md) | `u8` 有條件通過；備選為振幅 7 失敗後以 `u8` 重試 | 凍結模擬器、新 seed，RBER 0.78%：C4 失敗 187→81，C4-orth 198→87（各 1 萬 frames） |
 | [E6 RTL 能耗](experiments/e6-rtl-energy/REPORT.md) | ρ≈0.036，單因子範圍 0.027–0.068，過門檻 | 新 seed 重跑 RTL 對參考模型：CL2 150、min-sum 80 frames，零不一致。**功耗流程未獨立重做** |
+| [E7 `u8` 合成](experiments/e7-u8-synth/REPORT.md) | `u8` 每次迭代貴約 5–9%；建議 RTL 為 `ms_u8h`，單元級達 1 GHz（餘裕 210 ps，不含單元間導線） | 新 seed 三點 70 frames（含 8 個失敗）對參考模型零不一致，與凍結模擬器同失敗數（`results/e7_e8_recheck.csv`）。**合成與功耗未獨立重做** |
+| [E8 CL2 初始 syndrome](experiments/e8-cl2-init/REPORT.md) | `bf_d`：初始 pass 12.75→5.92 nJ，解碼能耗也約減半，面積 −2.5%。導線減半或設為 0 時不到減半 | 新 seed 三點 180 frames（含 33 個失敗）零不一致；`C4z` 確為 C4 逐 column 旋轉；能耗分項加總相符；確認能耗用的是修正錯誤後的 RTL。**合成與功耗未獨立重做** |
 | [E5 碼搜尋](experiments/e5-code-search/REPORT.md) | **10 倍目標未達成**：最好的同規格碼只把舊解碼器的 floor 降到約 0.66 倍 [IS]；改用 `u8` 後新碼沒有已證明的價值。維持 C4／C4-orth | 另寫程式重算五個碼的 (5,8) 總數，完全相同（`results/count58.py`）；floor 與 waterfall 未重跑 |
 
 **IS 的限制**
@@ -36,11 +38,13 @@
 
 | 目標 | 選擇 | 依據與條件 |
 |---|---|---|
-| 省電，RBER ≤0.6% | A：CL2＋`u8` min-sum | A/B 每 frame 能耗 0.13–0.17；不利假設全疊加為 0.47–0.87 |
-| 吞吐量 | B：單一 layered min-sum | CL2 迭代較多，A 較慢；1 GHz 時序兩者都還沒收斂（min-sum 約 860 MHz） |
+| 省電，RBER ≤0.6% | A：CL2＋`u8` min-sum | A/B 每 frame 能耗 0.062–0.090（`results/ab_energy_u8h_bfd.csv`）；不利假設全疊加尚未以新設計重算 |
+| 吞吐量 | B：單一 layered min-sum | CL2 迭代較多，A 較慢；min-sum 單元級過 1 GHz，但不含單元間導線；CL2 估計約 0.98 GHz |
 | RBER ≥0.7% 的頁 | 直接進 min-sum | CL2 失敗率 ≥15% |
 
-E6 的能耗以原 min-sum 量測，**`u8` 的 check node 尚未合成**。沒有做佈局繞線；min-sum 能耗有 45% 來自導線模型，但設為 0 時 ρ 也只有 0.055。
+參考 RTL：min-sum 用 E7 `ms_u8h`，CL2 用 E8 `bf_d`（encoder 與 min-sum 要用重新標號的 `experiments/e8-cl2-init/codes/C4z.txt`，碼本身相同）。
+
+**比較仍有偏向**：E8 的省電技巧（latch、隔離、radix-4 shifter）只用在 CL2，沒有用在 min-sum，E9 會補上。沒有做佈局繞線，導線是模型。
 
 ### 已被推翻或修正的說法
 
@@ -49,6 +53,7 @@ E6 的能耗以原 min-sum 量測，**`u8` 的 check node 尚未合成**。沒�
 | 振幅 7、×12/16 可凍結為基準 | 不行，floor 約 1e-6；改用 `u8` |
 | 振幅降為 5 可解決 floor | 不可用於 3 次讀取，RBER 損失超過 4% |
 | CL2 能耗約為 min-sum 的 0.18–0.21 | 只數位元數；計入實際切換率後約 0.036 |
+| ρ≈0.036、A/B 0.13–0.17、min-sum 約 860 MHz（E6） | 換成 `u8h`＋`bf_d` 後 ρ≈0.019–0.021、A/B 0.062–0.090；860 MHz 是 parity 寫法造成 |
 | CL2 不讀 channel bit、每 bit 只存 2 bits（E1） | 需要第三個 bit（是否與 channel 相同）；總儲存量不變 |
 | 3-bit min-sum 是候選預設 | E4 重新調參後仍損失約 6%，降為省面積選項 |
 | 3 次讀取可容忍 RBER 約 1.63% | 只適用於高斯通道；接近實測的尾端（t，ν=10）約 1.45–1.5% |
@@ -63,9 +68,8 @@ E6 的能耗以原 min-sum 量測，**`u8` 的 check node 尚未合成**。沒�
 
 1. **用 FPGA 延長 `u8` 的 floor 驗證**：CPU 已跑到 C4 2.98e8、C4-orth 1.53e8 frames，零失敗；證明 3.3e-11 約需 9.2e10 frames。收集失敗樣本後重建 trapping set 清單。
 2. **找出 `u8` 的主導失敗結構**，之後才值得再搜尋碼；(5,8) 數量可能不再是正確的目標。
-3. **合成 `u8` 的 check node**，並最佳化 CL2 的初始 syndrome 計算（占 A 在 0.2% 能耗的 55%）。
-4. **DSE**：參數空間與格式見 [`dse/`](dse/README.md)，評分用 [benchmark v1](benchmark/README.md)。
-5. **FPGA 驗證**：3.3e-11 需約 9.2e10 frames 零錯誤，軟體做不到。
+3. **DSE（E9，進行中）**：參數空間與格式見 [`dse/`](dse/README.md)，評分用 [benchmark v1](benchmark/README.md)。
+4. **FPGA 驗證**：3.3e-11 需約 9.2e10 frames 零錯誤，軟體做不到。
 
 > §2 之後保留探索階段的內容，供追溯。與本節衝突時，以本節為準。
 

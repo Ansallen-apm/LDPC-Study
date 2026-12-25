@@ -4,9 +4,11 @@
 
 | 順序 | 項目 | 狀態 | 完成條件 |
 |---|---|---|---|
-| E7 | 合成 `u8` check node，重算 min-sum 能耗、面積、時脈與 ρ | 進行中 | RTL 與參考模型 0 mismatch；與舊 check node 用同一流程比較 |
-| E8 | 最佳化 CL2 初始 syndrome 計算（占架構 A 在 RBER 0.2% 能耗的 55%） | 進行中 | 至少兩種做法有實測能耗、面積與延遲；RTL 0 mismatch |
-| E9 | DSE：碼率、平行度、迭代次數優先 | 待辦（E7、E8 完成後） | 省電與吞吐量兩種目標各有 Pareto 結果；勝出設定以新 seed 重跑 |
+| E7 | 合成 `u8` check node，重算 min-sum 能耗、面積、時脈與 ρ | 完成 | RTL 與參考模型 0 mismatch；與舊 check node 用同一流程比較 |
+| E8 | 最佳化 CL2 初始 syndrome 計算（占架構 A 在 RBER 0.2% 能耗的 55%） | 完成（`bf_d` 過；`bf_g`／`bf_n`／`bf_r` 未過） | 至少兩種做法有實測能耗、面積與延遲；RTL 0 mismatch |
+| E9a | DSE 糾錯端：碼率、迭代次數、`u8` 在其他碼率的 floor | 進行中 | 每個碼率有 waterfall 與 floor 證據；勝出設定以新 seed 重跑 |
+| E9b | DSE 硬體端：平行度、D、CL2 columns/cycle；把 E8 技巧用到 min-sum 求公平比較 | 進行中 | 省電與吞吐量各有面積／能耗／吞吐量 Pareto；RTL 0 mismatch |
+| E9c | 合併 E9a、E9b，選出省電與吞吐量兩個設定 | 待辦 | 兩個設定的完整數字與不確定範圍 |
 | E10 | FPGA floor 驗證規劃與 RTL 準備（約 9.2e10 frames） | 待辦 | 資源與時間估算；可合成的雜訊產生、解碼、錯誤收集 RTL，模擬驗證 |
 
 ## 規則

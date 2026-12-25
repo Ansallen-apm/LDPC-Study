@@ -1,0 +1,10 @@
+check,exp,config,rber,seed,frames,mismatch_frames,decode_failures
+rtl_vs_ref,E8,bf0,0.002,555001,60,0,0
+rtl_vs_ref,E8,bf0,0.006,555001,60,0,0
+rtl_vs_ref,E8,bf0,0.0075,555001,60,0,33
+rtl_vs_ref,E8,bf_d,0.002,555001,60,0,0
+rtl_vs_ref,E8,bf_d,0.006,555001,60,0,0
+rtl_vs_ref,E8,bf_d,0.0075,555001,60,0,33
+rtl_vs_ref_and_ldpcsim,E7,ms_u8h,0.004,555002,20,0,0
+rtl_vs_ref_and_ldpcsim,E7,ms_u8h,0.0078,555002,30,0,0
+rtl_vs_ref_and_ldpcsim,E7,ms_u8h,0.009,555002,20,0,8

@@ -1,0 +1,301 @@
+config,rber,phase,part,nj_per_frame,of_which_glitch
+bf0,0.002,decode,read shifters,3.273,0.407
+bf0,0.002,decode,write shifters,1.926,0.414
+bf0,0.002,decode,wire: write lanes to syndrome,1.729,1.689
+bf0,0.002,decode,"state, y store, load data",1.384,0.025
+bf0,0.002,decode,clock root and tree,0.956,0.000
+bf0,0.002,decode,syndrome registers and XOR,0.636,0.006
+bf0,0.002,decode,wire: read lanes,0.103,0.000
+bf0,0.002,decode,weight inputs/logic,0.036,0.007
+bf0,0.002,decode,wire: syndrome to read lanes,0.021,0.000
+bf0,0.002,decode,wire: flip/load data to shifters,0.007,0.000
+bf0,0.002,init,wire: write lanes to syndrome,4.609,3.066
+bf0,0.002,init,write shifters,2.395,0.956
+bf0,0.002,init,syndrome registers and XOR,2.021,0.595
+bf0,0.002,init,"state, y store, load data",1.120,0.000
+bf0,0.002,init,wire: syndrome to read lanes,1.102,0.000
+bf0,0.002,init,read shifters,0.787,0.000
+bf0,0.002,init,clock root and tree,0.331,0.000
+bf0,0.002,init,wire: flip/load data to shifters,0.271,0.000
+bf0,0.002,init,weight inputs/logic,0.109,0.000
+bf0,0.002,init,wire: read lanes,0.000,0.000
+bf0,0.004,decode,read shifters,5.483,0.794
+bf0,0.004,decode,write shifters,3.078,0.664
+bf0,0.004,decode,wire: write lanes to syndrome,2.756,2.707
+bf0,0.004,decode,"state, y store, load data",2.712,0.074
+bf0,0.004,decode,clock root and tree,1.528,0.000
+bf0,0.004,decode,syndrome registers and XOR,0.976,0.008
+bf0,0.004,decode,wire: read lanes,0.239,0.000
+bf0,0.004,decode,weight inputs/logic,0.053,0.011
+bf0,0.004,decode,wire: syndrome to read lanes,0.024,0.000
+bf0,0.004,decode,wire: flip/load data to shifters,0.008,0.000
+bf0,0.004,init,wire: write lanes to syndrome,4.632,3.090
+bf0,0.004,init,write shifters,2.414,0.966
+bf0,0.004,init,syndrome registers and XOR,2.028,0.600
+bf0,0.004,init,"state, y store, load data",1.114,0.000
+bf0,0.004,init,wire: syndrome to read lanes,1.101,0.000
+bf0,0.004,init,read shifters,0.840,0.000
+bf0,0.004,init,clock root and tree,0.331,0.000
+bf0,0.004,init,wire: flip/load data to shifters,0.271,0.000
+bf0,0.004,init,weight inputs/logic,0.109,0.000
+bf0,0.004,init,wire: read lanes,0.000,0.000
+bf0,0.006,decode,read shifters,11.083,1.868
+bf0,0.006,decode,write shifters,5.909,1.291
+bf0,0.006,decode,"state, y store, load data",5.345,0.228
+bf0,0.006,decode,wire: write lanes to syndrome,5.339,5.241
+bf0,0.006,decode,clock root and tree,2.915,0.000
+bf0,0.006,decode,syndrome registers and XOR,2.024,0.023
+bf0,0.006,decode,wire: read lanes,0.638,0.000
+bf0,0.006,decode,weight inputs/logic,0.094,0.022
+bf0,0.006,decode,wire: syndrome to read lanes,0.048,0.000
+bf0,0.006,decode,wire: flip/load data to shifters,0.016,0.000
+bf0,0.006,init,wire: write lanes to syndrome,4.638,3.096
+bf0,0.006,init,write shifters,2.418,0.968
+bf0,0.006,init,syndrome registers and XOR,2.029,0.601
+bf0,0.006,init,"state, y store, load data",1.109,0.000
+bf0,0.006,init,wire: syndrome to read lanes,1.102,0.000
+bf0,0.006,init,read shifters,0.761,0.000
+bf0,0.006,init,clock root and tree,0.331,0.000
+bf0,0.006,init,wire: flip/load data to shifters,0.271,0.000
+bf0,0.006,init,weight inputs/logic,0.109,0.000
+bf0,0.006,init,wire: read lanes,0.000,0.000
+bf_g,0.002,decode,read shifters,3.259,0.407
+bf_g,0.002,decode,"state, y store, load data",1.384,0.025
+bf_g,0.002,decode,clock root and tree,0.987,0.000
+bf_g,0.002,decode,write shifters,0.609,0.074
+bf_g,0.002,decode,syndrome registers and XOR,0.305,0.003
+bf_g,0.002,decode,wire: read lanes,0.104,0.000
+bf_g,0.002,decode,wire: write lanes to syndrome,0.040,0.000
+bf_g,0.002,decode,weight inputs/logic,0.034,0.007
+bf_g,0.002,decode,wire: syndrome to read lanes,0.016,0.000
+bf_g,0.002,decode,wire: flip/load data to shifters,0.007,0.000
+bf_g,0.002,init,write shifters,2.550,0.861
+bf_g,0.002,init,syndrome registers and XOR,1.964,0.593
+bf_g,0.002,init,wire: write lanes to syndrome,1.555,0.000
+bf_g,0.002,init,"state, y store, load data",1.121,0.000
+bf_g,0.002,init,clock root and tree,0.343,0.000
+bf_g,0.002,init,wire: flip/load data to shifters,0.273,0.000
+bf_g,0.002,init,weight inputs/logic,0.000,0.000
+bf_g,0.002,init,read shifters,0.000,0.000
+bf_g,0.002,init,wire: read lanes,0.000,0.000
+bf_g,0.002,init,wire: syndrome to read lanes,0.000,0.000
+bf_g,0.004,decode,read shifters,5.471,0.794
+bf_g,0.004,decode,"state, y store, load data",2.714,0.074
+bf_g,0.004,decode,clock root and tree,1.577,0.000
+bf_g,0.004,decode,write shifters,0.906,0.113
+bf_g,0.004,decode,syndrome registers and XOR,0.420,0.004
+bf_g,0.004,decode,wire: read lanes,0.241,0.000
+bf_g,0.004,decode,weight inputs/logic,0.052,0.011
+bf_g,0.004,decode,wire: write lanes to syndrome,0.048,0.000
+bf_g,0.004,decode,wire: syndrome to read lanes,0.024,0.000
+bf_g,0.004,decode,wire: flip/load data to shifters,0.008,0.000
+bf_g,0.004,init,write shifters,2.557,0.865
+bf_g,0.004,init,syndrome registers and XOR,1.963,0.593
+bf_g,0.004,init,wire: write lanes to syndrome,1.554,0.000
+bf_g,0.004,init,"state, y store, load data",1.114,0.000
+bf_g,0.004,init,clock root and tree,0.343,0.000
+bf_g,0.004,init,wire: flip/load data to shifters,0.273,0.000
+bf_g,0.004,init,weight inputs/logic,0.000,0.000
+bf_g,0.004,init,read shifters,0.000,0.000
+bf_g,0.004,init,wire: read lanes,0.000,0.000
+bf_g,0.004,init,wire: syndrome to read lanes,0.000,0.000
+bf_g,0.006,decode,read shifters,11.072,1.868
+bf_g,0.006,decode,"state, y store, load data",5.351,0.230
+bf_g,0.006,decode,clock root and tree,3.009,0.000
+bf_g,0.006,decode,write shifters,2.441,0.333
+bf_g,0.006,decode,syndrome registers and XOR,1.073,0.013
+bf_g,0.006,decode,wire: read lanes,0.643,0.000
+bf_g,0.006,decode,wire: write lanes to syndrome,0.098,0.000
+bf_g,0.006,decode,weight inputs/logic,0.093,0.022
+bf_g,0.006,decode,wire: syndrome to read lanes,0.052,0.000
+bf_g,0.006,decode,wire: flip/load data to shifters,0.016,0.000
+bf_g,0.006,init,write shifters,2.561,0.868
+bf_g,0.006,init,syndrome registers and XOR,1.964,0.593
+bf_g,0.006,init,wire: write lanes to syndrome,1.554,0.000
+bf_g,0.006,init,"state, y store, load data",1.110,0.000
+bf_g,0.006,init,clock root and tree,0.343,0.000
+bf_g,0.006,init,wire: flip/load data to shifters,0.273,0.000
+bf_g,0.006,init,weight inputs/logic,0.000,0.000
+bf_g,0.006,init,read shifters,0.000,0.000
+bf_g,0.006,init,wire: read lanes,0.000,0.000
+bf_g,0.006,init,wire: syndrome to read lanes,0.000,0.000
+bf_n,0.002,decode,read shifters,2.807,0.318
+bf_n,0.002,decode,"state, y store, load data",1.403,0.029
+bf_n,0.002,decode,clock root and tree,0.972,0.000
+bf_n,0.002,decode,write shifters,0.486,0.073
+bf_n,0.002,decode,syndrome registers and XOR,0.280,0.003
+bf_n,0.002,decode,wire: read lanes,0.100,0.000
+bf_n,0.002,decode,wire: write lanes to syndrome,0.027,0.000
+bf_n,0.002,decode,weight inputs/logic,0.023,0.003
+bf_n,0.002,decode,wire: syndrome to read lanes,0.015,0.000
+bf_n,0.002,decode,wire: flip/load data to shifters,0.013,0.000
+bf_n,0.002,init,write shifters,1.995,0.711
+bf_n,0.002,init,syndrome registers and XOR,1.830,0.532
+bf_n,0.002,init,"state, y store, load data",1.129,0.000
+bf_n,0.002,init,wire: write lanes to syndrome,1.073,0.000
+bf_n,0.002,init,wire: flip/load data to shifters,0.462,0.000
+bf_n,0.002,init,clock root and tree,0.337,0.000
+bf_n,0.002,init,weight inputs/logic,0.000,0.000
+bf_n,0.002,init,read shifters,0.000,0.000
+bf_n,0.002,init,wire: read lanes,0.000,0.000
+bf_n,0.002,init,wire: syndrome to read lanes,0.000,0.000
+bf_n,0.004,decode,read shifters,4.701,0.625
+bf_n,0.004,decode,"state, y store, load data",2.736,0.088
+bf_n,0.004,decode,clock root and tree,1.554,0.000
+bf_n,0.004,decode,write shifters,0.712,0.106
+bf_n,0.004,decode,syndrome registers and XOR,0.419,0.004
+bf_n,0.004,decode,wire: read lanes,0.232,0.000
+bf_n,0.004,decode,weight inputs/logic,0.036,0.006
+bf_n,0.004,decode,wire: write lanes to syndrome,0.033,0.000
+bf_n,0.004,decode,wire: syndrome to read lanes,0.024,0.000
+bf_n,0.004,decode,wire: flip/load data to shifters,0.014,0.000
+bf_n,0.004,init,write shifters,1.997,0.714
+bf_n,0.004,init,syndrome registers and XOR,1.829,0.532
+bf_n,0.004,init,"state, y store, load data",1.121,0.000
+bf_n,0.004,init,wire: write lanes to syndrome,1.072,0.000
+bf_n,0.004,init,wire: flip/load data to shifters,0.461,0.000
+bf_n,0.004,init,clock root and tree,0.337,0.000
+bf_n,0.004,init,weight inputs/logic,0.000,0.000
+bf_n,0.004,init,read shifters,0.000,0.000
+bf_n,0.004,init,wire: read lanes,0.000,0.000
+bf_n,0.004,init,wire: syndrome to read lanes,0.000,0.000
+bf_n,0.006,decode,read shifters,9.526,1.501
+bf_n,0.006,decode,"state, y store, load data",5.369,0.243
+bf_n,0.006,decode,clock root and tree,2.965,0.000
+bf_n,0.006,decode,write shifters,1.923,0.298
+bf_n,0.006,decode,syndrome registers and XOR,1.063,0.013
+bf_n,0.006,decode,wire: read lanes,0.627,0.000
+bf_n,0.006,decode,wire: write lanes to syndrome,0.068,0.000
+bf_n,0.006,decode,weight inputs/logic,0.065,0.011
+bf_n,0.006,decode,wire: syndrome to read lanes,0.051,0.000
+bf_n,0.006,decode,wire: flip/load data to shifters,0.028,0.000
+bf_n,0.006,init,write shifters,2.001,0.716
+bf_n,0.006,init,syndrome registers and XOR,1.829,0.532
+bf_n,0.006,init,"state, y store, load data",1.116,0.000
+bf_n,0.006,init,wire: write lanes to syndrome,1.072,0.000
+bf_n,0.006,init,wire: flip/load data to shifters,0.461,0.000
+bf_n,0.006,init,clock root and tree,0.337,0.000
+bf_n,0.006,init,weight inputs/logic,0.000,0.000
+bf_n,0.006,init,read shifters,0.000,0.000
+bf_n,0.006,init,wire: read lanes,0.000,0.000
+bf_n,0.006,init,wire: syndrome to read lanes,0.000,0.000
+bf_r,0.002,decode,read shifters,2.118,0.123
+bf_r,0.002,decode,"state, y store, load data",1.403,0.029
+bf_r,0.002,decode,clock root and tree,0.970,0.000
+bf_r,0.002,decode,write shifters,0.298,0.006
+bf_r,0.002,decode,syndrome registers and XOR,0.280,0.003
+bf_r,0.002,decode,wire: read lanes,0.101,0.000
+bf_r,0.002,decode,wire: write lanes to syndrome,0.028,0.000
+bf_r,0.002,decode,weight inputs/logic,0.023,0.003
+bf_r,0.002,decode,wire: syndrome to read lanes,0.015,0.000
+bf_r,0.002,decode,wire: flip/load data to shifters,0.013,0.000
+bf_r,0.002,init,syndrome registers and XOR,1.830,0.532
+bf_r,0.002,init,write shifters,1.734,0.509
+bf_r,0.002,init,"state, y store, load data",1.129,0.000
+bf_r,0.002,init,wire: write lanes to syndrome,1.082,0.000
+bf_r,0.002,init,wire: flip/load data to shifters,0.465,0.000
+bf_r,0.002,init,clock root and tree,0.337,0.000
+bf_r,0.002,init,weight inputs/logic,0.000,0.000
+bf_r,0.002,init,read shifters,0.000,0.000
+bf_r,0.002,init,wire: read lanes,0.000,0.000
+bf_r,0.002,init,wire: syndrome to read lanes,0.000,0.000
+bf_r,0.004,decode,read shifters,3.573,0.279
+bf_r,0.004,decode,"state, y store, load data",2.736,0.088
+bf_r,0.004,decode,clock root and tree,1.552,0.000
+bf_r,0.004,decode,write shifters,0.429,0.008
+bf_r,0.004,decode,syndrome registers and XOR,0.419,0.004
+bf_r,0.004,decode,wire: read lanes,0.234,0.000
+bf_r,0.004,decode,weight inputs/logic,0.036,0.006
+bf_r,0.004,decode,wire: write lanes to syndrome,0.033,0.000
+bf_r,0.004,decode,wire: syndrome to read lanes,0.024,0.000
+bf_r,0.004,decode,wire: flip/load data to shifters,0.015,0.000
+bf_r,0.004,init,syndrome registers and XOR,1.829,0.532
+bf_r,0.004,init,write shifters,1.732,0.508
+bf_r,0.004,init,"state, y store, load data",1.121,0.000
+bf_r,0.004,init,wire: write lanes to syndrome,1.081,0.000
+bf_r,0.004,init,wire: flip/load data to shifters,0.465,0.000
+bf_r,0.004,init,clock root and tree,0.337,0.000
+bf_r,0.004,init,weight inputs/logic,0.000,0.000
+bf_r,0.004,init,read shifters,0.000,0.000
+bf_r,0.004,init,wire: read lanes,0.000,0.000
+bf_r,0.004,init,wire: syndrome to read lanes,0.000,0.000
+bf_r,0.006,decode,read shifters,7.310,0.755
+bf_r,0.006,decode,"state, y store, load data",5.369,0.243
+bf_r,0.006,decode,clock root and tree,2.960,0.000
+bf_r,0.006,decode,write shifters,1.149,0.024
+bf_r,0.006,decode,syndrome registers and XOR,1.063,0.013
+bf_r,0.006,decode,wire: read lanes,0.633,0.000
+bf_r,0.006,decode,wire: write lanes to syndrome,0.068,0.000
+bf_r,0.006,decode,weight inputs/logic,0.065,0.011
+bf_r,0.006,decode,wire: syndrome to read lanes,0.051,0.000
+bf_r,0.006,decode,wire: flip/load data to shifters,0.028,0.000
+bf_r,0.006,init,syndrome registers and XOR,1.829,0.532
+bf_r,0.006,init,write shifters,1.735,0.510
+bf_r,0.006,init,"state, y store, load data",1.116,0.000
+bf_r,0.006,init,wire: write lanes to syndrome,1.081,0.000
+bf_r,0.006,init,wire: flip/load data to shifters,0.465,0.000
+bf_r,0.006,init,clock root and tree,0.337,0.000
+bf_r,0.006,init,weight inputs/logic,0.000,0.000
+bf_r,0.006,init,read shifters,0.000,0.000
+bf_r,0.006,init,wire: read lanes,0.000,0.000
+bf_r,0.006,init,wire: syndrome to read lanes,0.000,0.000
+bf_d,0.002,decode,read shifters,2.118,0.123
+bf_d,0.002,decode,"state, y store, load data",1.403,0.029
+bf_d,0.002,decode,clock root and tree,0.988,0.000
+bf_d,0.002,decode,write shifters,0.400,0.006
+bf_d,0.002,decode,syndrome registers and XOR,0.180,0.001
+bf_d,0.002,decode,wire: read lanes,0.100,0.000
+bf_d,0.002,decode,weight inputs/logic,0.023,0.003
+bf_d,0.002,decode,wire: syndrome to read lanes,0.015,0.000
+bf_d,0.002,decode,wire: flip/load data to shifters,0.013,0.000
+bf_d,0.002,decode,wire: write lanes to syndrome,0.005,0.001
+bf_d,0.002,init,write shifters,2.141,0.505
+bf_d,0.002,init,"state, y store, load data",1.129,0.000
+bf_d,0.002,init,syndrome registers and XOR,0.979,0.137
+bf_d,0.002,init,wire: write lanes to syndrome,0.864,0.179
+bf_d,0.002,init,wire: flip/load data to shifters,0.465,0.000
+bf_d,0.002,init,clock root and tree,0.343,0.000
+bf_d,0.002,init,weight inputs/logic,0.000,0.000
+bf_d,0.002,init,read shifters,0.000,0.000
+bf_d,0.002,init,wire: read lanes,0.000,0.000
+bf_d,0.002,init,wire: syndrome to read lanes,0.000,0.000
+bf_d,0.004,decode,read shifters,3.573,0.279
+bf_d,0.004,decode,"state, y store, load data",2.736,0.088
+bf_d,0.004,decode,clock root and tree,1.580,0.000
+bf_d,0.004,decode,write shifters,0.580,0.008
+bf_d,0.004,decode,syndrome registers and XOR,0.268,0.002
+bf_d,0.004,decode,wire: read lanes,0.234,0.000
+bf_d,0.004,decode,weight inputs/logic,0.036,0.006
+bf_d,0.004,decode,wire: syndrome to read lanes,0.024,0.000
+bf_d,0.004,decode,wire: flip/load data to shifters,0.014,0.000
+bf_d,0.004,decode,wire: write lanes to syndrome,0.008,0.001
+bf_d,0.004,init,write shifters,2.138,0.504
+bf_d,0.004,init,"state, y store, load data",1.121,0.000
+bf_d,0.004,init,syndrome registers and XOR,0.979,0.137
+bf_d,0.004,init,wire: write lanes to syndrome,0.863,0.179
+bf_d,0.004,init,wire: flip/load data to shifters,0.464,0.000
+bf_d,0.004,init,clock root and tree,0.343,0.000
+bf_d,0.004,init,weight inputs/logic,0.000,0.000
+bf_d,0.004,init,read shifters,0.000,0.000
+bf_d,0.004,init,wire: read lanes,0.000,0.000
+bf_d,0.004,init,wire: syndrome to read lanes,0.000,0.000
+bf_d,0.006,decode,read shifters,7.310,0.755
+bf_d,0.006,decode,"state, y store, load data",5.369,0.243
+bf_d,0.006,decode,clock root and tree,3.014,0.000
+bf_d,0.006,decode,write shifters,1.524,0.022
+bf_d,0.006,decode,syndrome registers and XOR,0.690,0.005
+bf_d,0.006,decode,wire: read lanes,0.632,0.000
+bf_d,0.006,decode,weight inputs/logic,0.065,0.011
+bf_d,0.006,decode,wire: syndrome to read lanes,0.051,0.000
+bf_d,0.006,decode,wire: flip/load data to shifters,0.028,0.000
+bf_d,0.006,decode,wire: write lanes to syndrome,0.023,0.004
+bf_d,0.006,init,write shifters,2.141,0.505
+bf_d,0.006,init,"state, y store, load data",1.116,0.000
+bf_d,0.006,init,syndrome registers and XOR,0.979,0.137
+bf_d,0.006,init,wire: write lanes to syndrome,0.864,0.179
+bf_d,0.006,init,wire: flip/load data to shifters,0.464,0.000
+bf_d,0.006,init,clock root and tree,0.343,0.000
+bf_d,0.006,init,weight inputs/logic,0.000,0.000
+bf_d,0.006,init,read shifters,0.000,0.000
+bf_d,0.006,init,wire: read lanes,0.000,0.000
+bf_d,0.006,init,wire: syndrome to read lanes,0.000,0.000

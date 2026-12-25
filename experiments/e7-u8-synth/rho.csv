@@ -1,0 +1,37 @@
+config,setting,rber,cl2_pj_per_iter,ms_pj_per_iter,rho,evidence,basis
+ms_d4,nominal,0.002,3321.4,89622.2,0.0371,synth,E7
+ms_d4,nominal,0.004,3335.8,93727.1,0.0356,synth,E7
+ms_d4,nominal,0.006,3741.9,102478.8,0.0365,synth,E7
+ms_u8b,nominal,0.002,3321.4,94517.1,0.0351,synth,E7
+ms_u8b,nominal,0.004,3335.8,97778.9,0.0341,synth,E7
+ms_u8b,nominal,0.006,3741.9,106373.0,0.0352,synth,E7
+ms_u8b,"no glitches, both",0.004,2599.2,69923.1,0.0372,synth,E7
+ms_u8b,no glitches in MS only,0.004,3335.8,69923.1,0.0477,synth,E7
+ms_u8b,"library default delays, both",0.004,3785.8,120812.1,0.0313,synth,E7
+ms_u8b,"wire cap inside units x2, both",0.004,3910.4,113973.3,0.0343,synth,E7
+ms_u8b,inter-unit wire factor 0.0,0.004,2826.9,55666.4,0.0508,modelled,E7
+ms_u8b,inter-unit wire factor 0.25,0.004,3081.3,76722.6,0.0402,modelled,E7
+ms_u8b,inter-unit wire factor 1.0,0.004,3844.8,139891.4,0.0275,modelled,E7
+ms_u8b,clock tree 5x,0.004,3956.1,99156.2,0.0399,modelled,E7
+ms_u8b,C2V storage free,0.004,3335.8,95763.5,0.0348,modelled,E7
+ms_u8b,C2V and posterior storage free,0.004,3335.8,89044.7,0.0375,modelled,E7
+ms_u8b,"no clock gating, both",0.004,11237.6,169609.7,0.0663,modelled,E7
+ms_u8b,D=3,0.004,3335.8,97799.2,0.0341,synth,E7
+ms_u8b,two's complement storage,0.004,3335.8,116230.9,0.0287,modelled,E6 ratio carried over
+ms_u8b,Nangate45,0.004,15245.3,598328.1,0.0255,synth,E7
+ms_u8b,corner: all against A,0.004,6141.3,53751.7,0.1143,modelled,E7
+ms_u8h,nominal,0.002,3321.4,92326.3,0.0360,synth,E7
+ms_u8h,nominal,0.004,3335.8,95074.2,0.0351,synth,E7
+ms_u8h,nominal,0.006,3741.9,102762.2,0.0364,synth,E7
+ms_u8h,"no glitches, both",0.004,2599.2,69127.8,0.0376,synth,E7
+ms_u8h,no glitches in MS only,0.004,3335.8,69127.8,0.0483,synth,E7
+ms_u8h,inter-unit wire factor 0.0,0.004,2826.9,53656.3,0.0527,modelled,E7
+ms_u8h,inter-unit wire factor 0.25,0.004,3081.3,74365.3,0.0414,modelled,E7
+ms_u8h,inter-unit wire factor 1.0,0.004,3844.8,136492.1,0.0282,modelled,E7
+ms_u8h,clock tree 5x,0.004,3956.1,96457.1,0.0410,modelled,E7
+ms_u8h,C2V storage free,0.004,3335.8,93023.7,0.0359,modelled,E7
+ms_u8h,C2V and posterior storage free,0.004,3335.8,86304.9,0.0387,modelled,E7
+ms_u8h,"no clock gating, both",0.004,11237.6,166905.0,0.0673,modelled,E7
+ms_u8h,two's complement storage,0.004,3335.8,113015.8,0.0295,modelled,E6 ratio carried over
+ms_u8h,Nangate45,0.004,15245.3,590782.2,0.0258,synth,E7
+ms_u8h,corner: all against A,0.004,6141.3,53061.8,0.1157,modelled,E7

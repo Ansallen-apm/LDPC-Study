@@ -1,0 +1,6 @@
+syndrome bit writes per frame (E6 order) 113664
+E6 order                             toggles/frame    56771  relative 1.000
+random regrouping, best of 200       toggles/frame    49138  relative 0.866
+one column per cycle                 toggles/frame    74979  relative 1.321
+lower bound: one write per bit       toggles/frame      522  relative 0.009
+E6 order, all-zero codeword          toggles/frame      592  relative 0.010
