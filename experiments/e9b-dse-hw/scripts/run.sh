@@ -1,7 +1,7 @@
 #!/bin/bash
 # run.sh verify CONFIG WORK OUT "rber:frames ..." [seed] : bit-exact check, one JSON line per point appended to OUT (plain build in WORK/sim/v_CONFIG)
 # run.sh dump CONFIG WORK [NF] [SEED] [SUF]              : build with trace writers and record frames at RBERS (default three points)
-set -e; H=$(cd "$(dirname "$0")/.."; pwd); M=$1; C=$2; B=$3; PY=${PY:-python3}; cd $H/scripts; eval "$($PY units.py $C $B)"; export PARAMS THR REC CF OFFS
+set -e; ulimit -s unlimited; H=$(cd "$(dirname "$0")/.."; pwd); M=$1; C=$2; B=$3; PY=${PY:-python3}; cd $H/scripts; eval "$($PY units.py $C $B)"; export PARAMS THR REC CF OFFS
 LUT=${LUT:-$H/../e1-fast-bf/luts/CL2.lut}
 sim() { if [ $KIND = ms ]; then $1 $CODE $POOL $2 $3 $4 ${AMP:-7} $QM $QP 0 1 ${F0:-0} $5; else $1 $CODE $POOL $2 $3 $4 ${CAP:-30} $LUT ${F0:-0} 0 $5; fi; }
 if [ $M = verify ]; then X=$B/sim/$C; [ -x $X/obj/sim ] || { X=$B/sim/v_$C; [ -n "$REUSE" ] || ./build_sim.sh $KIND $TABF $X >&2; } # an existing trace build is used
