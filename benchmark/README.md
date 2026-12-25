@@ -8,7 +8,7 @@
 |---|---|---|---|
 | `low` | BSC | 0.2%、0.4% | 平均與 p99.9 迭代次數（省電、延遲） |
 | `hard` | BSC | 0.50–0.85% | 一次硬讀取的 waterfall |
-| `soft` | TLC MSB/CSB/LSB、QLC b0/b3，3-read，Student-t ν=10 | 1.1–1.6% | 軟讀取 waterfall；主要指標為 MI |
+| `soft` | TLC MSB/CSB/LSB、QLC b0/b3，3-read，Student-t ν=10 | 1.1–1.55% | 軟讀取 waterfall；主要指標為 MI |
 | `mismatch` | 保存偏移 0.30，3-read | 由偏移決定 | 分開看舊讀壓（`stale`）、只修 LLR（`llrfix`）、重新校正讀壓（`recal`） |
 | `floor` | BSC 0.5%，另加 TLC MSB、QLC b0 3-read | – | **必做，但不在 `run.py` 內**，見下方 |
 
@@ -44,7 +44,7 @@
 ## 執行
 
 ```bash
-python3 ../sim/channels.py && python3 ../sim/channels_measured_tail.py   # 產生通道檔
+python3 ../sim/channels.py && python3 ../sim/channels_measured_tail.py && python3 mkchannels.py   # 產生通道檔
 python3 run.py --code ../sim/codes/C4.txt --amp 5 --out amp5.csv
 ```
 

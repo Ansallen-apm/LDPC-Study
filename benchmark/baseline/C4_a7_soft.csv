@@ -1,101 +1,131 @@
 exp,config_id,code,payload_bytes,rate,dv,Z,dec,qm,qp,amp,num,iters,par,D,fclk_mhz,lib,channel,rber,mi,metric,value,ci_lo,ci_hi,n,errors,seed,evidence,note
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.011,0.944088,fer_mc,0,0,0.000615,6000,0,1001,measured,indicative: <30 errors
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.011,0.944088,avg_iters,3.727,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.011,0.944088,iters_p999,5,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.012,0.939504,fer_mc,0,0,0.000615,6000,0,1001,measured,indicative: <30 errors
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.012,0.939504,avg_iters,4.261,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.012,0.939504,iters_p999,6,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.013,0.934957,fer_mc,0,0,0.000615,6000,0,1001,measured,indicative: <30 errors
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.013,0.934957,avg_iters,5.04,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.013,0.934957,iters_p999,9,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.014,0.930467,fer_mc,0.0015,0.000686,0.00285,6000,9,1001,measured,indicative: <30 errors
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.014,0.930467,avg_iters,6.514,,,6000,9,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.014,0.930467,iters_p999,20,,,6000,9,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.011,0.944088,fer_mc,0,0,0.000307,12000,0,1001,measured,indicative: <30 errors
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.011,0.944088,avg_iters,3.728,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.011,0.944088,iters_p999,5,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.012,0.939504,fer_mc,0,0,0.000307,12000,0,1001,measured,indicative: <30 errors
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.012,0.939504,avg_iters,4.264,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.012,0.939504,iters_p999,6,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.013,0.934957,fer_mc,0,0,0.000307,12000,0,1001,measured,indicative: <30 errors
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.013,0.934957,avg_iters,5.042,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.013,0.934957,iters_p999,9,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.0135,0.932708,fer_mc,0,0,0.000307,12000,0,1001,measured,indicative: <30 errors
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.0135,0.932708,avg_iters,5.725,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.0135,0.932708,iters_p999,12,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.014,0.930467,fer_mc,0.001333,0.000762,0.00216,12000,16,1001,measured,indicative: <30 errors
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.014,0.930467,avg_iters,6.526,,,12000,16,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.014,0.930467,iters_p999,20,,,12000,16,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.0145,0.928232,fer_mc,0.008583,0.00701,0.0104,12000,103,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.0145,0.928232,avg_iters,7.716,,,12000,103,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.0145,0.928232,iters_p999,20,,,12000,103,1001,measured,
 bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.015,0.926008,fer_mc,0.05035,0.0426,0.059,2880,145,1001,measured,
 bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.015,0.926008,avg_iters,9.653,,,2880,145,1001,measured,
 bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.015,0.926008,iters_p999,20,,,2880,145,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.016,0.921597,fer_mc,0.4844,0.443,0.526,576,279,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.016,0.921597,avg_iters,16.116,,,576,279,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.016,0.921597,iters_p999,20,,,576,279,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,,,rber_at_fer1e-2,not bracketed,,,,,1001,measured,log-linear interpolation
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,,,mi_at_fer1e-2,not bracketed,,,,,1001,measured,log-linear interpolation
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.011,0.943746,fer_mc,0,0,0.000615,6000,0,1001,measured,indicative: <30 errors
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.011,0.943746,avg_iters,3.735,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.011,0.943746,iters_p999,5,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.0119999,0.939097,fer_mc,0,0,0.000615,6000,0,1001,measured,indicative: <30 errors
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.0119999,0.939097,avg_iters,4.309,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.0119999,0.939097,iters_p999,6,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.013,0.934485,fer_mc,0,0,0.000615,6000,0,1001,measured,indicative: <30 errors
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.013,0.934485,avg_iters,5.131,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.013,0.934485,iters_p999,9,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.014,0.929907,fer_mc,0.001,0.000367,0.00218,6000,6,1001,measured,indicative: <30 errors
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.014,0.929907,avg_iters,6.508,,,6000,6,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.014,0.929907,iters_p999,20,,,6000,6,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.0155,0.923799,fer_mc,0.1858,0.155,0.22,576,107,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.0155,0.923799,avg_iters,12.726,,,576,107,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,0.0155,0.923799,iters_p999,20,,,576,107,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,,,rber_at_fer1e-2,0.014543,,,,,1001,measured,log-linear interpolation
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_MSB_t10_r3,,,mi_at_fer1e-2,0.928040,,,,,1001,measured,log-linear interpolation
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.011,0.943746,fer_mc,0,0,0.000307,12000,0,1001,measured,indicative: <30 errors
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.011,0.943746,avg_iters,3.744,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.011,0.943746,iters_p999,5,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.0119999,0.939097,fer_mc,0,0,0.000307,12000,0,1001,measured,indicative: <30 errors
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.0119999,0.939097,avg_iters,4.318,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.0119999,0.939097,iters_p999,6,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.013,0.934485,fer_mc,0,0,0.000307,12000,0,1001,measured,indicative: <30 errors
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.013,0.934485,avg_iters,5.138,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.013,0.934485,iters_p999,9,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.0135,0.932192,fer_mc,0,0,0.000307,12000,0,1001,measured,indicative: <30 errors
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.0135,0.932192,avg_iters,5.722,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.0135,0.932192,iters_p999,12,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.014,0.929907,fer_mc,0.00125,0.0007,0.00206,12000,15,1001,measured,indicative: <30 errors
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.014,0.929907,avg_iters,6.528,,,12000,15,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.014,0.929907,iters_p999,20,,,12000,15,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.0145,0.927643,fer_mc,0.008833,0.00724,0.0107,12000,106,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.0145,0.927643,avg_iters,7.672,,,12000,106,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.0145,0.927643,iters_p999,20,,,12000,106,1001,measured,
 bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.015,0.925387,fer_mc,0.05382,0.0459,0.0627,2880,155,1001,measured,
 bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.015,0.925387,avg_iters,9.609,,,2880,155,1001,measured,
 bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.015,0.925387,iters_p999,20,,,2880,155,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.016,0.920898,fer_mc,0.4792,0.438,0.521,576,276,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.016,0.920898,avg_iters,16.095,,,576,276,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.016,0.920898,iters_p999,20,,,576,276,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,,,rber_at_fer1e-2,not bracketed,,,,,1001,measured,log-linear interpolation
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,,,mi_at_fer1e-2,not bracketed,,,,,1001,measured,log-linear interpolation
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.011,0.944438,fer_mc,0,0,0.000615,6000,0,1001,measured,indicative: <30 errors
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.011,0.944438,avg_iters,3.66,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.011,0.944438,iters_p999,5,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.012,0.939877,fer_mc,0,0,0.000615,6000,0,1001,measured,indicative: <30 errors
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.012,0.939877,avg_iters,4.191,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.012,0.939877,iters_p999,6,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.013,0.935352,fer_mc,0,0,0.000615,6000,0,1001,measured,indicative: <30 errors
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.013,0.935352,avg_iters,4.928,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.013,0.935352,iters_p999,8,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.014,0.930876,fer_mc,0.0003333,4.04e-05,0.0012,6000,2,1001,measured,indicative: <30 errors
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.014,0.930876,avg_iters,6.093,,,6000,2,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.014,0.930876,iters_p999,15,,,6000,2,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.0155,0.923139,fer_mc,0.191,0.16,0.225,576,110,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.0155,0.923139,avg_iters,12.701,,,576,110,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,0.0155,0.923139,iters_p999,20,,,576,110,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,,,rber_at_fer1e-2,0.014534,,,,,1001,measured,log-linear interpolation
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_CSB_t10_r3,,,mi_at_fer1e-2,0.927488,,,,,1001,measured,log-linear interpolation
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.011,0.944438,fer_mc,0,0,0.000307,12000,0,1001,measured,indicative: <30 errors
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.011,0.944438,avg_iters,3.67,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.011,0.944438,iters_p999,5,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.012,0.939877,fer_mc,0,0,0.000307,12000,0,1001,measured,indicative: <30 errors
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.012,0.939877,avg_iters,4.196,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.012,0.939877,iters_p999,6,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.013,0.935352,fer_mc,0,0,0.000307,12000,0,1001,measured,indicative: <30 errors
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.013,0.935352,avg_iters,4.933,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.013,0.935352,iters_p999,8,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.0135,0.933104,fer_mc,0,0,0.000307,12000,0,1001,measured,indicative: <30 errors
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.0135,0.933104,avg_iters,5.434,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.0135,0.933104,iters_p999,10,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.014,0.930876,fer_mc,0.00025,5.16e-05,0.00073,12000,3,1001,measured,indicative: <30 errors
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.014,0.930876,avg_iters,6.1,,,12000,3,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.014,0.930876,iters_p999,15,,,12000,3,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.0145,0.928655,fer_mc,0.003417,0.00245,0.00463,12000,41,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.0145,0.928655,avg_iters,7.038,,,12000,41,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.0145,0.928655,iters_p999,20,,,12000,41,1001,measured,
 bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.015,0.926441,fer_mc,0.02083,0.0174,0.0248,5952,124,1001,measured,
 bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.015,0.926441,avg_iters,8.503,,,5952,124,1001,measured,
 bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.015,0.926441,iters_p999,20,,,5952,124,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.016,0.922039,fer_mc,0.3073,0.27,0.347,576,177,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.016,0.922039,avg_iters,14.276,,,576,177,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.016,0.922039,iters_p999,20,,,576,177,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,,,rber_at_fer1e-2,not bracketed,,,,,1001,measured,log-linear interpolation
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,,,mi_at_fer1e-2,not bracketed,,,,,1001,measured,log-linear interpolation
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.011,0.94432,fer_mc,0,0,0.000615,6000,0,1001,measured,indicative: <30 errors
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.011,0.94432,avg_iters,3.676,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.011,0.94432,iters_p999,5,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.012,0.939742,fer_mc,0,0,0.000615,6000,0,1001,measured,indicative: <30 errors
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.012,0.939742,avg_iters,4.203,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.012,0.939742,iters_p999,6,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.013,0.935219,fer_mc,0,0,0.000615,6000,0,1001,measured,indicative: <30 errors
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.013,0.935219,avg_iters,4.962,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.013,0.935219,iters_p999,8,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.014,0.930732,fer_mc,0.0006667,0.000182,0.00171,6000,4,1001,measured,indicative: <30 errors
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.014,0.930732,avg_iters,6.147,,,6000,4,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.014,0.930732,iters_p999,15,,,6000,4,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.0155,0.924233,fer_mc,0.09449,0.0794,0.111,1344,127,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.0155,0.924233,avg_iters,10.888,,,1344,127,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,0.0155,0.924233,iters_p999,20,,,1344,127,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,,,rber_at_fer1e-2,0.014797,,,,,1001,measured,log-linear interpolation
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,tlc_LSB_t10_r3,,,mi_at_fer1e-2,0.927340,,,,,1001,measured,log-linear interpolation
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.011,0.94432,fer_mc,0,0,0.000307,12000,0,1001,measured,indicative: <30 errors
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.011,0.94432,avg_iters,3.686,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.011,0.94432,iters_p999,5,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.012,0.939742,fer_mc,0,0,0.000307,12000,0,1001,measured,indicative: <30 errors
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.012,0.939742,avg_iters,4.207,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.012,0.939742,iters_p999,6,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.013,0.935219,fer_mc,0,0,0.000307,12000,0,1001,measured,indicative: <30 errors
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.013,0.935219,avg_iters,4.966,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.013,0.935219,iters_p999,8,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.0135,0.932969,fer_mc,0,0,0.000307,12000,0,1001,measured,indicative: <30 errors
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.0135,0.932969,avg_iters,5.495,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.0135,0.932969,iters_p999,10,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.014,0.930732,fer_mc,0.0005,0.000184,0.00109,12000,6,1001,measured,indicative: <30 errors
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.014,0.930732,avg_iters,6.153,,,12000,6,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.014,0.930732,iters_p999,16,,,12000,6,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.0145,0.92851,fer_mc,0.004,0.00295,0.0053,12000,48,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.0145,0.92851,avg_iters,7.129,,,12000,48,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.0145,0.92851,iters_p999,20,,,12000,48,1001,measured,
 bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.015,0.926295,fer_mc,0.02369,0.02,0.0279,5952,141,1001,measured,
 bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.015,0.926295,avg_iters,8.64,,,5952,141,1001,measured,
 bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.015,0.926295,iters_p999,20,,,5952,141,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.016,0.921888,fer_mc,0.3281,0.29,0.368,576,189,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.016,0.921888,avg_iters,14.594,,,576,189,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.016,0.921888,iters_p999,20,,,576,189,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,,,rber_at_fer1e-2,not bracketed,,,,,1001,measured,log-linear interpolation
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,,,mi_at_fer1e-2,not bracketed,,,,,1001,measured,log-linear interpolation
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.011,0.945064,fer_mc,0,0,0.000615,6000,0,1001,measured,indicative: <30 errors
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.011,0.945064,avg_iters,3.574,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.011,0.945064,iters_p999,5,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.012,0.940574,fer_mc,0,0,0.000615,6000,0,1001,measured,indicative: <30 errors
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.012,0.940574,avg_iters,4.084,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.012,0.940574,iters_p999,6,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.013,0.936134,fer_mc,0,0,0.000615,6000,0,1001,measured,indicative: <30 errors
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.013,0.936134,avg_iters,4.762,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.013,0.936134,iters_p999,7,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.014,0.931747,fer_mc,0,0,0.000615,6000,0,1001,measured,indicative: <30 errors
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.014,0.931747,avg_iters,5.797,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.014,0.931747,iters_p999,12,,,6000,0,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.015,0.927396,fer_mc,0.007,0.00505,0.00945,6000,42,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.015,0.927396,avg_iters,7.706,,,6000,42,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.015,0.927396,iters_p999,20,,,6000,42,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.016,0.923096,fer_mc,0.1875,0.156,0.222,576,108,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.016,0.923096,avg_iters,12.649,,,576,108,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.016,0.923096,iters_p999,20,,,576,108,1001,measured,
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,,,rber_at_fer1e-2,0.015108,,,,,1001,measured,log-linear interpolation
-bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,,,mi_at_fer1e-2,0.926930,,,,,1001,measured,log-linear interpolation
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.0155,0.924087,fer_mc,0.1131,0.0967,0.131,1344,152,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.0155,0.924087,avg_iters,11.137,,,1344,152,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,0.0155,0.924087,iters_p999,20,,,1344,152,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,,,rber_at_fer1e-2,0.014758,,,,,1001,measured,log-linear interpolation
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b0_t10_r3,,,mi_at_fer1e-2,0.927369,,,,,1001,measured,log-linear interpolation
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.011,0.945064,fer_mc,0,0,0.000307,12000,0,1001,measured,indicative: <30 errors
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.011,0.945064,avg_iters,3.583,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.011,0.945064,iters_p999,5,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.012,0.940574,fer_mc,0,0,0.000307,12000,0,1001,measured,indicative: <30 errors
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.012,0.940574,avg_iters,4.095,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.012,0.940574,iters_p999,6,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.013,0.936134,fer_mc,0,0,0.000307,12000,0,1001,measured,indicative: <30 errors
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.013,0.936134,avg_iters,4.769,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.013,0.936134,iters_p999,7,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.0135,0.933933,fer_mc,0,0,0.000307,12000,0,1001,measured,indicative: <30 errors
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.0135,0.933933,avg_iters,5.219,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.0135,0.933933,iters_p999,9,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.014,0.931747,fer_mc,0,0,0.000307,12000,0,1001,measured,indicative: <30 errors
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.014,0.931747,avg_iters,5.805,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.014,0.931747,iters_p999,12,,,12000,0,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.0145,0.929566,fer_mc,0.0015,0.000889,0.00237,12000,18,1001,measured,indicative: <30 errors
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.0145,0.929566,avg_iters,6.581,,,12000,18,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.0145,0.929566,iters_p999,20,,,12000,18,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.015,0.927396,fer_mc,0.008083,0.00656,0.00985,12000,97,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.015,0.927396,avg_iters,7.725,,,12000,97,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.015,0.927396,iters_p999,20,,,12000,97,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.0155,0.925243,fer_mc,0.0441,0.0369,0.0522,2880,127,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.0155,0.925243,avg_iters,9.581,,,2880,127,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,0.0155,0.925243,iters_p999,20,,,2880,127,1001,measured,
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,,,rber_at_fer1e-2,0.015063,,,,,1001,measured,log-linear interpolation
+bench_v1,C4-nms-qm4qp6a7n12i20,C4,4096,0.89041,4.007,256,nms,4,6,7,12,20,,,,,qlc_b3_t10_r3,,,mi_at_fer1e-2,0.927126,,,,,1001,measured,log-linear interpolation

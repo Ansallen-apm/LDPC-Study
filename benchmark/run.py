@@ -5,7 +5,7 @@ import argparse, csv, json, math, os, subprocess, sys
 from scipy.stats import beta
 H = os.path.dirname(os.path.abspath(__file__)); SIM = os.path.join(H, '..', 'sim')
 HARD = [.0050, .0060, .0065, .0070, .0075, .0080, .0085]; LOW = [.0020, .0040]
-SOFT = [.0110, .0120, .0130, .0140, .0150, .0160]
+SOFT = [.0110, .0120, .0130, .0135, .0140, .0145, .0150, .0155]
 PAGES = ['tlc_MSB', 'tlc_CSB', 'tlc_LSB', 'qlc_b0', 'qlc_b3']
 FIELDS = 'exp,config_id,code,payload_bytes,rate,dv,Z,dec,qm,qp,amp,num,iters,par,D,fclk_mhz,lib,channel,rber,mi,metric,value,ci_lo,ci_hi,n,errors,seed,evidence,note'.split(',')
 
