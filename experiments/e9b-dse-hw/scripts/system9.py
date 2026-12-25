@@ -23,16 +23,16 @@ def ms_eng(c, wk):
     dec = lambda slots: (slots-1)*gap+K['ms'][c]; return dict(c=c, o=o, f=f, C=g['C'], L=L, dec=dec, area=o['area_um2'], code=o['code'], en=en, max=dec(20*g['NS']))
 def bf_eng(c, wk):
     o = J[c]; g = o['geom']; en, tk = WV[wk]; f = min(1000, o['time'][tk]['fmax_mhz']); wl = 3 if c != 'b4o' else 2; L = g['G']+4
-    dec = lambda q: q['cl2_groups']+2*max(0, q['cl2_iter']-1)+wl*q['cl2_wph']+K['bf']; return dict(c=c, o=o, f=f, L=L, dec=dec, area=o['area_um2'], pc=g['pc'], en=en, max=(g['G']+2)*20+wl*11+K['bf'])
+    dec = lambda q: q['cl2_groups']+2*max(0, q['cl2_iter']-1)+wl*q['cl2_wph']+K['bf']; return dict(c=c, o=o, f=f, L=L, dec=dec, area=o['area_um2'], code=o['code'], pc=g['pc'], en=en, max=(g['G']+2)*20+wl*11+K['bf'])
 def B(m, r):
-    s = stats(('C4o_' if m['code'] == 'C4o' else 'C4_pc4_')+r); d = [m['dec'](q['ms_slots']) for q in s]; t = [(m['L']+x)/m['f'] for x in d]; mean = sum(t)/len(t); rate = min(m['C']/mean, m['f']/m['L'])  # frames/us; one load port
+    s = stats(f"{m['code']}_pc4_{r}"); d = [m['dec'](q['ms_slots']) for q in s]; t = [(m['L']+x)/m['f'] for x in d]; mean = sum(t)/len(t); rate = min(m['C']/mean, m['f']/m['L'])  # frames/us; one load port
     lay = sum(q['ms_layers_ideal'] for q in s)/len(s); lr = sum(q['ms_slots'] for q in s)/len(s)*m['o']['geom']['P']; mb = m['o']['geom']['mb']; ei, el = e(m['o'], m['en'], r, 'iter'), e(m['o'], m['en'], r, 'load')
     return dict(gbs=rate*a.payload/1e3, area=m['area'], pj=(lay/mb*ei+el)*1e3/BITS, pj_rtlstop=(lr/mb*ei+el)*1e3/BITS, lat=mean*1e3, p999=sorted(t)[int(.999*len(t))]*1e3, worst=(m['L']+m['max'])/m['f']*1e3, util='', esc='')
 def A(m, b, N, r):
     if r == '0.008': x = B(m, r); x['area'] = m['area']+N*b['area']; x['worst'] = x['worst']; x['esc'] = 1; return x
-    s = stats(f"C4_pc{b['pc']}_{r}"); fail = [q for q in s if not q['cl2_ok']]; esc = len(fail)/len(s)
+    s = stats(f"{b['code']}_pc{b['pc']}_{r}"); fail = [q for q in s if not q['cl2_ok']]; esc = len(fail)/len(s)
     if len(fail) < 5: esc = max(esc, K['esc_low'][r]) # too few failures in the sample: use the rate of the 96000-frame runs of E1
-    good = [b['dec'](q)/b['f'] for q in s if q['cl2_ok']]; msl = [q['ms_slots'] for q in (fail if len(fail) >= 5 else stats(f'C4_pc4_{r}'))]; bmax = (b['max'])/b['f']; bl = b['L']/b['f']; ml = m['L']/m['f']
+    good = [b['dec'](q)/b['f'] for q in s if q['cl2_ok']]; msl = [q['ms_slots'] for q in (fail if len(fail) >= 5 else stats(f"{b['code']}_pc4_{r}"))]; bmax = (b['max'])/b['f']; bl = b['L']/b['f']; ml = m['L']/m['f']
     rng = random.Random(1); ev = [(rng.random(), i) for i in range(N)]; heapq.heapify(ev); srv = [0.]*m['C']; busy = 0; lat = []; wait = []; port = 0.; last = 0; n = 0
     while n < a.nf:
         t0, i = heapq.heappop(ev); n += 1; t = t0+bl
@@ -50,9 +50,9 @@ if __name__ == '__main__':
         for c in M:
             m = ms_eng(c, wk)
             for r in RB: rows.append(dict(arch='B', ms=c, cl2='', N=0, rber=r, wire=wk, f_ms=round(m['f']), f_cl2='', **B(m, r)))
-            if m['code'] != 'C4' and not K.get('allow_orth_A'): continue
             for bc in BF:
                 b = bf_eng(bc, wk)
+                if b['code'] != m['code']: continue
                 for N in (1, 2, 3, 4, 6, 8, 12, 16, 24, 32) if wk == 'x1' else (1, 2, 4, 8, 16):
                     for r in RB: rows.append(dict(arch='A', ms=c, cl2=bc, N=N, rber=r, wire=wk, f_ms=round(m['f']), f_cl2=round(b['f']), **A(m, b, N, r)))
     H = ['arch', 'ms', 'cl2', 'N', 'rber', 'wire', 'f_ms', 'f_cl2', 'gbs', 'area', 'gbs_mm2', 'pj', 'pj_rtlstop', 'lat', 'p999', 'worst', 'util', 'esc', 'wait999', 'msmax']
