@@ -23,7 +23,7 @@ def ms_eng(c, wk):
     dec = lambda slots: (slots-1)*gap+K['ms'][c]; return dict(c=c, o=o, f=f, C=g['C'], L=L, dec=dec, area=o['area_um2'], code=o['code'], en=en, max=dec(20*g['NS']))
 def bf_eng(c, wk):
     o = J[c]; g = o['geom']; en, tk = WV[wk]; f = min(1000, o['time'][tk]['fmax_mhz']); wl = 3 if c != 'b4o' else 2; L = g['G']+4
-    dec = lambda q: q['cl2_groups']+2*max(0, q['cl2_iter']-1)+wl*q['cl2_wph']+K['bf']; return dict(c=c, o=o, f=f, L=L, dec=dec, area=o['area_um2'], code=o['code'], pc=g['pc'], en=en, max=(g['G']+2)*20+wl*11+K['bf'])
+    dec = lambda q: q['cl2_groups']+2*max(0, q['cl2_iter']-1)+wl*q['cl2_wph']+K['bf'][c][0]+K['bf'][c][1]*q['cl2_iter']; return dict(c=c, o=o, f=f, L=L, dec=dec, area=o['area_um2'], code=o['code'], pc=g['pc'], en=en, max=(g['G']+2)*20+wl*11+sum(K['bf'][c][i]*20**i for i in (0, 1)))
 def B(m, r):
     s = stats(f"{m['code']}_pc4_{r}"); d = [m['dec'](q['ms_slots']) for q in s]; t = [(m['L']+x)/m['f'] for x in d]; mean = sum(t)/len(t); rate = min(m['C']/mean, m['f']/m['L'])  # frames/us; one load port
     lay = sum(q['ms_layers_ideal'] for q in s)/len(s); lr = sum(q['ms_slots'] for q in s)/len(s)*m['o']['geom']['P']; mb = m['o']['geom']['mb']; ei, el = e(m['o'], m['en'], r, 'iter'), e(m['o'], m['en'], r, 'load')
@@ -45,7 +45,7 @@ def A(m, b, N, r):
     worst = bl+bmax+N*(ml+m['max']/m['f'])/m['C'] if m['C'] == 1 else bl+bmax+math.ceil(N/m['C'])*(ml+m['max']/m['f'])
     return dict(gbs=rate*a.payload/1e3, area=m['area']+N*b['area'], pj=ep*1e3/BITS, pj_rtlstop=ep*1e3/BITS, lat=sum(lat)/len(lat)*1e3, p999=lat[int(.999*len(lat))]*1e3, worst=worst*1e3, util=busy/last/m['C'], esc=esc, wait999=w[min(len(w)-1, int(.999*len(w)))]*1e3, msmax=(ml+m['max']/m['f'])*1e3)
 if __name__ == '__main__':
-    M = [c for c, o in J.items() if o['kind'] == 'ms' and c in K['ms'] and o.get('time')]; BF = [c for c, o in J.items() if o['kind'] == 'bf' and o.get('time') and c != 'b4o']; rows = []
+    M = [c for c, o in J.items() if o['kind'] == 'ms' and c in K['ms'] and o.get('time')]; BF = [c for c, o in J.items() if o['kind'] == 'bf' and o.get('time') and c != 'b4o' and c in K['bf']]; rows = []
     for wk in WV:
         for c in M:
             m = ms_eng(c, wk)

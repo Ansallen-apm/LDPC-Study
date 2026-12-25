@@ -13,7 +13,10 @@ for c, o in J.items():
         print(c, 'gap', gap, 'K', round(ms[c], 2), 'relative error at the other points', [f"{x['rber']}: {(ms[c]-f(x))/x['avg_cycles']:+.3%}" for x in V[c]])
     else:
         for x in V[c]:
-            wl = 2 if c == 'b4o' else 3; n = x['frames']; wph = sum(math.ceil(int(i)/2)*k for i, k in x['iter_hist'].items())/n; k = x['avg_cycles']-x['avg_groups']-2*(x['avg_iter']-1)-wl*wph; bf.append((c, x['rber'], round(k, 2), f"{k/x['avg_cycles']:.2%}"))
-print('CL2 K', bf); k4 = [k for c, r, k, _ in bf if c != 'b4o' and r <= .004]; t = {}
+            wl = 2 if c == 'b4o' else 3; n = x['frames']; wph = sum(math.ceil(int(i)/2)*k for i, k in x['iter_hist'].items())/n; k = x['avg_cycles']-x['avg_groups']-2*(x['avg_iter']-1)-wl*wph; bf.append((c, x['avg_iter'], k, x['avg_cycles']))
+kb = {}; t = {}
+for c in {x[0] for x in bf}: # K = k0 + k1*iterations, least squares (k1 covers a waiting cycle per iteration of the 2-column version)
+    q = [x for x in bf if x[0] == c]; n = len(q); mx = sum(x[1] for x in q)/n; my = sum(x[2] for x in q)/n; k1 = sum((x[1]-mx)*(x[2]-my) for x in q)/sum((x[1]-mx)**2 for x in q); kb[c] = [my-k1*mx, k1]
+    print(c, 'K = %.2f + %.3f*iterations' % tuple(kb[c]), 'relative error', [f'{x[1]:.1f} it: {(kb[c][0]+k1*x[1]-x[2])/x[3]:+.2%}' for x in q])
 m = J['m3']['var']['nominal']; t['ms'] = {r: m[r]['iter']/m['0.004']['iter'] for r in m}; b = J['b4']['var']['nominal']; t['bf'] = {r: b[r]['iter']/b['0.004']['iter'] for r in b}
-json.dump(dict(ms=ms, bf=sum(k4)/len(k4) if k4 else 3, trend=t, esc_low={'0.002': 1e-4, '0.004': 2e-5, '0.006': .01225}), open(f'{W}/cycfit.json', 'w'), indent=1); print(t)
+json.dump(dict(ms=ms, bf=kb, trend=t, esc_low={'0.002': 1e-4, '0.004': 2e-5, '0.006': .01225}), open(f'{W}/cycfit.json', 'w'), indent=1); print(t)
