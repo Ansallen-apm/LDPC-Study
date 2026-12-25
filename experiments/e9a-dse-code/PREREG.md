@@ -33,3 +33,10 @@ stuck-small 另外算 (a,b) 並檢查是否含 (5,8)。a7 的失敗以 20 次時
 ## Seeds
 調整與試跑 7；主掃描 9001 起；floor 9101 起；驗證 9901 起。每點附 Clopper-Pearson 95% CI；0 錯誤報上限。
 IS 不使用（舊清單不適用於 u8）。
+
+## 補充 1（13:36 UTC，已看過 u8 waterfall 與 P20 0.9% 的 18 個失敗，尚未跑 fw）
+- 觀察：P20 在 0.9% 的 18 個 u8 失敗，錯誤 bit 數全部在 424–443（平均值 346，標準差 18.5），也就是「雜訊特別重的 frame」。
+- 新增分析：BSC 上 FER(p)=Σ_w Binomial(w;N,p)·P(失敗|w) 恆成立。直接模擬固定錯誤數 w 的 frames（`e9 fw`，seed 9401＋w）得到 P(失敗|w)，再算各 p 的 waterfall FER。這不用 trapping set 清單。
+- 判準：由曲線算出的 FER 要落在直接 MC 的 95% CI 內：P20 0.90%、P18 0.78%、C4 0.66%（E4：7/6.5e6）。不符就不引用外插值。
+- 限制（事先寫明）：w 低於量測範圍的部分用下降曲線外插，不能排除低 w 的 floor；所以結果只是「waterfall 本身的 FER」，不是 floor 估計。
+- `stuck-small` 的定義修正：200 次時殘留小但再多跑就解開者（`scripts/longrun.py`，2000 次）改列 slow。理由：9 個這種 frame 全部在第 201 次解開，只是剛好在上限時快收斂。

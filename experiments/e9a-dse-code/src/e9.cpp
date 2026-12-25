@@ -1,5 +1,6 @@
 // E9a: copy of E4's e4.cpp; adds the iteration histogram to the output and --errs to mc; residuals up to 400 bits are written to --out.
 #include "dec.h"
+typedef unsigned __int128 u128_;
 static double now(){return chrono::duration<double>(chrono::steady_clock::now().time_since_epoch()).count();}
 static vector<int> bitsOf(const vector<u64>&h,const vector<u64>&x){vector<int>o;for(size_t i=0;i<h.size();i++){u64 d=h[i]^x[i];while(d){o.push_back(i*64+__builtin_ctzll(d));d&=d-1;}}return o;}
 static string js(const vector<int>&v){string s;for(size_t i=0;i<v.size();i++)s+=(i?" ":"")+to_string(v[i]);return s;}
@@ -35,6 +36,11 @@ int main(int ac,char**av){if(ac<2)return 2;string cmd=av[1];Args a(ac,av);Code c
       for(int i=1;i<ns;i++){if(bad||o.it>kmin)run(i,st[i],fo,n,q,0);else{st[i].its+=o.it;st[i].hist[o.it]++;st[i].mxit=max(st[i].mxit,o.it);}}
       if(fo&&(n&0xFFFFF)==0){fflush(fo);FILE*pf=fopen((out+".progress").c_str(),"w");fprintf(pf,"%ld %.0f",n,now()-t0);for(auto&s:st)fprintf(pf," %ld",s.fe);fprintf(pf,"\n");fclose(pf);}}
     pr(n,"mc");return 0;}
+  if(cmd=="fw"){ // E9a, BSC only: P(fail | exactly w channel errors), positions uniform. FER(p)=sum_w Binomial(w;N,p) P(fail|w) holds exactly on a BSC.
+    if(ch.q!=2)return 2;long F=a.f("frames",1e6),emin=a.f("errs",1e9);int w=a.i("w",0);a.check();Xo g(seed,555);long n=0;vector<char> mk(c.N);for(;n<F;n++){if((n&255)==0&&(now()-t0>tmax||st[0].fe>=emin))break;u64 q[4];memcpy(q,g.s,32);S.word(g);S.ev.clear();
+      while((int)S.ev.size()<w){int i=((u128_)g.next()*c.N)>>64;if(!mk[i]){mk[i]=1;S.ev.push_back({i,(u8)(1-f.good[S.bit(i)])});}}for(auto&e:S.ev)mk[e.first]=0;
+      Out o=d.decode(sp[0],S);bool bad=!o.ok||S.wrong(d);if(bad)run(0,st[0],fo,n,q,0);else{st[0].its+=o.it;st[0].hist[o.it]++;st[0].mxit=max(st[0].mxit,o.it);}
+      for(int i=1;i<ns;i++)if(bad)run(i,st[i],0,n,q,0);else{st[i].its+=o.it;st[i].hist[o.it]++;}}pr(n,"fw");return 0;}
   if(cmd=="replay"){ // rerun other specs on failures saved by wf/mc (same channel options!)
     string in=a.s("in",""),sel=a.s("sel","");int small=a.i("small",0);a.check();FILE*p=fopen(in.c_str(),"r");char*ln=0;size_t cap=0;long n=0;while(getline(&ln,&cap,p)>0){auto v=split(ln,';');if(v[0]!=sel||(small&&v[6]=="-"))continue;Xo g(0);auto q=split(v[7],':');for(int i=0;i<4;i++)g.s[i]=stoull(q[i]);S.word(g);S.noise(g);if(S.herr()!=stoi(v[3])){fprintf(stderr,"replay mismatch\n");return 1;}for(int i=0;i<ns;i++)run(i,st[i],fo,n,g.s,0);n++;}pr(n,"replay");return 0;}
   // ---- list-based tools
