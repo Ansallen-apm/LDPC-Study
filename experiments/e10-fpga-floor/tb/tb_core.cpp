@@ -1,5 +1,5 @@
 // Verilator bench of e10_core: every frame record against the software model (all frames captured if cap=0), plus counters, histogram, signature.
-// args: root code k=v ...   p= rber | soft=pwc:pwe:pse, frames, seed, base, maxit, cap (capture threshold in layers), inj, core, slowpop (host pops rarely)
+// args: root code k=v ...   p= rber | soft=pwc:pwe:pse, frames, seed, base, maxit, cap (capture threshold in layers), inj, core, slowpop (host pops rarely), dump=FILE
 #include "Vtop.h"
 #include "verilated.h"
 #include "model.h"
@@ -35,6 +35,7 @@ int main(int ac,char**av){Verilated::commandArgs(ac,av);string root=av[1],cn=av[
   long c0=cyc;wr(0,nohalt?1:3);for(int i=0;i<6;i++)tick();vector<Rec> got;auto drain=[&]{while(true){uint32_t s=rd(0);if(!(s>>16))break;uint32_t w[4];for(int i=0;i<4;i++)w[i]=rd(0x14+i);wr(14,1);got.push_back({(u64)(w[1]&0x7fff)<<32|w[0],(int)(w[3]&0xffff),(int)(w[2]>>16),(int)(w[2]&0xffff),(bool)(w[3]>>16&1)});}};
   long lim=cyc+F*(long)(geo>>8&255)*(geo>>16&255)*r.maxit*4+200000;while((v.running>>RBIT&1)&&cyc<lim){for(int i=0;i<(slow?slow:400);i++)tick();if(!nohalt)drain();}long c1=cyc;if(v.running>>RBIT&1){printf("TIMEOUT got %zu\n",got.size());return 1;}for(int i=0;i<20;i++)tick();size_t inram=rd(0)>>16;drain();
   wr(15,1);auto r64=[&](int i){u64 lo=rd(0x20+2*i);return lo|(u64)rd(0x21+2*i)<<32;};u64 st[9];for(int i=0;i<9;i++)st[i]=r64(i);vector<u64> H(32);for(int i=0;i<32;i++){u64 lo=rd(0x40+2*i);H[i]=lo|(u64)rd(0x41+2*i)<<32;}
+  if(KV.count("dump")){FILE*f=fopen(KV["dump"].c_str(),"w");for(auto&q:got)fprintf(f,"%llu %d %d %d %d\n",(unsigned long long)q.fr,(int)q.ok,q.slots,q.res,q.w);fclose(f);} // input of sw/replay
   // model
   map<u64,Rec> G;long dup=0;for(auto&q:got)dup+=!G.emplace(q.fr,q).second;u64 m[9]={0};vector<u64> MH(32);long mis=0,miss=0,extra=0;long scal=(long)kv("scalar",0);
   for(long k=0;k<F;k++){u64 fr=((u64)CORE_ID<<41|base)+k;g.frame(fr);Rec q=d.run(g,fr,r.maxit);

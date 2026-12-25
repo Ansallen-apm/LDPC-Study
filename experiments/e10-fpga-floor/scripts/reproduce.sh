@@ -11,8 +11,8 @@ scripts/build_sim.sh P20 $W/s_P20; (cd $W/s_P20; ./obj/sim $R P20 p=0.0117 frame
   ./obj/sim $R P20 p=0.0040 frames=1100 seed=50201 inj=769 cap=65535; ./obj/sim $R P20 p=0.0040 frames=60 seed=50202 inj=2 cap=65535 || echo "mismatch expected: stuck-at fault"; ./obj/sim $R P20 p=0.0040 frames=600 seed=50203 nohalt=1; ./obj/sim $R P20 p=0.0040 frames=1100 seed=50204 slowpop=30000)
 scripts/build_sim.sh C4-orth $W/s_C4o; (cd $W/s_C4o; ./obj/sim $R C4-orth p=0.0090 frames=1000 seed=50111 scalar=1000)
 scripts/build_sim.sh P20 $W/s_f8 --FO 8 --CX 4; (cd $W/s_f8; ./obj/sim $R P20 p=0.0112 frames=200 seed=50121); scripts/build_sim.sh P20 $W/s_f2 --FO 2 --CX 8; (cd $W/s_f2; ./obj/sim $R P20 p=0.0112 frames=200 seed=50122)
-TOP=e10_top_uart XV=$H/rtl/e10_top.sv VARGS=-GDIV=4 CF="-DUARTTB -DDIVN=4" scripts/build_sim.sh P20 $W/s_uart; (cd $W/s_uart; ./obj/sim $R P20 p=0.0112 frames=30 seed=50131)
-TOP=e10_top_axil XV=$H/rtl/e10_top.sv VARGS=-GNCORE=2 CF="-DAXITB -DCORE_ID=1 -DRBIT=1" scripts/build_sim.sh P20 $W/s_axi; (cd $W/s_axi; ./obj/sim $R P20 p=0.0112 frames=30 seed=50132)
+TOP=tb_uart XV="$H/rtl/e10_top.sv $H/tb/tb_tops.sv" CF="-DUARTTB -DDIVN=4" scripts/build_sim.sh P20 $W/s_uart; (cd $W/s_uart; ./obj/sim $R P20 p=0.0112 frames=30 seed=50131)
+TOP=tb_axil XV="$H/rtl/e10_top.sv $H/tb/tb_tops.sv" CF="-DAXITB -DCORE_ID=1 -DRBIT=1" scripts/build_sim.sh P20 $W/s_axi; (cd $W/s_axi; ./obj/sim $R P20 p=0.0112 frames=30 seed=50132)
 # host script against the software stand-in
 $PY sw/host.py --dev "pipe:$W/fakecore $R P20 2" --log $W/h.jsonl --code P20 --rber 0.0102 --frames 8000 --chunk 4000 --golden 1000 --key-seed 5 --mc $W/mc --poll 0
 # synthesis (about 8 minutes and 5 GB each for F=4)

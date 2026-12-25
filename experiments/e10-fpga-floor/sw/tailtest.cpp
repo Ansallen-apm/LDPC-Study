@@ -1,0 +1,4 @@
+// tailtest ROOT CODE p frames seed : upper tail of the per-frame error count against Binomial(N,p) (exact), at 2, 3 and 4 sigma
+#include "model.h"
+int main(int ac,char**av){string root=av[1],cn=av[2];double p=atof(av[3]);long F=atof(av[4]);Code c;c.load(codefile(cn.c_str(),root.c_str()).c_str(),0);string t=root+"/experiments/e10-fpga-floor/tables/"+cn;RunCfg r;r.seed(atoll(av[5]));r.setp(p);Gen10 g(c,(t+".banks").c_str(),(t+".cw.hex").c_str());g.cfg(r);int N=c.N;vector<long> h(3000);for(long f=0;f<F;f++){g.frame(f);h[g.weight]++;}
+  printf("{\"test\":\"tail\",\"code\":\"%s\",\"p\":%g,\"seed\":%s,\"frames\":%ld",cn.c_str(),p,av[5],F);for(int s=2;s<=4;s++){int k=(int)(N*p+s*sqrt(N*p*(1-p)));double o=0,e=0;for(int w=k;w<3000;w++){o+=h[w];e+=F*exp(lgamma(N+1.)-lgamma(w+1.)-lgamma(N-w+1.)+w*log(p)+(N-w)*log1p(-p));}printf(",\"s%d\":{\"w_min\":%d,\"obs\":%.0f,\"exp\":%.1f,\"z\":%.2f}",s,k,o,e,(o-e)/sqrt(e));}puts("}");}
