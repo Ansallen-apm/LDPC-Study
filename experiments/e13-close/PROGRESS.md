@@ -6,3 +6,5 @@ scratch：`$S/e13`（`env.sh` 設環境）。時間為 UTC，2026-12-26。
 - 07:06 bf_phase 重寫（最後一級加法拆開，act 線有整拍），正式驗證重跑中（`log/ver.sh` → `verify.jsonl`）；min-sum 單元繞線中（`log/route.sh`）。
 - 07:15 bp8c 樓面 g4.32_12.96（0.316 mm²）：自製繞線器 overflow 0.019 %（20/15）、0.042 %（31/21）。
 - 07:20 bp8c 頂層 STA 第 1 次：904 MHz（含全部控制路徑；唯一超過的是 slice.flip→flane→synd −106 ps），hold −10 ps。下一步：synd 時脈加有用偏斜（useful skew）。
+- 07:25 正式驗證全部 0 不符（bp8c 失敗幀 102，見 verify.jsonl；兩張 CL2 表；p4f4c 硬／軟載入）。bp8c STA 第 2 次（synd 時脈偏斜 HB4+BUFx4f）：967 MHz，hold +11 ps，中繼器合法擺放。slice／phase 單元仍是擺放估計，繞線中（`log/r2.log`）。
+- 07:29 p4f4c 樓面 g1.08_9.72w（0.652 mm²）overflow 0.004 %（20/15）。

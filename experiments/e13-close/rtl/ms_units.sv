@@ -12,7 +12,7 @@ module ms_colsel #(parameter int ZF = 64, QP = 6, N = 2, FO = 4, A1 = 7, A0 = 2)
    output wire [FO*ZF*QP-1:0] obs, // test bench only
 `endif
    output logic [N*ZF*QP-1:0] q); /*verilator hier_block*/
-  localparam int B = ZF*QP, PW = QP-1; wire [FO*B-1:0] mem; localparam logic [PW-1:0] S1 = ~PW'(A1), S0 = ~PW'(A0);
+  localparam int B = ZF*QP, PW = QP-1; wire [FO*B-1:0] mem; localparam integer S1 = (1 << PW) - 1 - A1, S0 = (1 << PW) - 1 - A0; // integers: yosys 0.33 drops the ~ of ~PW'(A1)
 `ifndef SYNTH
   assign obs = mem;
 `endif
@@ -21,7 +21,7 @@ module ms_colsel #(parameter int ZF = 64, QP = 6, N = 2, FO = 4, A1 = 7, A0 = 2)
     always_comb begin d = '0; for (int n = 0; n < N; n++) d |= wd[n*B +: B] & {B{w[n]}}; end
     for (genvar i = 0; i < ZF; i++) begin : g_b wire l = ld_d[f*ZF+i]; wire wk = ld_w & ~l; wire [PW-1:0] k; // wk: weak
       assign ds[i] = d[i*QP+PW] | (l & ld_s); assign dm[i*PW +: PW] = d[i*QP +: PW] | k;
-      for (genvar b = 0; b < PW; b++) begin : p if (S1[b] & S0[b]) begin : c1 assign k[b] = ld_m; end else if (S0[b]) begin : c0 assign k[b] = wk; end else if (S1[b]) begin : cs assign k[b] = ld_m & ~wk; end else begin : cz assign k[b] = 1'b0; end end
+      for (genvar b = 0; b < PW; b++) begin : p localparam bit H1 = (S1 >> b) & 1, H0 = (S0 >> b) & 1; if (H1 & H0) begin : c1 assign k[b] = ld_m; end else if (H0) begin : c0 assign k[b] = wk; end else if (H1) begin : cs assign k[b] = ld_m & ~wk; end else begin : cz assign k[b] = 1'b0; end end
       assign mem[(f*ZF+i)*QP +: QP] = {qs[i], qm[i*PW +: PW]}; end
     regbank #(.W(ZF)) u_s(.clk(clk), .en(ld_s | (|w)), .d(ds), .q(qs)); regbank #(.W(ZF*PW)) u_m(.clk(clk), .en(ld_m | (|w)), .d(dm), .q(qm));
   end
