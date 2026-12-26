@@ -1,0 +1,6 @@
+#!/bin/bash
+# B0: decoding core of e9 against the frozen simulator's decoder on the same QLC frames (random codewords), then the frozen simulator itself on two points
+cd "$(dirname "$0")"; H=$(cd ..; pwd); R=$(cd ../../..; pwd); W=${E12W:-/tmp/claude-0/s/274633766428/scratchpad/e12}; P=$R/experiments/e9b-dse-hw/codes/P20.txt; C=$R/sim/channels; O=$H/data/verify.jsonl; [ -s $O ] && exit
+for x in "$P qlc_b0_t10_r3_0.0180 300" "$P qlc_b3_ret0.30_stale 300" "$P qlc_b0_ret0.30_stale 300" "$P qlc_b0_t10_r1_0.0080 300" "$R/sim/codes/C4-orth.txt qlc_b0_t10_r3_0.0155 1000" "$R/sim/codes/C4-orth.txt qlc_b3_g_r1_0.0080 1000"; do set -- $x; $W/bin/e9 verify --code $1 --specs $H/specs.txt --only u8 --chan file --dmc $C/$2.dmc --frames $3 --seed 4401; done > $O.tmp
+for x in "$P $W/ch/$(ls $W/ch | grep qlc_b0_t10_r3_0.019 | sort | tail -1)" "$P $W/ch/$(ls $W/ch | grep qlc_b3_g_r3_0.0 | sort | tail -1)"; do set -- $x; $W/bin/e9 verify --code $1 --specs $H/specs.txt --only u8 --chan file --dmc $2 --frames 2000 --seed 4401 >> $O.tmp
+ echo "{\"mode\":\"frozen ldpcsim\",\"code\":\"P20\",\"chan\":\"$(basename $2)\",\"r\":$($R/sim/ldpcsim sim --code $1 --dec nms --qm 8 --llrmax 7 --qp 6 --amp 7 --thr 1,3,4,5,6,7,11 --rec 0,1,2,3,3,4,5,8 --iters 20 --chan file --dmc $2 --frames 8000 --errs 1000000 --seed 4401 --threads 1)}" >> $O.tmp; done; mv $O.tmp $O; echo CHECKEND
