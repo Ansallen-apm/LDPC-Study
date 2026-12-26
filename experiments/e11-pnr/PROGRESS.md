@@ -11,3 +11,4 @@
 - 04:06 p4f4q 頂層時序完成（control 內 −543 為 early stop；資料路徑 −18 ps），energy11 可跑 bp8/p4f4/p4f4r/p4f4q；剩 p4r/p4 頂層、bp8 OpenROAD GR 複核、報告。
 - 04:40 p4／p4r 的頂層 yosys 解析 22 分鐘未過前端，中止；改用 genconn.py 直接由排程表產生 macro 連線，並對 p4f4、p4f4r 的 RTL elaboration 逐 bit 比對（258,688 與 109,696 條全部相同）。p4／p4r 的頂層因此沒有控制邏輯。
 - 05:02 p4r（1 layer/cycle 加重新切分）在 1.19 mm² 的需求是容量的 1.9 倍，繞不下；其頂層 STA 因此不做。
+- 06:30 全部結束。p4f4 lane4 繞線 95 分鐘剩 82 個違規，停止；bp8 synd0/1/2、zlane4 已繞完並通過 gate sim；bf_phase 未繞。REPORT.md、results/、dse_rows.csv 完成。

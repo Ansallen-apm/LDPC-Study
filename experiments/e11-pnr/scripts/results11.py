@@ -36,10 +36,10 @@ def add(c, metric, v, ev, note, rber='', fclk=''):
     ms = c.startswith('p4'); rows.append(dict(exp='e11', config_id=c, code='P20', payload_bytes=4096, rate=.8667, dv=4, Z=256, dec='nms' if ms else 'cl2', qm=4 if ms else '', qp=6 if ms else '', amp=7 if ms else '', iters=20, par={'p4f4': '1/4 layer', 'p4f4r': '1/4 layer', 'p4f4q': '1/4 layer', 'p4': '1 layer', 'p4r': '1 layer'}.get(c, '8 columns'), D=5 if c == 'p4f4q' else 4 if ms else '', fclk_mhz=fclk, lib='asap7', channel='bsc' if rber else '', rber=rber, metric=metric, value=f'{v:.6g}', evidence=ev, note=note))
 for k, e in E.items():
     c, t = k.split('/'); n = f"floorplan {t} ({rt.get(k, 'NOT routable' if c == 'p4f4' else 'sensitivity run')}); routed units"+', global-route wire lengths'+('; units not routed: '+' '.join(e['est_units']) if e['est_units'] else '')
-    add(c, 'energy_pj_per_iter', e['iter']*1e3, 'routed', n, .004, 1000); add(c, 'energy_pj_load_per_frame', e['load']*1e3, 'routed', n, .004, 1000); add(c, 'floorplan_um2', e['floorplan_mm2']*1e6, 'routed', n); add(c, 'area_um2', e['cell_mm2']*1e6, 'routed', 'standard cells of the units, without repeaters and control')
+    add(c, 'energy_pj_per_iter', e['iter']*1e3, 'modelled', n, .004, 1000); add(c, 'energy_pj_load_per_frame', e['load']*1e3, 'modelled', n, .004, 1000); add(c, 'floorplan_um2', e['floorplan_mm2']*1e6, 'modelled', n); add(c, 'area_um2', e['cell_mm2']*1e6, 'synth', 'standard cells of the units, without repeaters and control')
 for k, t in T.items():
-    c, g = k.split('/'); ev = 'top-level STA, placement-based wires and inserted repeaters; '+('repeaters not legalised' if c != 'bp8' else 'legal placement'); add(c, 'fmax_mhz', t['fmax'], 'routed', f'floorplan {g}; all paths incl. control; {ev}')
-    d = min([v['slack'] for q, v in t['worst_endpoints'].items() if q != 'control.D' and v['start'] != 'control flop'] or [0]); add(c, 'fmax_data_mhz', 1e6/(1000-d), 'routed', f'floorplan {g}; macro-to-macro data paths only; {ev}')
+    c, g = k.split('/'); ev = 'top-level STA, placement-based wires and inserted repeaters; '+('repeaters not legalised' if c != 'bp8' else 'legal placement'); add(c, 'fmax_mhz', t['fmax'], 'modelled', f'floorplan {g}; all paths incl. control; {ev}')
+    d = min([v['slack'] for q, v in t['worst_endpoints'].items() if q != 'control.D' and v['start'] != 'control flop'] or [0]); add(c, 'fmax_data_mhz', 1e6/(1000-d), 'modelled', f'floorplan {g}; macro-to-macro data paths only; {ev}')
 for r in csv.DictReader(open(f'{R}/system11.csv')):
     if r['case'].startswith('e9b'): continue
     for m, q in (('throughput_gbs', 'gbs'), ('energy_pj_per_bit', 'pj')): add(r['ms'], m, float(r[q]), 'modelled', f"case {r['case']}, arch {r['arch']}, {r['N']} x bp8", r['rber'])

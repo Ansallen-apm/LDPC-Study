@@ -47,3 +47,4 @@ hold +41 ps，IO 延遲是假設值）。尚未看過：任何其他單元的 ro
   - p4／p4r 的頂層連線改由排程表直接產生（`genconn.py`），因為 yosys 22 分鐘沒過前端；同一程式對 p4f4、p4f4r 與 RTL elaboration 逐 bit 相同。p4／p4r 因此沒有控制邏輯。
   - p4r 頂層需求為容量的 1.9 倍，不做頂層 STA。
   - 沒有做「小的 flat 案例」；層次化的理由改用單元 detailed routing 的實測速度外推。
+- 06:30：01:50 承諾的 OpenROAD GR 複核沒有完成（最後一次限制 4 次迭代、25 分鐘仍無輸出）。可繞性只有 `gr.cpp` 的結果。

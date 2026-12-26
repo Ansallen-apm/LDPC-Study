@@ -13,5 +13,6 @@ WT="--wt ms_cnu.l:2,ms_cmem.rd:6,ms_cnu.wr:2,orlane.q:1.5"
 $P $X/sweep.py . bp8 "1.08,3.24 2.16,8.64 4.32,12.96" --mv 40 --it 15 --open; $P $X/sweep.py . bp8 "4.32,12.96 8.64,17.28 12.96,25.92" --mv 40 --it 15
 $P $X/sweep.py . p4f4 "1.08,3.24 2.16,8.64 4.32,17.28 8.64,25.92 12.96,38.88" --mv 20 --it 12 --open --ldbits 1
 for c in p4f4r p4f4q p4r; do $P $X/sweep.py . $c "1.08,9.72" --mv 60 --it 15 --open --suf w --ldbits 1 --fpargs "$WT"; done; $P $X/sweep.py . p4 "2.16,9.72" --mv 20 --it 8 --open --ldbits 1
+GRAB=1 $P $X/sweep.py . p4f4 "12.96,38.88" --reuse --it 12 --open --ldbits 1; GRAB=1 $P $X/sweep.py . p4f4r "2.16,25.92" --mv 40 --it 12 --ldbits 1
 for t in g2.16_8.64 g4.32_12.96; do $P $X/topsta.py . bp8 $t; $P $X/stagroups.py . bp8 $t; done; for c in p4f4r p4f4q; do $P $X/topsta.py . $c g1.08_9.72w --len 220 --nodpl; $P $X/stagroups.py . $c g1.08_9.72w; done
 cp $X/pick.json $X/cases.json .; $P $X/results11.py . $X/..
