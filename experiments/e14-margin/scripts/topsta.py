@@ -30,11 +30,12 @@ gp = ''
 if a.cfg[:2] == 'bp':
     cg = {}; dr = {}
     for m_ in re.finditer(r'(?m)^((?:AND2|NOR2|NAND4)\w*) (c\d+) \((.*)\);$', N): p_ = dict(re.findall(r'\.(\w+)\((\w+)\)', m_[3])); cg[m_[2]] = p_; dr[p_['Y']] = m_[2]
+    bf_ = {m_[1]: dict(re.findall(r'\.(\w+)\((\w+)\)', m_[2])) for m_ in re.finditer(r'(?m)^BUFx4f_ASAP7_75t_R (c\d+) \((.*)\);$', N)}
     lef_ = open(f'{d}/macros.lef').read()
     for i, x in enumerate(I['items']):
         if x['type'] != 'bf_flane': continue
         l_ = re.search(rf'(?m)^\S+ m{i} \(.*$', N)[0]; b_ = re.search(rf"MACRO {x['master']}\n(.*?)END {x['master']}\n", lef_, re.S)[1]; q_ = re.search(r' PIN en\n.*?RECT (\S+) (\S+) (\S+) (\S+)', b_, re.S); px, py = (float(q_[1])+float(q_[3]))/2, (float(q_[2])+float(q_[4]))/2
-        px = x['x']+(x['w']-px if x['o'] in ('MY', 'R180') else px); py = x['y']+(x['h']-py if x['o'] in ('MX', 'R180') else py); e_ = dr[re.search(r'\.en\((\w+)\)', l_)[1]]; y_ = cg[e_]['B']; g_ = [e_, dr[y_]]+[dr[cg[dr[y_]][k]] for k in 'ABCD']+[c for c, p_ in cg.items() if p_.get('B') == y_ and c != e_]
+        px = x['x']+(x['w']-px if x['o'] in ('MY', 'R180') else px); py = x['y']+(x['h']-py if x['o'] in ('MX', 'R180') else py); e_ = dr[re.search(r'\.en\((\w+)\)', l_)[1]]; y_ = cg[e_]['B']; g_ = [e_, dr[y_]]+[dr[cg[dr[y_]][k]] for k in 'ABCD']+[c for b_, p0 in bf_.items() if p0['A'] == y_ for c in [b_]+[c for c, p_ in cg.items() if p_.get('B') == p0['Y']]]
         for c in g_: gp += f'pg $b {c} {px:.3f} {py:.3f}\n'
     gp = 'proc pg {b n x y} { set i [$b findInst $n]; $i setLocation [expr round($x*1000)] [expr round($y*1000)]; $i setPlacementStatus PLACED }\nset b [[[ord::get_db] getChip] getBlock]\n'+gp
 ALLB = ['BUFx4', 'BUFx4f', 'BUFx5', 'BUFx6f', 'BUFx8', 'BUFx10', 'BUFx12', 'BUFx12f', 'BUFx16f', 'BUFx24']; bufs = a.buf.split(',')
@@ -50,15 +51,17 @@ proc own_legal {{}} {{
   catch {{exec {W}/legal < {o}.lgin > {o}.lgout 2> {o}.lgerr}}; set f [open {o}.lgerr]; puts [read $f]; close $f; set f [open {o}.lgout]
   foreach i $in {{ gets $f l; lassign $l x y r; if {{$x >= 0}} {{ $i setOrient [expr {{$r ? "MX" : "R0"}}]; $i setLocation $x $y; $i setPlacementStatus PLACED }} }}; close $f; file delete {o}.lgin {o}.lgout {o}.lgerr
 }}
+proc gated {{nm}} {{ set n [[[[ord::get_db] getChip] getBlock] findNet $nm]; set t [$n getFirstOutput]; if {{$t ne "NULL" && [string match ICG* [[[$t getInst] getMaster] getName]]}} {{ return [[$t getInst] getName] }}; return "" }}
 proc rc {{k}} {{ set_wire_rc -signal -resistance [expr 1.07e-2*$k] -capacitance [expr 1.44E-01*$k]; set_wire_rc -clock -resistance 1.22e-2 -capacitance 1.75E-01 }}
 proc use {{l}} {{ foreach b {{{' '.join(ALLB)}}} {{ if {{$b in $l}} {{ unset_dont_use "*/${{b}}_ASAP7*" }} else {{ set_dont_use "*/${{b}}_ASAP7*" }} }} }}
 proc rep {{t}} {{ puts "=== $t [clock format [clock seconds] -format %H:%M:%S]"; report_worst_slack -max; report_tns; report_worst_slack -min; with_output_to_variable s {{report_check_types -max_slew -max_capacitance -violators}}; set ::viol [regexp -all VIOL $s]; puts "violations $::viol" }}
-proc fix {{t}} {{ for {{set k 0}} {{$k < {a.fix}}} {{incr k}} {{ own_legal; estimate_parasitics -placement; rep "$t.$k"; if {{$::viol == 0}} {{ return }}; catch {{rsz::repair_design_cmd 0 {a.sm} {a.sm} 0}} e; puts $e }}; own_legal; estimate_parasitics -placement; rep "$t.end" }}
+proc fix {{t {{m {a.sm}}}}} {{ for {{set k 0}} {{$k < {a.fix}}} {{incr k}} {{ own_legal; estimate_parasitics -placement; rep "$t.$k"; if {{$::viol == 0}} {{ return }}; catch {{rsz::repair_design_cmd 0 $m $m 0}} e; puts $e }}; own_legal; estimate_parasitics -placement; rep "$t.end" }}
 read_verilog {o}.v
 link_design top
 create_clock -name c -period {a.T} [get_ports clk]
 set din {{}}; foreach p [all_inputs] {{ if {{[get_property $p full_name] ne "clk"}} {{lappend din $p}} }}
 create_clock -name io -period {a.T}
+set_max_transition 320 [current_design]
 set_clock_latency 550 [get_clocks io]
 set_input_delay 300 -clock io $din
 set_output_delay 200 -clock io [all_outputs]
@@ -88,19 +91,21 @@ write_db {o}_b.odb
 {sko}use {{BUFx4f BUFx6f BUFx12f BUFx16f}}
 catch {{repair_timing -setup -repair_tns {a.tns}}} e; puts $e
 fix "C setup"
-rc 1.0
-estimate_parasitics -placement
-rep "D RC 1.0"
-catch {{repair_timing -hold -hold_margin {a.hm} -allow_setup_violations}} e; puts $e
-rc {a.rc}
-fix "E hold"
+for {{set h 0}} {{$h < 3}} {{incr h}} {{
+  rc 1.0; estimate_parasitics -placement; rep "D$h RC 1.0"
+  if {{$h > 0 && [worst_slack -min] >= 0}} break
+  catch {{repair_timing -hold -hold_margin {a.hm} -allow_setup_violations}} e; puts $e
+  rc {a.rc}; fix "E$h hold" 3
+}}
+rc {a.rc}; estimate_parasitics -placement; rep "F RC {a.rc}"
 puts "=== CHECK"
 report_clock_skew
 report_design_area
-report_cell_usage -verbose
+report_cell_usage
 check_placement -verbose
 puts PLACE_OK
 set t 0; set nb 0; foreach n [get_nets *] {{ set nm [get_property $n full_name]; if {{$nm eq "clk" || [string match "clknet*" $nm] || [string match "sk*" $nm]}} {{ incr nb; with_output_to_variable s "report_net -digits 4 $nm"; if {{[regexp {{Total capacitance: ([0-9.]+)}} $s a b]}} {{ set t [expr $t+$b] }} }} }}; puts "TREE_fF $t nets $nb"
+set t 0; foreach n [get_nets *] {{ set nm [get_property $n full_name]; if {{[regexp {{^c[0-9]+$}} [set q [gated $nm]]]}} {{ with_output_to_variable s "report_net -digits 4 $nm"; if {{[regexp {{Total capacitance: ([0-9.]+)}} $s a b]}} {{ set t [expr $t+$b] }} }} }}; puts "GATED_fF $t"
 write_db {o}.odb
 puts DONE
 exit

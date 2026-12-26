@@ -61,7 +61,7 @@ def bf_units(j, cfg):
         U[f'bf_lane{e}'] = dict(grp='lane', mod='rdlane', count=nrot/len(es), par=dict(Z=Z, B=1, N=N, REG=1, ORD=ord_), ucg='en',
             inp=[('en', 1, 'v1'), ('d', N*Z, f'g_e[{e}].di'), ('sel', N, f'sel[{e*CN} +: {N}]'), ('sh', SW, f'shr[{e*SW} +: {SW}]')], out=[('q', Z, f'sl[{e*Z} +: {Z}]')])
         U[f'bf_flane{e}'] = dict(grp='flane', mod='bf_flane', count=nrot/len(es), par=dict(Z=Z, N=N, DMX=dmx, ORD=ord_), ucg="1'b1",
-            inp=[('en', 1, f'g_e[{e}].g_rot.fen'), ('d', Z, f'flip[{slot[e]*Z} +: {Z}]'), ('sh', SW, f'g_e[{e}].s3'), ('sel', N, f'g_e[{e}].g_rot.dsg')], out=[('q', N*Z, f'fd[{e*CN*Z} +: {N*Z}]')])
+            inp=[('en', 1, f'g_e[{e}].g_rot.fen'), ('d', Z, f'flip[{slot[e]*Z} +: {Z}]'), ('sh', SW, f'g_e[{e}].g_rot.s3g'), ('sel', N, f'g_e[{e}].g_rot.dsg')], out=[('q', N*Z, f'fd[{e*CN*Z} +: {N*Z}]')])
     fx = {}
     for e in range(NE):
         if fix[e]: fx.setdefault(li[e], []).append(e)
@@ -78,7 +78,7 @@ def bf_units(j, cfg):
     for r in rs:
         l = rl[r]; le = [e for e in range(NE) if r in j['bf_el'][e]]; ns = sum((not fix[e]) << n for n, e in enumerate(le))
         U[f'bf_synd{r}'] = dict(grp='synd', mod='bf_synd', count=MB/len(rs), par=dict(Z=Z, N=l, ISO=iso, NOSEL=f"32'd{ns}", OM=1, NP=pc, GS=f"64'd{sum(slot[e] << SB*n for n, e in enumerate(le))}"), ucg='clr|en',
-            inp=[('clr', 1, 'clr'), ('en', 1, f'g_s[{r}].sen'), ('iso', 1, 'iso'), ('sel', l, f'g_s[{r}].s'), ('f', l*Z, f'g_s[{r}].f')], out=[('q', Z, f'syn[{r*Z} +: {Z}]'), ('nz', 1, f'nz[{r}]')])
+            inp=[('clr', 1, 'clr'), ('en', 1, f'g_s[{r}].sen'), ('iso', 1, 'iso'), ('sel', l, f'g_s[{r}].sg'), ('f', l*Z, f'g_s[{r}].f')], out=[('q', Z, f'syn[{r*Z} +: {Z}]'), ('nz', 1, f'nz[{r}]')])
     U['bf_phase'] = dict(grp='weight', mod='bf_phase', count=1, par=dict(M=M, NT=3, NLUT=5), abcd=.35, ucg='enp|en1|en2|en2b', inp=[('enp', 1, 'ph_p'), ('en1', 1, 'ph_1'), ('s', M, 'syn'), ('en2', 1, 'ph_2'), ('en2b', 1, 'ph_3'), ('kicked', 1, 'kicked'), ('thr', 3*CW, 'thr'), ('lut', 200, 'lut')], out=[('act_d', 40, 'act_d')])
     return U
 def tab(cfg): return cfg['code']+('_D%d_F%d_C%d_P%d' % tuple(cfg['geo']) if cfg['kind'] == 'ms' else '_pc%d' % cfg['pc'])

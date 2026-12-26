@@ -22,6 +22,7 @@ read_db {odb}
 create_clock -name c -period {T} [get_ports clk]
 set_propagated_clock [all_clocks]
 create_clock -name io -period {T}
+set_max_transition 320 [current_design]
 set_clock_latency 550 [get_clocks io]
 set din {{}}; foreach p [all_inputs] {{ if {{[get_property $p full_name] ne "clk"}} {{lappend din $p}} }}
 set_input_delay 300 -clock io $din

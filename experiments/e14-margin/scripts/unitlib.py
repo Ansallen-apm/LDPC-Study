@@ -7,8 +7,9 @@
 import sys, os, re, json, subprocess, collections
 from units import *
 W = os.path.abspath(sys.argv[1]); cfg, unit = sys.argv[2:4]; d = f'{W}/impl/{cfg}/{unit}'; S = os.path.dirname(W); PL = f'{S}/git/orfs/flow/platforms/asap7'
+# through paths are measured per input bus, for bf_flane per shift bit
 DS, CS, LD = [20, 100, 200, 320], [20, 80], [1, 6, 14, 28, 46]; u = units(CFG[cfg], W)[0][unit]
-groups = [p[0] for p in u['inp']]; ports = [f'{p[0]}[{i}]' if p[1] > 1 else p[0] for p in u['inp']+u['out'] for i in range(p[1])]
+groups = [(p[0] if not (u['mod'] == 'bf_flane' and p[0] == 'sh') else [f'sh[{i}]' for i in range(p[1])]) for p in u['inp']]; groups = [x for g in groups for x in (g if isinstance(g, list) else [g])]; ports = [f'{p[0]}[{i}]' if p[1] > 1 else p[0] for p in u['inp']+u['out'] for i in range(p[1])]
 scr = f"""read_lef {PL}/lef/asap7_tech_1x_201209.lef
 read_lef {PL}/lef/asap7sc7p5t_28_R_1x_220121a.lef
 read_liberty {W}/lib/asap7/sta.lib
@@ -30,7 +31,7 @@ foreach c {{{' '.join(map(str, CS))}}} {{ set_input_transition $c [get_ports clk
 set_load {LD[0]} [all_outputs]; set_input_transition {CS[0]} [get_ports clk]
 puts "=== L"
 set_input_delay 0 -clock c $din
-foreach b {{{' '.join(groups)}}} {{ set q [get_ports -quiet "$b"]; if {{[llength $q] == 0}} {{ set q [get_ports "$b\\[*\\]"] }}
+foreach b {{{' '.join('{'+x+'}' for x in groups)}}} {{ set q [get_ports -quiet [string map {{[ \\[ ] \\]}} $b]]; if {{[llength $q] == 0}} {{ set q [get_ports "$b\\[*\\]"] }}
   if {{1}} {{ set_input_delay 600 -clock c $q
     foreach s {{{' '.join(map(str, DS))}}} {{ set_input_transition $s $q; dump "L $b $s" [all_outputs] }}; set_input_transition {DS[0]} $q; set_input_delay 0 -clock c $q }} }}
 puts "=== I"

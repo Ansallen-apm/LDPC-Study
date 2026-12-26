@@ -48,7 +48,8 @@ endmodule
 `ifndef SYNTH
 module dffone(input wire CK, input wire D, output logic Q); always_ff @(posedge CK) Q <= D; endmodule
 // E14: flip-any gate of one write lane: OR of the eight slice flags, gates the latch enable and the destination selection. One hand-mapped copy per lane.
-module anygate #(parameter int N = 5)(input wire [7:0] af, input wire v, input wire [N-1:0] s, output wire en, output wire [N-1:0] so); assign en = v & (|af); assign so = s & {N{|af}}; endmodule
+// sh/sho: the four low shift bits (last two shifter stages) are held at zero as well; the high bits would come too late and still change in every cycle.
+module anygate #(parameter int N = 5)(input wire [7:0] af, input wire v, input wire [N-1:0] s, input wire [3:0] sh, output wire en, output wire [N-1:0] so, output wire [3:0] sho); assign en = v & (|af); assign so = s & {N{|af}}; assign sho = sh & {4{|af}}; endmodule
 `endif
 
 // Latches transparent while clk is low and en is set; en must settle in the high phase. In RTL simulation the held value is a flop, which is

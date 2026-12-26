@@ -38,15 +38,15 @@ def write(W, cfg, d, T, path):
                     for q in (mx, mn): cells += '    timing () { related_pin : "clk"; timing_type : rising_edge; '+tab('cell_rise', 'tc', q)+tab('cell_fall', 'tc', q)+tab('rise_transition', 'tc', [tr]*len(CS))+tab('fall_transition', 'tc', [tr]*len(CS))+'}\n'
                     k = int(pn.split('[')[1][:-1]) if isb else 0; dl = [x-v[0][0][0] for x in v[0][0]]
                     for i, x in thru.get(b, {}).items():
-                        ip = [q[0] for q in bus[i]]
-                        if fl: rel = {'d': [f'd[{k%256}]'], 'sh': ip, 'sel': [ip[k//256]]}[i]
+                        ip = [i] if '[' in i else [q[0] for q in bus[i]]
+                        if fl: rel = [f'd[{k%256}]'] if i == 'd' else [ip[k//256]] if i == 'sel' else ip
                         elif u.startswith('ms_col'): m = n//(len(ip)//4); rel = [f'sel[{k//m*4+f}]' for f in range(4)]
                         else: rel = ip
                         for r in rel: q = [[s+z for z in dl] for s in x]; cells += f'    timing () {{ related_pin : "{r}"; timing_type : combinational; '+tab('cell_rise', 'td', q)+tab('cell_fall', 'td', q)+tab('rise_transition', 'td', [tr]*len(DS))+tab('fall_transition', 'td', [tr]*len(DS))+'}\n'
                     cells += '   }\n'
                 elif pn == 'clk': cells += f'   pin (clk) {{ direction : input; clock : true; capacitance : {B["cap"].get("clk", 2):.2f}; }}\n'
                 else:
-                    v = B['inp'].get(pn); v = v if v and all(x is not None for r in v[0]+v[1] for x in r) else worst.get(b); cells += f'   pin ({pn}) {{ direction : input; capacitance : {B["cap"].get(pn, 1.5):.2f}; '
+                    v = B['inp'].get(pn); v = v if v and all(x is not None for r in v[0]+v[1] for x in r) else worst.get(b); cells += f'   pin ({pn}) {{ direction : input; max_transition : 320; capacitance : {B["cap"].get(pn, 1.5):.2f}; '
                     if v and v[0][0][0] > -1e8:
                         ad = (dT if b == 'en' else -500) if fl else 0
                         for ty, q, z in (('setup_rising', v[0], ad), ('hold_rising', v[1], 0)): q = [[max(x, -1e4)+z for x in r] for r in q]; cells += f'timing () {{ related_pin : "clk"; timing_type : {ty}; '+tab('rise_constraint', 'tk', q)+tab('fall_constraint', 'tk', q)+'} '

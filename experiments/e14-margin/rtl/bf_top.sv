@@ -48,7 +48,7 @@ module bf_top #(parameter int `BF_PARAMS)
   always_ff @(posedge clk) begin v1 <= iss_n & ~rst & ~start; acte <= iss_n & first_n; if (iss_n) begin rsel <= nh; shr <= sh_n; end if (start) groups <= 0; else if (v1) groups <= groups + 16'd1; end
   always_ff @(posedge clk) begin v2 <= v1 & ~rst; v3 <= v2 | ld2; g0_2 <= rsel[0]; g0_3 <= g0_2; end
   // loading uses the flip path: hard bits are written as "flips" into a cleared syndrome (one group per cycle)
-  logic [PC*Z-1:0] ldd2; always_ff @(posedge clk) begin ld2 <= ld & ~rst; if (ld) ldd2 <= ld_d; end
+  wire [PC*Z-1:0] ldd2; always_ff @(posedge clk) ld2 <= ld & ~rst; regbank #(.W(PC*Z)) u_ldd(.clk(clk), .en(ld), .d(ld_d), .q(ldd2)); // E14: clock-gated, idle while decoding
   for (genvar g = 0; g < G; g++) begin : g_ws always_ff @(posedge clk) if (v1 | ld) wsel[g] <= ld ? ld_g == g : rsel[g]; end // group in stage 2
   // ---- datapath
   wire [39:0] act_d; wire [MB*Z-1:0] syn; wire [MB-1:0] nz; wire [NE*Z-1:0] sl; wire [PC*Z-1:0] flip; wire [PC-1:0] anyf; wire [PC*(Z/CH)-1:0] af_c; wire [NE*CN*Z-1:0] fd;
@@ -67,8 +67,8 @@ module bf_top #(parameter int `BF_PARAMS)
       rdlane #(.Z(Z), .B(1), .N(N), .REG(1), .ORD(ORD)) u_rd(.clk(clk), .en(v1), .d(di), .sel(sel[e*CN +: N]), .sh(shr[e*SW +: SW]), .q(sl[e*Z +: Z]));
       wire v3c; dffone u_v3(.CK(clk), .D(v2 | ld2), .Q(v3c)); // own copy: the latch enable has only half a cycle
       // E14: latch and destination selection stay closed when no bit of this column flipped (af: registered in the slices, valid in the cycle of v3)
-      wire fen; wire [N-1:0] dsg; anygate #(.N(N)) u_ag(.af(af_c[P*(Z/CH) +: Z/CH]), .v(v3c), .s(ds), .en(fen), .so(dsg)); // needs Z/CH = 8
-      bf_flane #(.Z(Z), .N(N), .DMX(1), .ORD(ORD)) u_fl(.clk(clk), .en(fen), .d(flip[P*Z +: Z]), .sh(s3), .sel(dsg), .q(fd[e*CN*Z +: N*Z]));
+      wire fen; wire [N-1:0] dsg; wire [SW-1:0] s3g; assign s3g[SW-1:4] = s3[SW-1:4]; anygate #(.N(N)) u_ag(.af(af_c[P*(Z/CH) +: Z/CH]), .v(v3c), .s(ds), .sh(s3[3:0]), .en(fen), .so(dsg), .sho(s3g[3:0])); // needs Z/CH = 8
+      bf_flane #(.Z(Z), .N(N), .DMX(1), .ORD(ORD)) u_fl(.clk(clk), .en(fen), .d(flip[P*Z +: Z]), .sh(s3g), .sel(dsg), .q(fd[e*CN*Z +: N*Z]));
     end
   end
   for (genvar p = 0; p < PC; p++) begin : g_p
@@ -87,8 +87,8 @@ module bf_top #(parameter int `BF_PARAMS)
     localparam int N = BF_LAYR_N[r*8 +: 8]; wire [N*Z-1:0] f; logic [N-1:0] s; wire [N-1:0] act_l; // s: lanes that address this layer in stage 3
     for (genvar n = 0; n < N; n++) begin : i localparam int E = BF_LAYR_L[(r*CN+n)*16 +: 16], P = BF_SLOT[E*8 +: 8], Q = lidx(E, r); localparam logic [G-1:0] K = gmask(E, r);
       assign f[n*Z +: Z] = fd[(E*CN+Q)*Z +: Z]; assign act_l[n] = anyf[P]; always_ff @(posedge clk) s[n] <= (v2 | ld2) & (|(wsel & K)); end
-    wire sen = |(s & act_l); // columns without flips send zeros
-    bf_synd #(.Z(Z), .N(N), .ISO(ISO), .NOSEL(nosel(r)), .OM(OM), .NP(PC), .GS(gslot(r))) u(.clk(clk), .clr(clr), .en(sen), .iso(iso), .sel(s), .f(f), .q(syn[r*Z +: Z]), .nz(nz[r]));
+    wire [N-1:0] sg; assign sg = s & act_l; wire sen = |sg; // columns without flips send zeros
+    bf_synd #(.Z(Z), .N(N), .ISO(ISO), .NOSEL(nosel(r)), .OM(OM), .NP(PC), .GS(gslot(r))) u(.clk(clk), .clr(clr), .en(sen), .iso(iso), .sel(sg), .f(f), .q(syn[r*Z +: Z]), .nz(nz[r]));
   end
   wire ph_1 = run & (cnt == G+2) & ~last_it, ph_2 = run & (cnt == G+3) & ~last_it, ph_3 = run & (cnt == G+4) & ~last_it, ph_p = start | (at_d & need_w & ~last_it);
   bf_phase #(.M(MB*Z), .NT(NT), .NLUT(NLUT)) u_w(.clk(clk), .enp(ph_p), .en1(ph_1), .s(syn), .en2(ph_2), .en2b(ph_3), .kicked(kicked), .thr(thr), .lut(lut), .act_d(act_d));
