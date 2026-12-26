@@ -1,4 +1,4 @@
-// legal.cpp: legaliser for repeaters between large macros. stdin: "DW DH nBlock nCell" (dbu), blockages x0 y0 x1 y1, cells x y w (lower left). Site 54, row 270.
+// legal.cpp: legaliser for repeaters between large macros. stdin: "DW DH nBlock nCell nRow" (dbu), rows x0 y0 x1 orient(0 R0, 1 MX), blockages x0 y0 x1 y1, cells x y w (lower left). Site 54, row 270.
 // Cells already on a legal free site stay; the others go to the free position with the smallest |dx|+|dy|, narrow search first. stdout: x y row per cell.
 #include <cstdio>
 #include <vector>
@@ -7,7 +7,8 @@
 #include <cmath>
 using namespace std; typedef long long L;
 int main() {
-  L W, H; int nb, nc; if (scanf("%lld %lld %d %d", &W, &H, &nb, &nc) != 4) return 1; const int S = 54, R = 270; int NX = W/S, NY = H/R; vector<vector<char>> occ(NY, vector<char>(NX, 0));
+  L W, H; int nb, nc, nr; if (scanf("%lld %lld %d %d %d", &W, &H, &nb, &nc, &nr) != 5) return 1; const int S = 54, R = 270; int NX = W/S, NY = H/R; vector<vector<char>> occ(NY, vector<char>(NX, 1)); vector<int> ro(NY, 0);
+  for (int i = 0; i < nr; i++) { L a, b, c; int o; if (scanf("%lld %lld %lld %d", &a, &b, &c, &o) != 4) return 1; if (a % S || b % R) { fprintf(stderr, "row off grid\n"); return 1; } ro[b/R] = o; for (L x = a/S; x < min<L>(NX, c/S); x++) occ[b/R][x] = 0; }
   for (int i = 0; i < nb; i++) { L a, b, c, d; if (scanf("%lld %lld %lld %lld", &a, &b, &c, &d) != 4) return 1; for (int y = max(0LL, b/R); y < min<L>(NY, (d+R-1)/R); y++) for (int x = max(0LL, a/S); x < min<L>(NX, (c+S-1)/S); x++) occ[y][x] = 1; }
   // nb1[y][x]: next free / occupied skipping is done by direct scan, occupied stretches of macros are skipped with these tables
   vector<vector<int>> rt(NY, vector<int>(NX+1)), lt(NY, vector<int>(NX+1)); for (int y = 0; y < NY; y++) { rt[y][NX] = NX; for (int x = NX-1; x >= 0; x--) rt[y][x] = occ[y][x] ? rt[y][x+1] : x; int l = -1; for (int x = 0; x < NX; x++) { if (!occ[y][x]) l = x; lt[y][x] = l; } }
@@ -21,5 +22,5 @@ int main() {
       for (int x = x0; x+w <= NX; ) { if (dy+llabs((L)x*S-c[i].x) >= best) break; if (rt[y][x] > x) { x = rt[y][x]; continue; } if (fr(y, x, w)) { best = dy+llabs((L)x*S-c[i].x); bx = x; by = y; break; } x++; }
       for (int x = x0-1; x >= 0; ) { if (dy+llabs((L)x*S-c[i].x) >= best) break; if (lt[y][x] < x) { x = lt[y][x]; continue; } if (fr(y, x, w)) { best = dy+llabs((L)x*S-c[i].x); bx = x; by = y; break; } x--; } }
     if (bx < 0) { fail++; continue; } put(i, by, bx); sum += best; mx = max(mx, (double)best); }
-  for (auto &p : out) printf("%d %d %d\n", p.first*S, p.second*R, p.second);
+  for (auto &p : out) printf("%d %d %d\n", p.first*S, p.second*R, p.second < 0 ? 0 : ro[p.second]);
   fprintf(stderr, "LEGAL %d cells, %zu moved, mean %.2f um, max %.1f um, failed %d\n", nc, todo.size(), todo.empty() ? 0 : sum/todo.size()/1e3, mx/1e3, fail); return fail ? 2 : 0; }

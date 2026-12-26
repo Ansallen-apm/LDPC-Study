@@ -116,9 +116,9 @@ exit
 LG = f"""proc own_legal {{}} {{
   set b [[[ord::get_db] getChip] getBlock]; set bl {{}}; set ce {{}}; set in {{}}
   foreach i [$b getInsts] {{ set m [$i getMaster]; set bb [$i getBBox]; if {{[$i isFixed]}} {{ lappend bl "[$bb xMin] [$bb yMin] [$bb xMax] [$bb yMax]" }} else {{ lappend in $i; lappend ce "[$bb xMin] [$bb yMin] [$m getWidth]" }} }}
-  set r [$b getDieArea]; set f [open {d}/lg{a.out}.in w]; puts $f "[$r xMax] [$r yMax] [llength $bl] [llength $ce]"; puts $f [join $bl "\\n"]; puts $f [join $ce "\\n"]; close $f
+  set r [$b getDieArea]; set f [open {d}/lg{a.out}.in w]; puts $f "[$r xMax] [$r yMax] [llength $bl] [llength $ce] [llength [$b getRows]]"; foreach r [$b getRows] {{ set bb [$r getBBox]; puts $f "[$bb xMin] [$bb yMin] [$bb xMax] [expr {{[$r getOrient] eq "MX"}}]" }}; puts $f [join $bl "\\n"]; puts $f [join $ce "\\n"]; close $f
   catch {{exec {W}/legal < {d}/lg{a.out}.in > {d}/lg{a.out}.out 2> {d}/lg{a.out}.err}}; set f [open {d}/lg{a.out}.err]; puts [read $f]; close $f; set f [open {d}/lg{a.out}.out]
-  foreach i $in {{ gets $f l; lassign $l x y r; if {{$x >= 0}} {{ $i setOrient [expr {{$r % 2 ? "MX" : "R0"}}]; $i setLocation $x $y; $i setPlacementStatus PLACED }} }}; close $f; file delete {d}/lg{a.out}.in {d}/lg{a.out}.out
+  foreach i $in {{ gets $f l; lassign $l x y r; if {{$x >= 0}} {{ $i setOrient [expr {{$r ? "MX" : "R0"}}]; $i setLocation $x $y; $i setPlacementStatus PLACED }} }}; close $f; file delete {d}/lg{a.out}.in {d}/lg{a.out}.out
 }}
 """
 if a.own: q = open(f'{d}/sta{a.out}.tcl').read().replace('if {[catch {detailed_placement} e]} {puts "DPL $e"}', 'own_legal\ncatch {check_placement -verbose} e; puts "CHECK $e"').replace('\ndetailed_placement\n', '\nown_legal\n').replace('estimate_parasitics -placement\nputs "=== B', 'own_legal\nestimate_parasitics -placement\nputs "=== B').replace('\nread_verilog', '\n'+LG+'read_verilog', 1); open(f'{d}/sta{a.out}.tcl', 'w').write(q)

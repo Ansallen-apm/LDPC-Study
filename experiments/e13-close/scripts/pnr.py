@@ -70,8 +70,8 @@ if not os.path.exists(f'{d}/pins.tcl'):
         gx = np.arange(.36, WD-.36, xs); gy = .016+.064*np.round((np.arange(.36, H-.36, ys)-.016)/.064); N = len(gx)*len(gy)
         if N > 1.8*len(P) and (ys < .5 or xs < .9): ys, xs = (ys+.064, xs) if ys < xs*.7 else (ys, xs+.048); continue
         break
-    # slots must stay clear of nothing on M6 (the unit has no M6 straps); M5 straps below block vias: skip slots over them
-    sx = [x for x in gx if not any(abs(((x-.3-o)+2.7) % 5.4-2.7) < .06+.064+.02 for o in (0, .192))]; gx = np.array(sx); N = len(gx)*len(gy); assert N >= len(P), (N, len(P))
+    # slots must stay clear of nothing on M6 (the unit has no M6 straps); M5 straps below block vias: skip slots over them. E13: no pin row on a 3.78 um boundary (the detailed router fails there: DRT-0255)
+    sx = [x for x in gx if not any(abs(((x-.3-o)+2.7) % 5.4-2.7) < .06+.064+.02 for o in (0, .192))]; gx = np.array(sx); gy = np.array([y for y in gy if abs((y+1.89) % 3.78-1.89) > .05]); N = len(gx)*len(gy); assert N >= len(P), (N, len(P))
     from scipy.spatial import cKDTree
     G = np.array([(x, y) for x in gx for y in gy]); T = cKDTree(G); free = np.ones(len(G), bool); order = np.argsort(np.linalg.norm(xy-[WD/2, H/2], axis=1)); pos = {}
     for i in order:
