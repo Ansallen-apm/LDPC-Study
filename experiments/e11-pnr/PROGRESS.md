@@ -5,3 +5,4 @@
 - bp8 g2.16_8.64 open 模型可繞（0.08% overflow），0.272 mm²，nJ/iter 1.60 對 E9b 1.72。
 - 01:54 發現自己同時跑 4 個 CPU 工作（約 01:43–01:54），超過 2 threads 限制；已暫停兩個，之後以 slot.sh 限制為 2。
 - 02:05 頂層工作改用 log/jobs.txt 逐行佇列（單執行緒），單元用 units.sh（單執行緒）。
+- 02:49 p4f4r 在 0.583 mm² 可繞，但 25 萬個 repeater 塞不進 14% 的 channel（detailed placement 15 分鐘未完成，已中止）；改用列距 9.72 µm、repeater 間距 220 µm。

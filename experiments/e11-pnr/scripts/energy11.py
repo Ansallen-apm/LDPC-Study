@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """energy11.py WORK CONFIG TAG [--open] [--mix M4M5,M6M7,M8M9]: nJ per iteration and per load of the full decoder from routed units (WORK/rt) and the routed
 lengths of the floorplan TAG. Units without a routed version use the E9b placement estimate (listed). Global wires: per bus, recorded toggles x (length x
-layer capacitance + one repeater per 130 um). Clock: unit clock pins as in E9b plus the top-level tree (from topsta.py if present), always running."""
+layer capacitance + one repeater per SP um). Clock: unit clock pins as in E9b plus the top-level tree (from topsta.py if present), always running."""
 import argparse, json, os, sys, collections, math
 import collect as K; from units import *
 a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('cfg'); a.add_argument('tag'); a.add_argument('--open', action='store_true'); a.add_argument('--mix', default=''); a.add_argument('--json', action='store_true'); a.add_argument('--wl', type=float, default=1.); a = a.parse_args()
@@ -33,10 +33,10 @@ def terms(base, only=None):
     return R, T, O, A, sorted(n for n in use if f'{W}/rt/' not in use[n])
 def frames(): F = json.load(open(f'{W}/dump/{cfg}/0.004/frames.json')); return F['frames'], (F['avg_slots']/j['mb'] if F['dec'] == 'ms' else F['avg_iter'])
 def run():
-    R, T, O, A, est = terms('rt'); nf, it = frames(); I = json.load(open(f'{d}/info.json')); s = '_open' if a.open else ''; wl = collections.defaultdict(float); nn = collections.Counter(); nr = collections.Counter()
+    R, T, O, A, est = terms('rt'); nf, it = frames(); I = json.load(open(f'{d}/info.json')); s = '_open' if a.open else ''; wl = collections.defaultdict(float); nn = collections.Counter(); nr = collections.Counter(); sj = json.load(open(f'{d}/sta.json')) if os.path.exists(f'{d}/sta.json') else {}; SP = {'bp8': 223}.get(cfg, 89)  # um of wire per repeater as inserted by repair_design (bp8 / p4f4r runs)
     typ = {'bf_synd': 'synd', 'bf_slice': 'slice', 'bf_flane': 'flane', 'rdlane': 'lane', 'orlane': 'lane', 'ms_appcol': 'col', 'ms_colsel': 'col', 'ms_cnu': 'cnu', 'ms_cmem': 'cmem', 'bf_phase': 'weight'}; m = {f'm{i}': x for i, x in enumerate(I['items'])}
     for l, v in zip(open(f'{d}/pins.txt'), open(f'{d}/len{s}.txt')):
-        q = l.split(); g, x = q[1].split('.'); g = typ.get(g) or 'zlane'+m['m'+q[2]]['master'].split('_')[-1]; L = float(v.split()[0])*a.wl; wl[(g, x)] += L; nn[(g, x)] += 1; nr[(g, x)] += int(L/130)
+        q = l.split(); g, x = q[1].split('.'); g = typ.get(g) or 'zlane'+m['m'+q[2]]['master'].split('_')[-1]; L = float(v.split()[0])*a.wl; wl[(g, x)] += L; nn[(g, x)] += 1; nr[(g, x)] += L/SP
     out = {}
     tree = json.load(open(f'{d}/sta.json')).get('tree_fF') if os.path.exists(f'{d}/sta.json') else None
     if tree is None: tree = .175*1.35*1.3*math.sqrt(I['area']*sum(1 for x in I['items']))*.75 # Steiner tree over all macro clock pins incl. buffers, modelled
