@@ -17,3 +17,4 @@ scratch：`/tmp/claude-0/s/274633766428/scratchpad/e15`（`. env.sh` 後執行�
 - 16:18 bp8d **第 4 次（最後一次）**開跑（log/i4.sh）；p4f4d 第 2 次開跑（log/i2ms.sh）。
 - 16:33 bp8d **第 4 次最終（`sta_i4`，定案）**：×1.0 setup −66.8 → 1066.8 ps（937 MHz），hold +13.8，slew/cap 0，overflow 0.002/0.074%，擺放合法；×1.1：886 MHz、hold +13.8、slew 6、cap 1。只有「setup ≥950 MHz」沒過（差 14 ps）→ bp8d **未關閉**，4 次用完。接著：閘級驗證、能量。
 - 16:36 p4f4d 第 2 次在插入 repeater 的繞線階段（還沒有任何時序）就看得出 33% 容量下 overflow 停在 0.14%，中止；沒有時序結果，不計次。改 RLIM（ms_cnu.l、ms_colsel.q 也給寬鬆上限 → 平時用短樹）重跑第 2 次。
+- 17:20 p4f4d 第 3 次開跑（log/i3ms.sh）：第 2 次的中間結果顯示 5152 顆 hold 緩衝把中央塞爆（20/15% overflow 0.06→0.41%），其中約一半是 ld_d 暫存器直接打到附近的 ms_colsel。改成把這 1024 個載入暫存器的時脈延後（`ldskew.py`，每 16 個一組），其他不變。
