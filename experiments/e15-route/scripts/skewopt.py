@@ -13,7 +13,7 @@ for l in open(sys.argv[2]):
     (i, pi), (j, pj) = mac(q[1]), mac(q[2]); half = (i >= 0 and I[i]['type'] == 'bf_flane') or (j >= 0 and I[j]['type'] == 'bf_flane' and pj == 'en'); k = (i if i in ix else -1, j if j in ix else -1, half); S[k] = min(S.get(k, 1e9), float(q[0]))
 A = []; b = []
 for (i, j, h), s in S.items():
-    if s > 400: continue
+    if s > 400 or (i < 0 and j < 0): continue  # E15: paths without a movable end must not limit the others
     r = np.zeros(n+1); r[n] = .5 if h else 1.
     if j >= 0: r[ix[j]] -= 1
     if i >= 0: r[ix[i]] += 1
@@ -26,5 +26,5 @@ with open(sys.argv[4], 'w') as f:
             if x != y: f.write(f'replace_cell skb{m}_{k} {y}_ASAP7_75t_R\n')
 json.dump(new, open(sys.argv[3], 'w')); ty = {}
 for m in M: ty.setdefault(I[m]['type'], []).append(dd[ix[m]])
-w = sorted(((x/A[k, n], [q for q in S if S[q] <= 400][k]) for k, x in enumerate(b-A[:, :n]@dd)), key=lambda x: x[0])[:4]
+w = sorted(((x/A[k, n], [q for q in S if S[q] <= 400 and (q[0] >= 0 or q[1] >= 0)][k]) for k, x in enumerate(b-A[:, :n]@dd)), key=lambda x: x[0])[:4]
 print(f'SKEWOPT worst {before:.1f} -> LP {t:.1f} -> cells {after:.1f}', {k: (min(v), max(v)) for k, v in ty.items()}, 'tightest', [(round(x), *(I[q[k]]['type']+str(q[k]) if q[k] >= 0 else 'fixed' for k in (0, 1)), q[2]) for x, q in w])

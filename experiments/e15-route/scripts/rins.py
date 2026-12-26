@@ -7,12 +7,13 @@ ty = lambda i: I['items'][int(i[1:])]['type'] if re.match(r'm\d+$', i) else None
 for i, x in enumerate(I['items']):
     u = I['masters'][x['master']]['unit']
     if u not in cap: B = json.load(open(f'{W}/impl/{cfg}/{u}/bnd.json'))['cap']; mx = {}; [mx.__setitem__(k.split('[')[0], max(v, mx.get(k.split('[')[0], 0))) for k, v in B.items()]; cap[u] = (B, mx)
-LAM = float(os.environ.get('RLAM', 8)); LAMN = float(os.environ.get('RLAMN', 25)); LB = dict((k, float(v)) for k, v in (x.split(':') for x in os.environ.get('RLB', 'rdlane.q:35,sellane.q:60,bf_phase.act_d:25,ms_cnu.l:25,ms_cnu.wr:35,ms_cmem.rd:25,ms_colsel.q:25').split(',')))  # cost of a repeater in ps: buses that toggle a lot, or have slack, get fewer
-NOPD = set(os.environ.get('RNOPD', 'rdlane.q,sellane.q,bf_phase.act_d').split(','))  # buses with slack: short trees
+LAM = float(os.environ.get('RLAM', 8)); LAMN = float(os.environ.get('RLAMN', 25)); LB = dict((k, float(v)) for k, v in (x.split(':') for x in os.environ.get('RLB', 'rdlane.q:35,sellane.q:60,ms_cnu.l:25,ms_cnu.wr:35,ms_cmem.rd:25,ms_colsel.q:25').split(',')))  # cost of a repeater in ps: buses that toggle a lot, or have slack, get fewer
+NOPD = set(os.environ.get('RNOPD', 'rdlane.q,sellane.q').split(','))  # buses with slack: short trees
+DIR = set(os.environ.get('RDIR', 'bf_slice.af,bf_phase.act_d').split(','))  # few nets, long: direct routes with priority
 LIM = dict((k, int(v)) for k, v in (x.split(':') for x in os.environ.get('RLIM', 'bf_synd.q:950,bf_slice.flip:1100,ld:1500').split(',')))  # longest path in um before the net gets priority
 def flag(n, ck, t, d, ld, T):  # criticality for gr.cpp: 1 priority, 2 shortest-path tree, 4 direct routes, + 8 x path limit
     k = 'ld' if ld and t is None else f"{t}.{d[1].split('[')[0]}"
-    return G.isck(n, ck)+(4 if k == 'bf_slice.af' else 0)+(2 if k == 'ld' or (t is not None and k not in NOPD) else 0)+8*LIM.get(k, 0)
+    return G.isck(n, ck)+(4 if k in DIR or (t is None and any(s[1] in ('iso', 'en') and ty(s[0]) in ('bf_synd', 'bf_flane') for s in T[1:])) else 0)+(2 if k == 'ld' or (t is not None and k not in NOPD) else 0)+8*LIM.get(k, 0)
 def pc(t):
     if ty(t[0]): B, mx = cap[I['masters'][I['items'][int(t[0][1:])]['master']]['unit']]; return min(12., B.get(t[1], mx.get(t[1].split('[')[0], 1.5)))
     return 2.34 if t[5].startswith('BUFx12f') else 1.0

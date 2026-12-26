@@ -70,19 +70,21 @@ repair_clock_nets
 own_legal
 estimate_parasitics -placement; rep "B after clock tree"
 write_db {o}_b.odb
+use {{BUFx4f BUFx6f BUFx12f BUFx16f}}
+set_false_path -from [get_pins m*/clk]; catch {{repair_timing -setup -repair_tns {a.tns}}} e; puts $e; unset_path_exceptions -from [get_pins m*/clk]; own_legal; estimate_parasitics -placement; rep "H paths from control flops repaired"
 {skw}
 proc viol {{}} {{ with_output_to_variable s {{report_check_types -max_slew -max_capacitance -violators}}; set b [[[ord::get_db] getChip] getBlock]; set f [open {o}.viol w]; foreach l [split $s "\\n"] {{ if {{[regexp {{^ *(\\S+)/(\\S+) .*VIOL}} $l x i p]}} {{ set z [$b findInst $i]; if {{$z ne "NULL"}} {{ set t [$z findITerm $p]; if {{$t ne "NULL" && [$t getNet] ne "NULL"}} {{ puts $f [[$t getNet] getName] }} }} }} }}; close $f }}
 use {{BUFx4f BUFx6f BUFx12f BUFx16f}}
 rc 1.0; estimate_parasitics -placement; rep "H estimate"
-set_false_path -from [get_pins m*/clk]; catch {{repair_timing -setup -repair_tns {a.tns}}} e; puts $e; unset_path_exceptions -from [get_pins m*/clk]; own_legal; estimate_parasitics -placement; rep "H paths from control flops repaired"
 catch {{repair_timing -hold -hold_margin {a.hm0} -allow_setup_violations}} e; puts $e; own_legal
+proc newrep {{h l}} {{ viol; if {{$l}} {{ exec cat {o}.long >> {o}.viol }}; exec sort -u -o {o}.viol {o}.viol; set ::env(RPRE) "rc${{h}}x"; insert --only {o}.viol; routed 1.0; rep "V$h routed after new repeaters" }}
 for {{set h 0}} {{$h < {a.fix}}} {{incr h}} {{
   routed 1.0; rep "R$h routed"
-  if {{$::viol == 0 && [string trim $::hold] >= ($h < 2 ? {a.hm}-5 : 0)}} break
-  if {{$h == {a.fix}-1}} break
-  if {{$::viol > 0}} {{ viol; set ::env(RPRE) "rc$h"; insert --only {o}.viol; routed 1.0; rep "V$h routed after new repeaters" }}
-  if {{[string trim $::hold] < {a.hm}-5}} {{ catch {{repair_timing -hold -hold_margin {a.hm} -allow_setup_violations}} e; puts $e; own_legal }}
+  if {{$::viol > 0 || $h == 0}} {{ newrep $h [expr {{$h == 0}}] }}
+  if {{[string trim $::hold] >= ($h < 2 ? {a.hm}-5 : 0)}} break
+  if {{$h < {a.fix}-1}} {{ catch {{repair_timing -hold -hold_margin {a.hm} -allow_setup_violations}} e; puts $e; own_legal }}
 }}
+for {{set h 10}} {{$h < 14 && $::viol > 0}} {{incr h}} {{ newrep $h 0 }}
 puts "=== CHECK"
 report_design_area
 check_placement -verbose
