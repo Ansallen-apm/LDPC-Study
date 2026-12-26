@@ -19,10 +19,11 @@ if un.startswith('ms_col'): st.append('if (|we) begin ld_s = 0; ld_m = 0; ld_w =
 for n, w, _ in O: s.append(f'wire [{w-1}:0] {n}_a, {n}_b;')
 con = lambda x: ', '.join([f'.{n}({n})' for n, w, _ in I]+[f'.{n}({n}_{x})' for n, w, _ in O])
 s += [f"reg clk, g; integer i, k, bad; {U['mod']} #({par}) a(.clk(clk), {con('a')}); unit b(.clk(clk), {con('b')});", 'reg [8*300:1] sf; initial if ($value$plusargs("sdf=%s", sf)) $sdf_annotate(sf, b);',
- 'initial begin bad = 0; clk = 0; g = 0; '+' '.join(f'{n} = 0;' for n, w, _ in I)+' #1000;', f'for (i = 0; i < {nc}; i = i+1) begin #1 clk = g; #300 '+'\n '.join(st)+f"\n #1 g = {U['ucg'] or 1}; #2698 clk = 0; #2000 if (i > 400 && {{{', '.join(n+'_a' for n, w, _ in O)}}} !== {{{', '.join(n+'_b' for n, w, _ in O)}}}) bad = bad+1; end", '$display("RESULT %0d %0d", i, bad); $finish; end endmodule']
+ 'initial begin bad = 0; clk = 0; g = 0; '+' '.join(f'{n} = 0;' for n, w, _ in I)+' #1000;', f'for (i = 0; i < {nc}; i = i+1) begin #1 clk = g; #300 '+'\n '.join(st)+f"\n #1 g = {U['ucg'] or 1}; #2698 clk = 0; #2000 if (i > {min(400, int(nc)//3)} && {{{', '.join(n+'_a' for n, w, _ in O)}}} !== {{{', '.join(n+'_b' for n, w, _ in O)}}}) bad = bad+1; end", '$display("RESULT %0d %0d", i, bad); $finish; end endmodule']
 open(f'{d}/tb.v', 'w').write('\n'.join(s)); v = open(f'{src}/unit.v').read()
+rtl = re.sub(r'wire (\[[^\]]*\]) x = ([^;]*), y;', r'wire \1 y; wire \1 x = \2;', open(f'{H}/rtl/{CFG[cfg]["kind"]}_units.sv').read()); open(f'{d}/rtl.sv', 'w').write(rtl)  # iverilog cannot parse the mixed declaration
 def sim(nl, tag):
-    open(f'{d}/{tag}.v', 'w').write(nl); r = subprocess.run(['iverilog', '-g2012', '-gspecify', '-o', f'{d}/{tag}.vvp', f'{d}/tb.v', f'{d}/{tag}.v', f'{W}/lib/asap7/cells.v', f'{H}/rtl/common.sv', f'{H}/rtl/{CFG[cfg]["kind"]}_units.sv'], capture_output=True, text=True); assert r.returncode == 0, r.stderr[:1500]
+    open(f'{d}/{tag}.v', 'w').write(nl); r = subprocess.run(['iverilog', '-g2012', '-gspecify', '-o', f'{d}/{tag}.vvp', f'{d}/tb.v', f'{d}/{tag}.v', f'{W}/lib/asap7/cells.v', f'{H}/rtl/common.sv', f'{d}/rtl.sv'], capture_output=True, text=True); assert r.returncode == 0, r.stderr[:1500]
     o = subprocess.run(['vvp', f'{d}/{tag}.vvp']+([f'+sdf={src}/sim.sdf'] if os.path.exists(f'{src}/sim.sdf') else []), capture_output=True, text=True).stdout; return int(re.search(r'RESULT (\d+) (\d+)', o)[2])
 b = sim(v, 'ref'); det = []
 if K:

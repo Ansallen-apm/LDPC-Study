@@ -12,3 +12,7 @@ scratch：`$S/e13`（`env.sh` 設環境）。時間為 UTC，2026-12-26。
 - 07:44 RTL 改後重跑 min-sum 驗證（硬載入 126 幀、26 失敗；軟載入 46 幀、17 失敗），0 不符。
 - 07:43 p4f4c 頂層 STA 第 1 次（中繼器未合法擺放）：987 MHz。寫好自製合法化 `scripts/legal.cpp`。
 - 08:00 新增檢查：擺放後的頂層 netlist（控制邏輯＋中繼器＋時脈樹＋hold buffer）接單元 RTL，用同一個 testbench 跑（`scripts/gatetop.py`）；bp8c 10 幀 0 不符。
+- 08:06 p4f4c 頂層 STA 第 2 次（93,848 個元件自製合法化後 `check_placement` 通過，hold 已修）：991 MHz，hold +11.7 ps，樓面 0.655 mm²。
+- 08:10 錄製的軌跡對 slice 的檢出力太低（故意改壞 12 個只抓到 0–2 個），加做亂數刺激的閘級對 RTL 比對（`scripts/gaterand.py`）：slice／cnu／cmem／col37 0 不符，改壞的 24 個抓到 23 個。
+- 08:23 bf_phase 詳細繞線失敗兩次（pin 落在繞線盒邊界；一個 cell pin 沒有接入點）。改 pin 列與使用率 60 % 後第三次進行中（`log/r3.log`）。
+- 08:30 擺放後 p4f4c 頂層 netlist 跑 8 幀 0 不符。
