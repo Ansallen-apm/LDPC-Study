@@ -50,7 +50,44 @@ proc insert {{args}} {{ dump; puts [eval exec {PY}/rins.py {ARG} $args 2>@1]; so
 proc routed {{k args}} {{ dump; puts [eval exec {PY}/rspef.py {ARG} $k $args 2>@1]; read_spef {o}_$k.spef; file delete {o}_$k.spef }}
 """
 ALLB = ['BUFx4', 'BUFx4f', 'BUFx5', 'BUFx6f', 'BUFx8', 'BUFx10', 'BUFx12', 'BUFx12f', 'BUFx16f', 'BUFx24']; bufs = a.buf.split(',')
-BODY = f'write_db {o}.odb\nputs DONE\nexit\n' if a.stage == 'place' else 'exit'
+skw = f"""
+for {{set r 0}} {{$r < {a.opt}}} {{incr r}} {{
+  routed 1.0; rep "S$r routed"
+  set f [open {o}.paths w]; foreach w [find_timing_paths -path_delay max -group_count 400000] {{ puts $f "[get_property $w slack] [get_property [get_property $w startpoint] full_name] [get_property [get_property $w endpoint] full_name]" }}
+  foreach w [find_timing_paths -path_delay max -group_count 100000 -from [get_pins {{{FL}}}]] {{ puts $f "[get_property $w slack] [get_property [get_property $w startpoint] full_name] [get_property [get_property $w endpoint] full_name]" }}; close $f
+  catch {{exec {PY}/skewopt.py {d}/info.json {o}.paths {o}.chains.json {o}.eco.tcl}} e; puts $e; source {o}.eco.tcl; own_legal
+}}
+file delete {o}.paths {o}.eco.tcl
+""" if a.opt else ''
+BODY = f'write_db {o}.odb\nputs DONE\nexit\n' if a.stage == 'place' else f"""
+rc {a.rc}; estimate_parasitics -placement; rep "A repeaters on routes, ideal clock"
+use {{BUFx12f}}
+rsz::repair_design_cmd 0 {a.sm} {a.sm} 0
+use {{BUFx8 BUFx12f}}
+clock_tree_synthesis -clk_nets clk -root_buf BUFx12f_ASAP7_75t_R -buf_list "BUFx8_ASAP7_75t_R BUFx12f_ASAP7_75t_R" -sink_clustering_enable -sink_clustering_size 30 -sink_clustering_max_diameter 60 -balance_levels
+set_propagated_clock [get_clocks c]
+repair_clock_nets
+own_legal
+estimate_parasitics -placement; rep "B after clock tree"
+write_db {o}_b.odb
+{skw}
+proc viol {{}} {{ with_output_to_variable s {{report_check_types -max_slew -max_capacitance -violators}}; set b [[[ord::get_db] getChip] getBlock]; set f [open {o}.viol w]; foreach l [split $s "\\n"] {{ if {{[regexp {{^ *(\\S+)/(\\S+) .*VIOL}} $l x i p]}} {{ set z [$b findInst $i]; if {{$z ne "NULL"}} {{ set t [$z findITerm $p]; if {{$t ne "NULL" && [$t getNet] ne "NULL"}} {{ puts $f [[$t getNet] getName] }} }} }} }}; close $f }}
+for {{set h 0}} {{$h < {a.fix}}} {{incr h}} {{
+  use {{BUFx4f BUFx6f BUFx12f BUFx16f}}
+  rc 1.0; estimate_parasitics -placement; rep "H$h estimate"
+  catch {{repair_timing -hold -hold_margin {a.hm} -allow_setup_violations}} e; puts $e; own_legal
+  routed 1.0; rep "R$h routed"
+  if {{$::viol == 0 && [string trim $::hold] >= 0}} break
+  if {{$::viol > 0}} {{ viol; set ::env(RPRE) "rc$h"; insert --only {o}.viol; routed 1.0; rep "V$h routed after new repeaters" }}
+}}
+puts "=== CHECK"
+report_design_area
+check_placement -verbose
+puts PLACE_OK
+write_db {o}.odb
+puts DONE
+exit
+"""
 open(f'{o}.tcl', 'w').write(f"""read_lef {PL}/lef/asap7_tech_1x_201209.lef
 read_lef {PL}/lef/asap7sc7p5t_28_R_1x_220121a.lef
 read_lef {d}/macros.lef
@@ -66,7 +103,7 @@ proc own_legal {{}} {{
 proc gated {{nm}} {{ set n [[[[ord::get_db] getChip] getBlock] findNet $nm]; set t [$n getFirstOutput]; if {{$t ne "NULL" && [string match ICG* [[[$t getInst] getMaster] getName]]}} {{ return [[$t getInst] getName] }}; return "" }}
 proc rc {{k}} {{ set_wire_rc -signal -resistance [expr 1.07e-2*$k] -capacitance [expr 1.44E-01*$k]; set_wire_rc -clock -resistance 1.22e-2 -capacitance 1.75E-01 }}
 proc use {{l}} {{ foreach b {{{' '.join(ALLB)}}} {{ if {{$b in $l}} {{ unset_dont_use "*/${{b}}_ASAP7*" }} else {{ set_dont_use "*/${{b}}_ASAP7*" }} }} }}
-proc rep {{t}} {{ puts "=== $t [clock format [clock seconds] -format %H:%M:%S]"; report_worst_slack -max; report_tns; report_worst_slack -min; with_output_to_variable s {{report_check_types -max_slew -max_capacitance -violators}}; set ::viol [regexp -all VIOL $s]; puts "violations $::viol" }}
+proc rep {{t}} {{ puts "=== $t [clock format [clock seconds] -format %H:%M:%S]"; report_worst_slack -max; report_tns; with_output_to_variable s {{report_worst_slack -min}}; puts $s; regexp {{slack (\\S+)}} $s x ::hold; with_output_to_variable s {{report_check_types -max_slew -max_capacitance -violators}}; set ::viol [regexp -all VIOL $s]; puts "violations $::viol" }}
 proc fix {{t {{m {a.sm}}}}} {{ for {{set k 0}} {{$k < {a.fix}}} {{incr k}} {{ own_legal; estimate_parasitics -placement; rep "$t.$k"; if {{$::viol == 0}} {{ return }}; catch {{rsz::repair_design_cmd 0 $m $m 0}} e; puts $e }}; own_legal; estimate_parasitics -placement; rep "$t.end" }}
 {PROC}read_verilog {o}.v
 link_design top

@@ -7,7 +7,7 @@ ty = lambda i: I['items'][int(i[1:])]['type'] if re.match(r'm\d+$', i) else None
 for i, x in enumerate(I['items']):
     u = I['masters'][x['master']]['unit']
     if u not in cap: B = json.load(open(f'{W}/impl/{cfg}/{u}/bnd.json'))['cap']; mx = {}; [mx.__setitem__(k.split('[')[0], max(v, mx.get(k.split('[')[0], 0))) for k, v in B.items()]; cap[u] = (B, mx)
-CR = set(os.environ.get('RCRIT', 'bf_slice.flip,bf_flane.q,bf_synd.q,bf_slice.af,orlane.q').split(',')); LAM = float(os.environ.get('RLAM', 4)); LAMN = float(os.environ.get('RLAMN', 40))
+LAM = float(os.environ.get('RLAM', 8)); LAMN = float(os.environ.get('RLAMN', 60)); LB = dict((k, float(v)) for k, v in (x.split(':') for x in os.environ.get('RLB', 'rdlane.q:35,sellane.q:60,bf_phase.act_d:25,ms_cnu.l:25,ms_cnu.wr:35,ms_cmem.rd:25,ms_colsel.q:25').split(',')))  # cost of a repeater in ps: buses that toggle a lot, or have slack, get fewer
 def pc(t):
     if ty(t[0]): B, mx = cap[I['masters'][I['items'][int(t[0][1:])]['master']]['unit']]; return min(12., B.get(t[1], mx.get(t[1].split('[')[0], 1.5)))
     return 2.34 if t[5].startswith('BUFx12f') else 1.0
@@ -15,7 +15,7 @@ A = []; sel = []
 for n, ck, T in N:
     d = T[0]; t = ty(d[0]); skip = ck or n == 'clk' or n.startswith(('clknet', 'sk')) or (only is not None and n not in only) or any(x[0] == '@P' for x in T[1:]); x = re.search(r'x(\d+)', d[5]); x = float(x[1]) if x else 1.
     R, cm = (2., 38.) if t else (.35, 150.) if d[5].startswith('BUFx12f') else (.05, 60.) if d[0] == '@P' else (2.2/max(x, 1), min(150., 30.*x)); ld = all((s[1].split('[')[0].startswith('ld') and ty(s[0])) or s[1] == 'CLK' for s in T[1:]) or d[0] == '@P' or d[5].startswith('ICG')
-    cr = t is not None and f"{t}.{d[1].split('[')[0]}" in CR; A.append((R, cm, 1e5 if skip else LAMN if ld else LAM, int(cr))); sel.append(not skip)
+    A.append((R, cm, 1e5 if skip else LAMN if ld else LB.get(f"{t}.{d[1].split('[')[0]}", LAM), G.isck(n, ck))); sel.append(not skip)
 with open(base+'.att', 'w') as f:
     for (n, ck, T), a in zip(N, A): f.write('%g %g %g %d ' % a+' '.join('%.2f' % pc(t) for t in T[1:])+'\n')
 R = G.route(W, N, I, base, uses=((.31, .21),) if only is None else ((.2, .15),), env=dict(GRATT=base+'.att', GRBUF=base+'.buf')); nb = nn = 0

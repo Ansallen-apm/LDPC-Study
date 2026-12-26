@@ -1,11 +1,12 @@
 """segroute.py: routes every signal and clock net of a finished database (each macro net segment, repeater, control and load net on its own, real pin positions) with gr.cpp
 and writes SPEF from the contracted routed trees (E15). RC per um as in E14: signal 10.7 ohm, 0.144 fF (times k), clock 12.2 ohm, 0.175 fF. Router settings: SET."""
 import os, re, json, subprocess, collections
-SET = dict(GRMG='1', GRPD='0.5', GRAB='1'); IT = 40; GC = 8.64; TR = {2: 1/.039, 3: 1/.036, 4: 1/.048, 5: 1/.048, 6: 1/.064, 7: 1/.064, 8: 1/.08, 9: 1/.08}; M = .25
+SET = dict(GRMG='1', GRPD='0.25', GRAB='1', GRCW='0.3'); IT = 40; GC = 8.64; TR = {2: 1/.039, 3: 1/.036, 4: 1/.048, 5: 1/.048, 6: 1/.064, 7: 1/.064, 8: 1/.08, 9: 1/.08}; M = .25
 DUMP = '''set f [open %s w]; set b [[[ord::get_db] getChip] getBlock]
 foreach n [$b getNets] { if {[$n getSigType] in {POWER GROUND}} continue; set o {}; foreach t [$n getBTerms] { lassign [$t getFirstPinLocation] ok x y; lappend o "@P [$t getName] [expr {[$t getIoType] eq {INPUT} ? 1 : 0}] $x $y PORT" }; foreach t [$n getITerms] { set i [$t getInst]; lassign [$t getAvgXY] ok x y; lappend o "[$i getName] [[$t getMTerm] getName] [expr {[$t isOutputSignal] ? 1 : 0}] $x $y [[$i getMaster] getName]" }; if {[llength $o] > 1} { puts $f "[expr {[$n getSigType] eq {CLOCK} ? {@C} : {}}][$n getName] [join $o " "]" } }
 close $f
 '''
+isck = lambda n, ck: int(ck or re.match(r'clk$|clknet|sk\d', n) is not None)
 def load(f):
     N = []
     for l in open(f):
@@ -14,7 +15,9 @@ def load(f):
     return N
 def route(W, N, I, base, uses=((.2, .15), (.31, .21)), env={}):
     """routes at each unit usage in parallel; returns the summaries; the trees of the first usage are in base.tree"""
-    ps = []
+    ps = []; own = 'GRATT' not in env; env = dict(env)
+    if own:  # clock nets have priority (short, direct routes)
+        env['GRATT'] = base+'.att'; open(base+'.att', 'w').write(''.join('1 1 1 %d%s\n' % (isck(n, ck), ' 0'*(len(T)-1)) for n, ck, T in N))
     for i, (u4, u5) in enumerate(uses):
         top = [(TR[6]+TR[8])*(1-M), (TR[7]+TR[9])*(1-M)]; ch = [top[0]+TR[2]*.5+TR[4]*(1-M), top[1]+TR[3]*.5+TR[5]*(1-M)]; mc = [top[0]+TR[4]*(1-M-u4), top[1]+TR[5]*(1-M-u5)]
         with open(f'{base}.gin{i}', 'w') as f:
@@ -23,6 +26,7 @@ def route(W, N, I, base, uses=((.2, .15), (.31, .21)), env={}):
         ps.append(subprocess.Popen([f'{W}/gr'], stdin=open(f'{base}.gin{i}'), stdout=subprocess.DEVNULL, stderr=open(f'{base}.gr{i}.log', 'w'), env=dict(os.environ, **SET, **env, **({'GRTREE': base+'.tree'} if i == 0 else {}))))
     R = {}
     for i, p in enumerate(ps): assert p.wait() == 0, base; r = re.search(r'RESULT (.*)', open(f'{base}.gr{i}.log').read())[1].split(); R['%g/%g' % (100*uses[i][0], 100*uses[i][1])] = dict(zip(r[::2], map(float, r[1::2]))); os.remove(f'{base}.gin{i}')
+    if own: os.remove(base+'.att')
     return R
 def trees(base): return [(lambda v: (int(v[0]), [(int(v[i]), int(v[i+1]), float(v[i+2])) for i in range(2, len(v), 3)]))(l.split()) for l in open(base+'.tree')]
 def spef(N, Tr, base, ks):
