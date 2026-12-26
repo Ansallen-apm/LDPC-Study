@@ -283,6 +283,7 @@ int main(int ac,char**av){ if(ac<2){fprintf(stderr,"usage: ldpcsim gen|info|sim 
   uint32_t cdf[2][16];for(int x=0;x<2;x++){double u=0;for(int i=0;i<ch.q;i++){u+=ch.P[x][i];cdf[x][i]=(uint32_t)min(4294967295.0,u*4294967296.0);}cdf[x][ch.q-1]=0xFFFFFFFFu;}
   if(cmd=="tune12"){tune12(c,g,prog,t12,pc,lat,seed);return 0;}
   if(cmd=="multi"){multi(c,g,ch,big,cdf,t12,pc,lat,maxf,seed);return 0;}
+  if(cmd=="sweep1"){sweep1(c,g,prog,t12,pc,lat,seed);return 0;}
   if(cmd=="tune"){tuneMain(c,g,prog,ta,pc,lat,cdf[0],ch.q,seed,nth);return 0;}
   Cfg g2=g;g2.dec="nms";g2.iters=20;g2.qm=8;/*E9a: fallback is u8*/g2.qp=6;g2.num=12;g2.off=0;g2.flood=g2.single=g2.scms=0;g2.thr={1,3,4,5,6,7,11};g2.rec={0,1,2,3,3,4,5,8};for(int i=0;i<ch.q;i++){int v=lround(ch.llr[i]*7/big);if(!v)v=ch.llr[i]>=0?1:-1;g2.llr[i]=max(-7,min(7,v));}
   vector<atomic<long>> J(pair?(g.iters+2)*22:0);for(auto&h:J)h=0;

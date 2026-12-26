@@ -1,0 +1,10 @@
+{"mode":"verify","code":"P20","chan":"qlc_b0_t10_r3_0.0180.dmc","rber":0.018,"spec":"u8","frames":300,"mismatch":0,"ferr":0}
+{"mode":"verify","code":"P20","chan":"qlc_b3_ret0.30_stale.dmc","rber":0.017085,"spec":"u8","frames":300,"mismatch":0,"ferr":0}
+{"mode":"verify","code":"P20","chan":"qlc_b0_ret0.30_stale.dmc","rber":0.0108581,"spec":"u8","frames":300,"mismatch":0,"ferr":0}
+{"mode":"verify","code":"P20","chan":"bsc","rber":0.00800001,"spec":"u8","frames":300,"mismatch":0,"ferr":0}
+{"mode":"verify","code":"C4-orth","chan":"qlc_b0_t10_r3_0.0155.dmc","rber":0.0155,"spec":"u8","frames":1000,"mismatch":0,"ferr":28}
+{"mode":"verify","code":"C4-orth","chan":"bsc","rber":0.00799997,"spec":"u8","frames":1000,"mismatch":0,"ferr":28}
+{"mode":"verify","code":"P20","chan":"qlc_b0_t10_r3_0.019847.dmc","rber":0.019847,"spec":"u8","frames":2000,"mismatch":0,"ferr":131}
+{"mode":"frozen ldpcsim","code":"P20","chan":"qlc_b0_t10_r3_0.019847.dmc","r":{"tag":"","rber":0.019847,"frames":8000,"ferr":512,"fer":0.064,"ber":0.0005691,"undetected":0,"avgit":10.463,"it999":20,"mi":0.905297,"rate":0.86669,"na_fer":1.454e-40,"llr":[7,2,-2,-7]}}
+{"mode":"verify","code":"P20","chan":"qlc_b3_g_r3_0.022457.dmc","rber":0.022457,"spec":"u8","frames":2000,"mismatch":0,"ferr":107}
+{"mode":"frozen ldpcsim","code":"P20","chan":"qlc_b3_g_r3_0.022457.dmc","r":{"tag":"","rber":0.022457,"frames":8000,"ferr":555,"fer":0.06938,"ber":0.0006953,"undetected":0,"avgit":10.924,"it999":20,"mi":0.904476,"rate":0.86669,"na_fer":4.303e-46,"llr":[7,2,-2,-7]}}

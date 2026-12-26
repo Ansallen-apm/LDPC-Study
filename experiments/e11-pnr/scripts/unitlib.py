@@ -27,7 +27,7 @@ dump I $din
 """
 for b in late: scr += f'set_output_delay 0 -clock c [all_outputs]\nset_input_delay 0 -clock c $din\nset_input_delay 600 -clock c [get_ports {b}*]\ndump L_{b} [all_outputs]\nset_input_delay 0 -clock c $din\n'
 ports = [f'{p[0]}[{i}]' if p[1] > 1 else p[0] for p in u['inp']+u['out'] for i in range(p[1])]
-scr += f'foreach p {{clk {" ".join("{"+p+"}" for p in ports)}}} {{ report_net $p }}\nputs "=== K"\nreport_clock_skew\nreport_checks -path_delay max -from [all_registers -clock_pins] -to [all_registers -data_pins] -format end\nputs DONE\nexit\n'
+scr += f'foreach p {{clk {" ".join("{"+p+"}" for p in ports)}}} {{ catch {{report_net $p}} }}\nputs "=== K"\nreport_clock_skew\nreport_checks -path_delay max -from [all_registers -clock_pins] -to [all_registers -data_pins] -format end\nputs DONE\nexit\n'
 open(f'{d}/bnd.tcl', 'w').write(scr); subprocess.run([f'{W}/or.sh', f'{d}/bnd.tcl', f'{d}/bnd.log']); t = open(f'{d}/bnd.log').read(); assert '\nDONE' in t, t[-800:]
 f = lambda x: None if abs(float(x)) > 1e20 or 'INF' in x.upper() else float(x)
 R = dict(out={}, inp={}, late={b: {} for b in late}, cap={})

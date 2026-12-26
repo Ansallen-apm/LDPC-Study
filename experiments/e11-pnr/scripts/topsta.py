@@ -2,9 +2,9 @@
 """topsta.py WORK CONFIG TAG [--len 130] [--cts]: top level with real repeaters. Writes a Liberty model of every macro from the boundary timing of the routed
 units (bnd.json), places control cells, runs CTS on the macro clock pins and control flops, inserts repeaters (repair_design), repairs timing, and reports
 setup/hold at 1 GHz with placement-based (Steiner) parasitics of the platform's layer RC. Results: WORK/top/CONFIG/TAG/sta.log, sta.json."""
-import argparse, json, os, re, sys, subprocess, time
+import argparse, json, os, re, sys, subprocess, time, collections
 from units import *
-a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('cfg'); a.add_argument('tag'); a.add_argument('--len', type=float, default=130); a.add_argument('--thr', default='1'); a = a.parse_args()
+a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('cfg'); a.add_argument('tag'); a.add_argument('--len', type=float, default=130); a.add_argument('--thr', default='1'); a.add_argument('--query', action='store_true', help='only re-read sta.odb and report the groups'); a = a.parse_args()
 W = os.path.abspath(a.work); S = os.path.dirname(W); PL = f'{S}/git/orfs/flow/platforms/asap7'; d = f'{W}/top/{a.cfg}/{a.tag}'; I = json.load(open(f'{d}/info.json'))
 tt = open(f'{W}/lib/asap7/sta.lib').read(); cb = tt[tt.index('cell (BUFx2_ASAP7_75t_R)'):]; cb = cb[:cb.index('\n\tcell (', 10) if '\n\tcell (' in cb[10:] else 60000]
 def table(name):
@@ -37,6 +37,13 @@ for mm in re.finditer(r'MACRO (\S+)\n(.*?)END \1\n', lef, re.S):
         if isb: cells += '  }\n'
     cells += ' }\n'
 h += ''.join(f' type (b{n}) {{ base_type : array; data_type : bit; bit_width : {n}; bit_from : {n-1}; bit_to : 0; downto : true; }}\n' for n in sorted(types)); open(f'{d}/macros.lib', 'w').write(h+cells+'}\n')
+grp = collections.defaultdict(set)
+for i, x in enumerate(I['items']):
+    for b in {p.split('[')[0] for p in re.findall(r' PIN (\S+)\n  DIRECTION INPUT', re.search(rf"MACRO {re.escape(x['master'])}\n(.*?)END {re.escape(x['master'])}\n", lef, re.S)[1])}-{'clk'}: grp[x['type']+'.'+b].add(i)
+Q = 'proc grp {n l p} { set e {}; foreach i $l { foreach x [get_pins -quiet "m$i/$p"] { lappend e $x }; foreach x [get_pins -quiet "m$i/$p\\[*\\]"] { lappend e $x } }; if {[llength $e] == 0} { return }; set q [find_timing_paths -path_delay max -to $e]; foreach w $q { puts "GRP $n [get_property $w slack] [get_property [get_property $w startpoint] full_name]" } }\n'
+Q += ''.join('grp %s {%s} %s\n' % (k, ' '.join(map(str, sorted(v))), k.split('.')[1]) for k, v in grp.items())
+Q += 'set e {}; foreach x [all_registers -data_pins] { if {![string match "m*" [get_property $x full_name]]} {lappend e $x} }; if {[llength $e]} { foreach w [find_timing_paths -path_delay max -to $e] { puts "GRP control.D [get_property $w slack] [get_property [get_property $w startpoint] full_name]" } }\n'
+Q += 'set t 0; set nb 0; foreach n [get_nets *] { set nm [get_property $n full_name]; if {$nm eq "clk" || [string match "clknet*" $nm]} { incr nb; with_output_to_variable s "report_net -digits 4 $nm"; if {[regexp {Total capacitance: ([0-9.]+)} $s a b]} { set t [expr $t+$b] } } }; puts "TREE_fF $t nets $nb"\n'
 open(f'{d}/sta.tcl', 'w').write(f"""read_lef {PL}/lef/asap7_tech_1x_201209.lef
 read_lef {PL}/lef/asap7sc7p5t_28_R_1x_220121a.lef
 read_lef {d}/macros.lef
@@ -93,7 +100,9 @@ report_checks -path_delay max -group_count 400 -format end
 report_checks -path_delay max -fields {{net cap slew}} -format full_clock_expanded
 report_checks -path_delay min -format full_clock_expanded
 write_db {d}/sta.odb
-puts DONE
+puts {{=== groups}}
+{Q}puts DONE
 exit
 """)
+if a.query: open(f'{d}/q.tcl', 'w').write(f"read_liberty {W}/lib/asap7/sta.lib\nread_liberty {d}/macros.lib\nread_db {d}/sta.odb\ncreate_clock -name c -period 1000 [get_ports clk]\nset_propagated_clock [all_clocks]\nset_false_path -from [get_ports {{lut* thr* kick* kper* max_it* rst* dump* et_en* max_slots*}}]\nsource {PL}/setRC.tcl\nset_wire_rc -signal -resistance 1.07e-2 -capacitance 1.44E-01\nset_wire_rc -clock -resistance 1.22e-2 -capacitance 1.75E-01\nestimate_parasitics -placement\nreport_worst_slack -max\n{Q}exit\n"); subprocess.run([f'{W}/or.sh', f'{d}/q.tcl', f'{d}/q.log'], env=dict(os.environ, THR='1')); open(f'{d}/sta.log', 'a').write(open(f'{d}/q.log').read()); sys.exit()
 t = time.time(); r = subprocess.run([f'{W}/or.sh', f'{d}/sta.tcl', f'{d}/sta.log'], env=dict(os.environ, THR=a.thr)); L = open(f'{d}/sta.log').read(); print(a.cfg, a.tag, 'exit', r.returncode, f'{time.time()-t:.0f} s'); [print(l) for l in re.findall(r'(?m)^(?:===.*|worst slack.*|tns.*|Design area.*|.*Inserted.*|\[ERROR.*|Error.*)$', L)]

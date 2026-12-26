@@ -123,6 +123,7 @@ if a.stop == 'place': sys.exit(0)
 go('route', f"""{HEAD}read_db {d}/place.odb
 {CONS}
 set_propagated_clock [all_clocks]
+foreach n {{zero_ one_}} {{ set x [[[[ord::get_db] getChip] getBlock] findNet $n]; if {{$x ne "NULL" && [llength [$x getITerms]] == 0}} {{odb::dbNet_destroy $x}} }}
 set_global_routing_layer_adjustment M2-{a.top} 0.2
 {'set_global_routing_layer_adjustment M6 0.95' if a.top == 'M5' else ''}
 set_routing_layers -signal M2-M6 -clock M2-M6

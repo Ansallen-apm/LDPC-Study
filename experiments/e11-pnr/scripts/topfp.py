@@ -5,7 +5,7 @@ destinations) get a width scaled with the cell area of the extra selector inputs
 Writes WORK/top/CONFIG/TAG/: macros.lef (M1-M5 blocked, pins on M6), net.v, place.tcl, info.json (macro list, buses, HPWL)."""
 import argparse, json, re, os, sys, subprocess, collections, math, numpy as np
 from units import *
-a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('cfg'); a.add_argument('--gx', type=float, default=2.16); a.add_argument('--gy', type=float, default=4.32); a.add_argument('--mv', type=int, default=30); a.add_argument('--seed', type=int, default=1); a.add_argument('--ar', type=float, default=1); a.add_argument('--tag', default=''); a.add_argument('--fill', type=float, default=.985); a.add_argument('--syn', default=''); a = a.parse_args()
+a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('cfg'); a.add_argument('--gx', type=float, default=2.16); a.add_argument('--gy', type=float, default=4.32); a.add_argument('--mv', type=int, default=30); a.add_argument('--seed', type=int, default=1); a.add_argument('--ar', type=float, default=1); a.add_argument('--tag', default=''); a.add_argument('--fill', type=float, default=.985); a.add_argument('--syn', default=''); a.add_argument('--wt', default='', help='placement weight per bus type, e.g. bf_slice.flip:3'); a.add_argument('--star', default='', help='bus type driven by one buffer per die quadrant, e.g. bf_phase.act'); a = a.parse_args()
 W = os.path.abspath(a.work); cfg = a.cfg; C = CFG[cfg]; H = 36.72; tag = a.tag or f'g{a.gx:g}_{a.gy:g}'; T = f'{W}/top/{cfg}'; d = f'{T}/{tag}'; os.makedirs(d, exist_ok=True)
 m = json.load(open(f'{T}{a.syn}/top.json'))['modules']['top']; J = json.load(open(f'{W}/gen/{tab(C)}.json')); I2 = lambda s: int(s, 2) if isinstance(s, str) else s
 # ---- unit library: (module, key) -> hardened unit, its key, um2 of cells per extra source
@@ -41,12 +41,12 @@ for i, (n, c) in enumerate(mac):
         for j, b in enumerate(bits):
             if isinstance(b, int): bit[b].append((i, port, j, len(bits)))
             if isinstance(b, int) and c['port_directions'][port] == 'output': drv[b] = (i, port)
-bus = collections.Counter(); pn = []; pnb = []
+WT = {q.split(':')[0]: float(q.split(':')[1]) for q in a.wt.split(',') if q}; bus = collections.Counter(); pn = []; pnb = []
 for b, l in bit.items():
     if b not in drv: continue
     di = drv[b]; s = tuple(sorted({x[0] for x in l}))
     if len(s) < 2: continue
-    bus[s] += 1; pn.append(l); pnb.append((b, M[di[0]]['type']+'.'+di[1]))
+    bus[s] += WT.get(M[di[0]]['type']+'.'+di[1], 1); pn.append(l); pnb.append((b, M[di[0]]['type']+'.'+di[1]))
 wid = [x['w'] for x in M]; dbl = [x['dbl'] for x in M]; gx, gy = a.gx, a.gy; cell = sum(x['cell'] for x in M); mblk = sum(x['w']*x['h'] for x in M)
 rowlen = sum(w+gx for w, q in zip(wid, dbl) if not q)+2*sum(max([w for w, q in zip(wid, dbl) if q] or [0])+gx for q in dbl if q); pitch = H+gy; best = None
 for R in range(2 if any(dbl) else 1, 80):
@@ -89,8 +89,13 @@ with open(f'{d}/net.v', 'w') as f:
     f.write('module top('+', '.join(ports)+');\n'+''.join(f"{v['direction']} {'['+str(len(v['bits'])-1)+':0] ' if len(v['bits']) > 1 else ''}{p};\n" for p, v in ports.items())); nets = {b for n, c in m['cells'].items() for k, bs in c['connections'].items() if k not in 'ym' or len(bs) < 100 for b in bs if isinstance(b, int)} | {b for b in pb if isinstance(b, int)}
     f.write(''.join(f'wire n{b};\n' for b in nets)+'wire tie0, tie1;\nTIELOx1_ASAP7_75t_R tl(.L(tie0)); TIEHIx1_ASAP7_75t_R th(.H(tie1));\n')
     inst = {}
+    star = {b for b, t in pnb if t == a.star}; quad = lambda i: int(X[i]+M[i]['w']/2 > DW/2)+2*int(Y[i]+M[i]['h']/2 > DH/2)  # one buffer per quadrant: no logic change
+    for b in star: f.write(''.join(f'wire n{b}_q{k}; BUFx12f_ASAP7_75t_R sb{b}_{k} (.A(n{b}), .Y(n{b}_q{k}));\n' for k in range(4)))
+    net0 = net
     for i, (n, c) in enumerate(mac):
+        net = (lambda b, i=i: f'n{b}_q{quad(i)}' if b in star and drv[b][0] != i else net0(b))
         inst[n] = f"m{i}"; f.write(f"{M[i]['name']} m{i} ("+', '.join(f".{p}({{{', '.join(net(b) for b in reversed(bs))}}})" if len(bs) > 1 else f'.{p}({net(bs[0])})' for p, bs in c['connections'].items() if not (p in ('y', 'm') and len(bs) > 100))+');\n')
+    net = net0
     for i, (n, c) in enumerate(std): f.write(f"{c['type']} c{i} ("+', '.join(f'.{p}({net(bs[0])})' for p, bs in c['connections'].items() if bs)+');\n')
     for b, l in pb.items():
         for p, i, dr in l:

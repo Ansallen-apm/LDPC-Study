@@ -144,7 +144,7 @@ def power(u, n, d, jobs):
         rc = (2.65684e-2, .16579) if A7 else (3.57e-3, .104)  # kohm/um, fF/um (nangate45: metal3 approximation)
         T.append(f'set_wire_rc -signal -resistance {rc[0]} -capacitance {rc[1]*a.wire}\n')
     T.append(f'read_spef {d}/unit.spef\n' if os.path.exists(f'{d}/unit.spef') else 'estimate_parasitics -placement\n')  # E11: extracted parasitics of the routed unit
-    T.append(f"file delete {d}/{n}{a.tag}_ports.txt\nforeach p {{{' '.join('{'+p+'}' for p in ports)}}} {{ report_net $p >> {d}/{n}{a.tag}_ports.txt }}\n")
+    T.append(f"file delete {d}/{n}{a.tag}_ports.txt\nforeach p {{{' '.join('{'+p+'}' for p in ports)}}} {{ catch {{report_net $p >> {d}/{n}{a.tag}_ports.txt}} }}\n")
     pins = [(i, p) for i, (c, m) in I.items() for p in m if p in OUTP]
     for k, (r, ph, f, cyc) in enumerate(jobs):
         act = {}

@@ -28,3 +28,8 @@ hold +41 ps，IO 延遲是假設值）。尚未看過：任何其他單元的 ro
 單一 corner（TT）；頂層只做 global routing（沒有 detailed routing）；IR drop、天線效應、signal EM、SRAM、I/O 不在範圍。
 
 ## 變更紀錄
+- 01:50：加入第二種頂層阻擋模型 `open`（macro 上方的 M4／M5 扣掉單元自己用掉的 track 與 25% 餘量後可給頂層用），與登記的 `strict`（M1–M5 全擋）並列。
+  理由：第一批 routed 單元只用掉 7–31% 的 M4、3–21% 的 M5，全擋過度悲觀。此時已看過 bp8 的初步頂層結果（strict 在 0.23–0.31 mm² 仍有 >8% overflow，open 在 0.27 mm² 為 0.08%）。判準不變，兩者都報告。
+- 01:50：面積掃描改用自寫的 2-D negotiated-congestion router（`gr.cpp`），因為 OpenROAD 的 GR 在擁塞的 bp8 上跑 25 分鐘仍未結束；挑選點再用 OpenROAD GR 複核。
+- 01:50：單元 routing 順序改為能量占比大的優先；`bf_phase`（CL2 能量的 0.6%）與 p4 的 lane（33k cells）排最後，做不完就用 placement 估計並標明。
+- 01:50：預先決定第一個「便宜的修正」：min-sum 的 column 選擇邏輯由 lane 移到 column（`p4f4r`，CSEL=1，不增加 cycle）。理由是 p4f4 的 floorplan 初步 HPWL 為 56 m，大多是 column→lane。
