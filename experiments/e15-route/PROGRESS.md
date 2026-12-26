@@ -22,3 +22,4 @@ scratch：`/tmp/claude-0/s/274633766428/scratchpad/e15`（`. env.sh` 後執行�
 - 17:58 p4f4d 第 3 次最終（`sta_i3`）：1126 ps（888 MHz），hold −20.5（最後幾輪補 slew 時又壞掉），slew 99、cap 1，overflow 0.062/0.415%。第 4 次（最後一次，改變先前「不跑」的決定，因為只需約 10 分鐘）：不重新擺放，從 `sta_i3.odb` 用繞線後寄生做一次 slew → 控制 setup → hold 修復，hold 放最後（log/i4ms.tcl）。
 - 18:23 p4f4d **第 4 次最終（`sta_i4`，定案）**：1122 ps（891 MHz），hold +9.4，slew 92（最差 597 ps）、cap 3，overflow 0.062/0.417%，合法；×1.1：828 MHz、hold +15.5、slew 262、cap 6。未關閉，4 次用完。
 - 18:23 閘級：幀數見 verify_placed.jsonl，全部 0 不符；bp8d 負控制失敗如預期。能量、系統表完成（results/）。剩：p4f4d 負控制、REPORT。
+- 18:25 p4f4d 負控制失敗如預期；REPORT 完成；暫存已清。E15 結束。
