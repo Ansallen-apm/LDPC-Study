@@ -1,6 +1,6 @@
 # LDPC 解碼硬體研究：總覽
 
-日期：2026-12-26｜狀態：E1–E10、E12 完成，E11（佈局繞線）進行中，FPGA 測試系統等實體板子；`u8` 的 floor 驗證到約 1e-8；已有單元級 RTL，尚未做佈局繞線｜細節見 `experiments/`、`papers/`、`research/`
+日期：2026-12-26｜狀態：E1–E12 完成，FPGA 測試系統等實體板子；`u8` 的 floor 驗證到約 1e-8；單元已繞線，頂層只有 global routing｜細節見 `experiments/`、`papers/`、`research/`
 
 ## 1. 目前的答案
 
@@ -11,13 +11,20 @@
 3. **`u8` 尚未證明達標。** BSC 0.55% 直接模擬零失敗：C4 0/2.98e8（FER 95% 上限 1.005e-8），C4-orth 0/1.53e8（1.96e-8），見 `results/u8_floor_recheck.csv`。1e-8 判準嚴格說仍未通過（C4 差約 0.5% frames）；3.3e-11 要靠 FPGA；測試系統已備妥（[E10](experiments/e10-fpga-floor/REPORT.md)），VU9P 級的板子跑 P20 主判定點估計約 22 小時（150 MHz 為假設，未做 P&R）。
 4. **能耗上 CL2 第一級值得採用。** E9b 把同樣的省電做法也用在 min-sum 後，對最省電的 min-sum（C4-orth、每層 4 cycles）每 frame 估計省 85–89%（A/B 0.135／0.110／0.147，RBER 0.2／0.4／0.6%）；不利假設全部疊加仍省 66–73%。先前的 91–94% 偏向 CL2，已被取代。
 5. **正交分層的 C4-orth 沒有可測的 waterfall 損失**，但吞吐量優勢比預期小，舊解碼器的 floor 也較高。
-6. **選型：省電與吞吐量都用 P20（碼率 0.867）**，見 [E9c](experiments/e9c-selection/REPORT.md)。比 C4 多 2.7% cells，可容忍 RBER 高約 32%（硬讀取）與 27%（3 次讀取）。省電：1 顆 min-sum＋1 顆 CL2，0.46 mm²、0.4% 時 40 GB/s、0.37 pJ/bit [模型]。吞吐量：1＋6 顆，1.34 mm²、241 GB/s [模型]。spare 放不下就用 C4-orth。
+6. **選型：省電與吞吐量都用 P20（碼率 0.867）**，見 [E9c](experiments/e9c-selection/REPORT.md)。比 C4 多 2.7% cells，可容忍 RBER 高約 32%（硬讀取）與 27%（3 次讀取）。省電：1 顆 min-sum＋1 顆 CL2，0.46 mm²、0.4% 時 40 GB/s、0.37 pJ/bit [模型]。吞吐量：1＋6 顆，1.34 mm²、241 GB/s [模型]。spare 放不下就用 C4-orth。**面積、時脈與吞吐量設定已被第 10 點取代。**
 7. **軟讀取規格應以可用資訊量（MI）為主。** 各頁的 RBER 門檻為 1.45–1.51%，MI 門檻都在 0.927–0.928。
 8. **P20 在 QLC 的好處與 TLC 相同**：可容忍 RBER 比 C4-orth 高 32%（硬讀取）與 26–28%（3 次讀取），見 [E12](experiments/e12-p20-cl2-qlc/REPORT.md)。
    QLC 的主要問題是讀壓沒有跟上保存偏移，只修 LLR 幾乎沒有幫助，要重新校正讀壓。
    硬讀取可用到約 0.95%，3 次讀取到約 1.8–2.0%；文獻中 232 層 QLC 的原始資料在 200 P/E 以上為 0.9–5%，有一部分會解不開（同一來源換 data pattern 後多半低得多，讀壓策略未載）。
 9. **P20 專用的 CL2 查表只改善高 RBER。** 0.8% 的 CL2 失敗率 15.5%→2.3%，省電設定由 12.0→14.4 GB/s、2.52→1.23 pJ/bit [模型]；0.6% 以下沒有好處（0.6% 迭代多約 0.1–0.2%）。
    迭代次數的判準未過，所以不算全部通過；整合者仍建議採用，因為只換表的內容、代價很小。
+10. **佈局繞線後（[E11](experiments/e11-pnr/REPORT.md)）：省電架構成立，吞吐量設定要換，1 GHz 還沒達成。**
+    - 每層 1 cycle 的 `p4` 繞不下：1.19 mm² 至少 43% 溢出，與 router 無關。吞吐量改用修正後的 `p4f4`＋6×`bp8`。
+    - CL2 約 845 MHz；min-sum 648 MHz（含提早停止），只看資料路徑 982 MHz。皆為頂層 global routing 的估計。
+    - 省電（1＋1 顆）：0.94–0.98 mm²，0.2／0.4／0.6% 為 45／34／23 GB/s、0.28／0.34／0.49 pJ/bit。吞吐量（1＋6 顆）：2.3–2.5 mm²、272／204／137 GB/s [模型]。
+    - 0.8% 時，吞吐量設定用舊 CL2 表只有 36–50 GB/s，換 E12 新表為 72 GB/s、1.15 pJ/bit [模型]，所以新表對這個設定很重要。
+    - 能耗比仍成立：A/B 為 0.11／0.09／0.09。
+    - 前提：min-sum 載入匯流排每個變數只繞 1 bit（限硬讀取，RTL 未改）；macro 上方的 M4／M5 可用。`bp8` 的 0.272 mm² 很勉強，建議以 0.313 mm² 計。
 
 **前提假設（未經你確認）**：4KB、碼率約 0.89、dv=4、TLC/QLC、ASIC。通道皆為合成；只有尾端形狀參考一顆低磨耗 QLC 的實測資料。
 
@@ -35,6 +42,7 @@
 | [E9a 碼率 DSE](experiments/e9a-dse-code/REPORT.md) | P20 是最好的折衷；0.90 以上沒有合格的碼。舊解碼器的 floor 與 (5,8) 數成正比。`u8` 各碼率沒看到 floor，但上限只有 1e-7 級，**不能說低碼率的 floor 較低** | 凍結模擬器、新 seed：P20 1.036% FER 0.0088、C4 0.783% FER 0.0098（各 6 千 frames）；重算 P20／P22 的 (5,8) 為 483／124、無 6-cycle；外插另寫程式重算相符。floor 長跑未重做 |
 | [E9b 硬體 DSE](experiments/e9b-dse-hw/REPORT.md) | min-sum 每次迭代 95→76→54 nJ；每層 4 cycles 省面積 40–44%。D=3 未達 1 GHz；8-column CL2 未通過「效能不變」（損失 1.2% RBER）。建議設定用 P20 碼 | 重新編譯 `p4`、`p4f4`、`o4f4`、`bp8`，新 seed 共 420 frames（36 個失敗）零不一致，min-sum 失敗數與凍結模擬器相同（`results/e9_recheck.csv`）；抽核系統表算式。**合成與功耗未獨立重做** |
 | [E10 FPGA floor 量測](experiments/e10-fpga-floor/REPORT.md) | 測試系統 RTL 與軟體模型 0 mismatch；每個 F=4 core 約 247k LUT（不合併時 293k）。VU9P 放 3 個 core，四個測試點約 2.5 天 [估]。**沒有上板，沒有新的 floor 數據** | 另寫 Python 產生器與解碼器，新 seed 比對 RTL 800 frames（177 個失敗）零不一致；FER 與凍結模擬器合併 50 萬 frames 相符；487 個失敗全部重播成功；時間與判定門檻重算相符。亂數統計曾有兩項異常，追查後新 seed 通過（`results/e10_recheck.csv`）。**合成未獨立重做** |
+| [E11 佈局繞線](experiments/e11-pnr/REPORT.md) | 1 GHz 未過；`p4` 與原切法 `p4f4` 不可繞；修正後 `p4f4q` 0.663 mm²、58.1 nJ/次；`bp8` 0.272 mm²、1.59 nJ/次 | 另寫 router 與切線下界：負面結論成立，`p4f4q` 達 0 溢出；`bp8` 0.272 mm² 在較嚴條件下不可繞，0.313 mm² 可以。RTL 新 seed 42 frames 零不一致，gate-level 與負控制各一（`results/e11_recheck.csv`）。**時序、功耗、floorplan 未重做** |
 | [E12 P20 的 CL2 表與 QLC](experiments/e12-p20-cl2-qlc/REPORT.md) | 新表 0.7% 以上全面較好，0.2–0.6% 沒有改善（判準 A1 未過）。QLC 增益與 TLC 一致。另發現 E1 調參程式的亂數種法有錯：影響以前怎麼挑表，不影響評估數字 | 另寫 CL2、`u8` 與 QLC 通道程式，新 seed：CL2 六點、`u8` 七點都相符，負控制有效（`results/e12_recheck.csv`）。**系統模型與 1e-4 的點未重做** |
 | [E5 碼搜尋](experiments/e5-code-search/REPORT.md) | **10 倍目標未達成**：最好的同規格碼只把舊解碼器的 floor 降到約 0.66 倍 [IS]；改用 `u8` 後新碼沒有已證明的價值。維持 C4／C4-orth | 另寫程式重算五個碼的 (5,8) 總數，完全相同（`results/count58.py`）；floor 與 waterfall 未重跑 |
 
@@ -48,13 +56,13 @@
 
 | 目標 | 選擇 | 依據與條件 |
 |---|---|---|
-| 省電，RBER ≤0.6% | A：CL2＋`u8` min-sum | A/B 每 frame 能耗 0.110–0.147；不利假設全疊加 0.27–0.34（E9b） |
-| 吞吐量 | A：1 顆 min-sum 供多顆 CL2 共用（E9b：P20、1＋6 顆，0.4% 模型值 241 GB/s、1.34 mm²） | 同面積下比單用 min-sum 高約 2.6 倍（180 對 69 GB/s/mm²）[模型]；未計控制、緩衝與 I/O 頻寬。RBER 0.8% 時優勢消失 |
+| 省電，RBER ≤0.6% | A：CL2＋`u8` min-sum | A/B 每 frame 能耗 0.110–0.147；不利假設全疊加 0.27–0.34（E9b）；繞線後對同一 min-sum 為 0.09–0.11（E11） |
+| 吞吐量 | A：1 顆 min-sum 供多顆 CL2 共用（E11：P20、`p4f4q`＋6×`bp8`，0.4% 模型值 204 GB/s、2.3–2.5 mm²） | 同面積下約為單用 `p4f4q` 的 4–6 倍（89 對 14–21 GB/s/mm²）[模型]；未計緩衝與 I/O 頻寬。0.8% 時須用 E12 新表 |
 | RBER ≥0.7% 的頁 | 碼率 0.89 直接進 min-sum；P20 仍先走 CL2 | P20 在 0.8% 的 CL2 失敗率為 15.5%（舊表）、2.3%（E12 新表）[測]；約 0.95% 以上略過 CL2 |
 
 參考 RTL：min-sum 用 E7 `ms_u8h`，CL2 用 E8 `bf_d`（encoder 與 min-sum 要用重新標號的 `experiments/e8-cl2-init/codes/C4z.txt`，碼本身相同）。
 
-沒有做佈局繞線，導線是模型。
+E11 的單元已做 detailed routing，頂層只做 global routing；上表 E9b 的數字仍以導線模型計算。
 
 ### 已被推翻或修正的說法
 
@@ -69,6 +77,7 @@
 | 3 次讀取可容忍 RBER 約 1.63% | 只適用於高斯通道；接近實測的尾端（t，ν=10）約 1.45–1.5% |
 | BF 收斂太慢，A 優勢大減（§3） | 只適用於 PGDBF；CL2 在 0.4% 平均 4.6 次 |
 | 有害的 (5,8) 為 1,830（C4）與 2,154（C4-orth）個 orbit（E3） | 那只是無雜訊時會卡住的子集；全部 4,727 與 6,063 個都有害，總數決定舊解碼器的 floor |
+| 吞吐量設定用 `p4`＋6×`bp8`、1.34 mm²；單元達 1 GHz（E9b、E9c） | `p4` 繞不下；floorplan 面積約為標準元件的 2 倍；長導線使時脈降到 648–856 MHz（E11） |
 | C4-orth 尚不存在 | 已完成，見 `sim/codes/C4-orth.txt` |
 | Momentum 無增益 | 未定論；文獻的 dv=4 設定我們沒測過 |
 

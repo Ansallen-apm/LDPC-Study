@@ -1,0 +1,18 @@
+check,item,e11_value,recheck_value,note
+cut-line lower bound,p4 1.19 mm2 (open),49% overflow,at least 43.0%; worst cut 2.74x tracks,router-independent; for this floorplan
+cut-line lower bound,p4r 1.19 mm2 (open),49% overflow,at least 44.1%; worst cut 2.78x,
+cut-line lower bound,p4f4 0.725 mm2 (open),31%,at least 22.2%; 2.03x,
+cut-line lower bound,p4f4 1.313 mm2 (open),9.0%,at least 1.7%; 1.25x,
+cut-line lower bound,p4f4 1.837 mm2 (open),2.4%,at least 0.3%; 1.11x,
+cut-line lower bound,p4f4r 0.660 mm2 with 6-bit load (open),18%,at least 0.1%; 1.05x,
+own router,p4f4q 0.663 mm2 open,0.003%,0 (16 iterations),
+own router,p4f4q 0.663 mm2 open with worst unit track use (31/21%),,0 (22 iterations),
+own router,bp8 0.272 mm2 open,0.084%,0.060% (25 iterations),marginal
+own router,bp8 0.272 mm2 open with worst unit track use (31/21%),,0.34%,NOT routable
+own router,bp8 0.313 mm2 open,0.0008%,0 (20 iterations),safer choice; 846 MHz
+own router,bp8 0.473 mm2 strict (no control nets),0.004%,0.0014%,
+RTL,p4f4q seed 990011 RBER 0.4/1.12/1.2%,0 mismatch,42 frames (9 failures) 0 mismatch,
+gate simulation,p4f4q ms_lane4 routed netlist,0 mismatch,0 of 840 cycles; negative control 206,
+DRC reports,14 routed units of p4f4q and bp8,0,0,reports read; not re-run
+system model,p4f4+6xbp8 at 0.8% old CL2 table,37 / 50 GB/s,36 / 49 GB/s,different random sample
+system model,p4f4+6xbp8 at 0.8% with E12 table,,72 GB/s and 1.15 pJ/bit,new combination of E11 and E12
