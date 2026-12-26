@@ -9,3 +9,4 @@ scratch：`/tmp/claude-0/s/274633766428/scratchpad/e15`（`. env.sh` 後執行�
 - 14:12 bp8d 第 1 次最終：T_min 1281 ps（780 MHz），hold −12.7，slew/cap 0，overflow 0.003/0.096%。原因：af、bf_synd.q 的線繞遠（路徑 1.36–1.5 mm，直線只有 0.6 mm）。
 - 14:29 p4f4d 第 1 次最終：1352 ps（740 MHz），hold −37，slew 210，overflow 0.61/1.46%（不可繞）。原因：hold 邊際 35 ps 用估計線長插了 8214 顆緩衝，全擠在中央控制區；ld_d 繞 3 mm。
 - 14:50 繞線器改：關鍵網走最短路徑樹（GRPDC=1）、每類匯流排給路徑長上限（超過者優先）、af 直達。bp8d 試跑 bf_synd.q p99 1155→895 µm、af 1356→765 µm，overflow 31/21 0.075%。只影響 repeater 插入時的繞線；檢查用的繞線設定不變。
+- 14:55 bp8d 第 2 次：腳本錯誤（rins.py 沒有輸出任何 repeater），已出現中間時序但沒有最終結果，中止。因為有時序數字出現，保守地**計為一次**（bp8d 剩 2 次）。之後每次都先做 --stage place 試跑。

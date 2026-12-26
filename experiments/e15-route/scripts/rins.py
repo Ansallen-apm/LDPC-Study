@@ -20,7 +20,7 @@ A = []; sel = []
 for n, ck, T in N:
     d = T[0]; t = ty(d[0]); skip = ck or n == 'clk' or n.startswith(('clknet', 'sk')) or (only is not None and n not in only) or any(x[0] == '@P' for x in T[1:]); x = re.search(r'x(\d+)', d[5]); x = float(x[1]) if x else 1.
     R, cm = (2., 38.) if t else (.35, 150.) if d[5].startswith('BUFx12f') else (.05, 60.) if d[0] == '@P' else (2.2/max(x, 1), min(150., 30.*x)); ld = all((s[1].split('[')[0].startswith('ld') and ty(s[0])) or s[1] == 'CLK' for s in T[1:]) or d[0] == '@P' or d[5].startswith('ICG')
-    A.append((R, cm, 1e5 if skip else LAMN if ld else LB.get(f"{t}.{d[1].split('[')[0]}", LAM), flag(n, ck, t, d, ld, T)))
+    A.append((R, cm, 1e5 if skip else LAMN if ld else LB.get(f"{t}.{d[1].split('[')[0]}", LAM), flag(n, ck, t, d, ld, T))); sel.append(not skip)
 with open(base+'.att', 'w') as f:
     for (n, ck, T), a in zip(N, A): f.write('%g %g %g %d ' % a+' '.join('%.2f' % pc(t) for t in T[1:])+'\n')
 R = G.route(W, N, I, base, uses=((.31, .21),) if only is None else ((.2, .15),), env=dict(GRPDC=os.environ.get('RPDC', '1'), GRATT=base+'.att', GRBUF=base+'.buf'), cache=only is None); nb = nn = 0
