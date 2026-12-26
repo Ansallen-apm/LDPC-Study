@@ -40,7 +40,7 @@ head = lib[:lib.index('proc own_legal')]; assert cy and len(tg) == len(names), (
 def power(ph):
     with open(base+'.tcl', 'w') as f:
         f.write('\n'.join(re.findall(r'(?m)^read_liberty .*$', head))+f'\nread_db {odb}\ncreate_clock -name c -period {T} [get_ports clk]\nset_propagated_clock [get_clocks c]\nsource {os.environ["ORFS"]}/flow/platforms/asap7/setRC.tcl\nread_spef {spef}\nset b [[[ord::get_db] getChip] getBlock]\n')
-        f.write('proc a {n v} { global b; set x [$b findNet $n]; if {$x eq "NULL"} { return }; set d [$x getFirstOutput]; if {$d eq "NULL"} { return }; set p [get_pins "[[$d getInst] getName]/[[$d getMTerm] getName]"]; if {[llength $p]} { set_power_activity -pins $p -activity $v -duty 0.5 } }\nset_power_activity -input -activity 0 -duty 0.5\n')
+        f.write('proc a {n v} { global b; set x [$b findNet $n]; if {$x eq "NULL"} { return }; set d [$x getFirstOutput]; if {$d eq "NULL"} { return }; set_power_activity -pins "[[$d getInst] getName]/[[$d getMTerm] getName]" -activity $v -duty 0.5 }\nset_power_activity -input -activity 0 -duty 0.5\n')
         for n, c in tg.items(): f.write('a {%s} %.6g\n' % (n, c[ph]/max(1, cy[ph])))
         f.write('report_power -digits 6 -instances [get_cells *]\nputs PWEND\nexit\n')
     subprocess.run([f'{W}/or.sh', base+'.tcl', base+f'{ph}.log']); G = collections.defaultdict(lambda: [0., 0., 0., 0]); L = open(base+f'{ph}.log').read()

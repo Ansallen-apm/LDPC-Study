@@ -15,3 +15,5 @@ scratch：`/tmp/claude-0/s/274633766428/scratchpad/e15`（`. env.sh` 後執行�
 - 15:42 bp8d 第 3 次最終（`sta_i3`）：T_min 1133.6 ps（882 MHz），hold +12.7，slew 違反 1（控制閘 c8639/A 360 ps），cap 0，overflow 0.003/0.103%。未關閉。瓶頸：bf_flane.en 半週期 −67（af 來）、bf_synd.f −110（被修 slew 弄壞的 af 線）、bf_phase.s −82、rdlane.d −73。
 - 16:18 試跑（只有擺放＋繞線）：對超過路徑上限的匯流排給較弱的優先權（GRCWL=0.6，原 0.3）、插入時容量 33/22.5%、act_d 與 iso/en 控制線直達：bp8d 分段重繞 0.0004/0.055%（d5），原 0.0015/0.073%。skewopt 不再讓沒有可動端點的路徑限制其他路徑；控制路徑的 setup 修復移到 skew 之前；繞線長超過 250 µm 的分段補 repeater。
 - 16:18 bp8d **第 4 次（最後一次）**開跑（log/i4.sh）；p4f4d 第 2 次開跑（log/i2ms.sh）。
+- 16:33 bp8d **第 4 次最終（`sta_i4`，定案）**：×1.0 setup −66.8 → 1066.8 ps（937 MHz），hold +13.8，slew/cap 0，overflow 0.002/0.074%，擺放合法；×1.1：886 MHz、hold +13.8、slew 6、cap 1。只有「setup ≥950 MHz」沒過（差 14 ps）→ bp8d **未關閉**，4 次用完。接著：閘級驗證、能量。
+- 16:36 p4f4d 第 2 次在插入 repeater 的繞線階段（還沒有任何時序）就看得出 33% 容量下 overflow 停在 0.14%，中止；沒有時序結果，不計次。改 RLIM（ms_cnu.l、ms_colsel.q 也給寬鬆上限 → 平時用短樹）重跑第 2 次。
