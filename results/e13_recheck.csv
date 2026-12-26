@@ -1,0 +1,13 @@
+check,item,e13_value,recheck_value,note
+function (placed top netlist; new seeds),bp8c new table 0.4%/0.8%,0 mismatch,0 mismatch in 150+900 frames,24 failing frames at 0.8% = 2.7% (E12: 2.3%)
+function (placed top netlist; new seeds),bp8c old table 0.8%,0 mismatch,0 mismatch in 300 frames,41 failing frames = 13.7% (E12: 15.5%)
+function (placed top netlist; new seeds),p4f4c 0.4%/1.15%,0 mismatch,0 mismatch in 15+40 frames,15 frames not converged
+routability (own router rt.cpp),bp8c 0.317 mm2 31/21%,0.005%,0.012%,passes 0.1%; 20/15% 0.0003%
+routability (own router rt.cpp),p4f4c 0.655 mm2 31/21%,0%,0.0000%,passes
+timing re-read without false paths,bp8c / p4f4c,975 / 970 MHz,975 / 970 MHz,same database and boundary model; unconstrained endpoints are outputs and constant pins only
+timing with real input slew at unit pins,bp8c,975 MHz,959 MHz,E13 characterised units at 20 ps input slew; actual about 60-170 ps on the worst paths
+timing with real input slew at unit pins,p4f4c,970 MHz,944 MHz,criterion T1 (950) NOT met; one pin (m115/rsel[9]) below 950
+electrical limit,p4f4c max slew 320 ps,not reported,717 violations; worst 594 ps,bp8c 0 violations
+placement,check_placement both tops,clean,clean,
+system table,system13.csv,-,reproduced identically,with 944/959 MHz: 1+6 at 0.8% new table 82 GB/s instead of 83
+not redone,energy; synthesis; unit routing; negative controls; hold with real slew,,,

@@ -2,7 +2,7 @@
 
 以 TLC/QLC NAND 為目標的 LDPC 解碼硬體研究。從 [00-overview.md](00-overview.md) 開始看。
 
-目前的選型見 [總覽 §1](00-overview.md)（E9c 選型，經 [E11](experiments/e11-pnr/REPORT.md) 佈局繞線修正），上板步驟見 [E10](experiments/e10-fpga-floor/HANDOFF.md)，進度與待決定事項見 [ROADMAP.md](ROADMAP.md)。
+目前的選型見 [總覽 §1](00-overview.md)（E9c 選型，經 [E11](experiments/e11-pnr/REPORT.md) 佈局繞線與 [E13](experiments/e13-close/REPORT.md) RTL 補完修正），上板步驟見 [E10](experiments/e10-fpga-floor/HANDOFF.md)，進度與待決定事項見 [ROADMAP.md](ROADMAP.md)。
 
 - `research/`：主題報告
 - `sim/`：模擬器、碼、合成的 TLC/QLC 通道

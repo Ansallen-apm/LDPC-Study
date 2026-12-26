@@ -1,0 +1,27 @@
+bp8c/g4.32_12.96r ld 6 args ['8', '25', '.2', '.15', '1'] area 0.317
+  nets 46539 HPWL 8.4 m; HPWL/capacity 0.34; worst cut demand/capacity V 0.64 H 0.69; overflow lower bound 0.0%
+  it 0 wl 10.8 m overflow 14.7990%
+  it 5 wl 12.8 m overflow 0.4307%
+  it 10 wl 13.3 m overflow 0.1055%
+  it 15 wl 13.5 m overflow 0.0227%
+  it 20 wl 13.5 m overflow 0.0040%
+  it 25 wl 13.5 m overflow 0.0003%
+
+bp8c/g4.32_12.96r ld 6 args ['8', '25', '.31', '.21', '1'] area 0.317
+  nets 46539 HPWL 8.4 m; HPWL/capacity 0.35; worst cut demand/capacity V 0.67 H 0.71; overflow lower bound 0.0%
+  it 0 wl 10.8 m overflow 16.3577%
+  it 5 wl 13.1 m overflow 0.8731%
+  it 10 wl 14.0 m overflow 0.3226%
+  it 15 wl 14.5 m overflow 0.1212%
+  it 20 wl 14.7 m overflow 0.0377%
+  it 25 wl 14.7 m overflow 0.0120%
+
+p4f4c/g1.08_9.72w ld 6 args ['8', '25', '.31', '.21', '1'] area 0.655
+  nets 111149 HPWL 23.2 m; HPWL/capacity 0.49; worst cut demand/capacity V 0.83 H 0.89; overflow lower bound 0.0%
+  it 0 wl 27.4 m overflow 13.4211%
+  it 5 wl 32.5 m overflow 0.3366%
+  it 10 wl 33.0 m overflow 0.0171%
+  it 15 wl 32.9 m overflow 0.0021%
+  it 20 wl 32.9 m overflow 0.0003%
+  it 25 wl 32.9 m overflow 0.0000%
+

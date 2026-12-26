@@ -1,0 +1,27 @@
+bf_phase {'en1': [8, 17, 29], 'en2': [12, 21, 32], 'en2b': [12, 20, 32], 'enp': [22, 39, 55], 's': [17, 32, 47], 'thr': [18, 32, 45]}
+bf_synd0 {'clr': [18, 33, 47], 'en': [17, 30, 42], 'f': [19, 35, 50], 'sel': [29, 50, 71]}
+bf_lane1 {'en': [14, 25, 36], 'd': [18, 33, 48], 'sel': [21, 38, 54], 'sh': [23, 46, 68]}
+bf_flane1 {'en': [19, 33, 46], 'd': [18, 33, 47], 'sel': [0, 0, 0], 'sh': [21, 41, 61]}
+bf_slice0_0 {'acte': [14, 24, 35], 'en1': [13, 22, 34], 'en2': [21, 43, 64], 'ld': [20, 35, 49], 'act_d': [16, 27, 37], 'ld_d': [16, 27, 37], 'rsel': [20, 35, 50], 's': [19, 35, 51], 'wsel': [14, 25, 37]}
+ms_cmem0 {'re': [14, 24, 36], 'we': [21, 39, 57], 'rsel': [19, 33, 47], 'wd': [16, 27, 37], 'wsel': [15, 25, 37]}
+ms_cnu0 {'first2': [25, 45, 65], 'v2': [12, 20, 32], 'v3': [12, 20, 32], 'v4': [11, 18, 29], 'p': [19, 34, 49], 'rd': [18, 35, 52]}
+## bp8c
+bf_phase.s       before   -25.4 after   -43.0 (slack -24 slew 112 m140/s[5067]) neg 60; <-52.6: 0
+rdlane.d         before   -17.4 after   -35.2 (slack -12 slew 130 m18/d[519]) neg 559; <-52.6: 0
+bf_flane.d       before   -16.8 after   -33.3 (slack -11 slew 132 m31/d[139]) neg 241; <-52.6: 0
+bf_synd.f        before   -16.8 after   -30.1 (slack -17 slew 62 m137/f[1454]) neg 207; <-52.6: 0
+bf_slice.ld      before    -0.1 after   -10.8 (slack -0 slew 63 m78/ld) neg 1; <-52.6: 0
+bf_synd.en       before   100.3 after    76.3 (slack 100 slew 155 m123/en) neg 0; <-52.6: 0
+rdlane.sel       before    89.8 after    83.7 (slack 90 slew 40 m37/sel[0]) neg 0; <-52.6: 0
+bf_slice.s       before   134.8 after   123.4 (slack 135 slew 68 m71/s[10]) neg 0; <-52.6: 0
+bf_slice.en2     before   145.3 after   132.8 (slack 145 slew 67 m78/en2) neg 0; <-52.6: 0
+## p4f4c
+ms_cmem.rsel     before   -30.6 after   -59.8 (slack -31 slew 171 m115/rsel[9]) neg 72; <-52.6: 1
+ms_cmem.we       before    31.6 after     7.8 (slack 32 slew 117 m5/we) neg 0; <-52.6: 0
+ms_cnu.p         before    29.9 after     9.7 (slack 30 slew 135 m126/p[95]) neg 0; <-52.6: 0
+ms_cmem.wsel     before    57.5 after    40.9 (slack 58 slew 116 m115/wsel[8]) neg 0; <-52.6: 0
+ms_cnu.first2    before    88.9 after    57.5 (slack 89 slew 131 m106/first2) neg 0; <-52.6: 0
+ms_cnu.v4        before    68.1 after    57.8 (slack 68 slew 96 m30/v4) neg 0; <-52.6: 0
+ms_cnu.rd        before   131.3 after    91.7 (slack 140 slew 209 m36/rd[1]) neg 0; <-52.6: 0
+ms_cmem.wd       before   132.0 after   114.2 (slack 132 slew 115 m115/wd[24]) neg 0; <-52.6: 0
+ms_cmem.re       before   253.1 after   236.3 (slack 253 slew 127 m123/re) neg 0; <-52.6: 0

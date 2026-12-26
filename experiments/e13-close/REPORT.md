@@ -3,6 +3,10 @@
 日期：2026-12-26｜標記：[測] 模擬、[繞] 單元完整繞線＋OpenRCX、[頂] 頂層擺放＋時脈樹後的 STA 與自製 global router（**沒有頂層 detailed routing**）、[模] 系統模型、[估]。
 min-sum 新版叫 `p4f4c`（由 `p4f4q` 改），CL2 新版叫 `bp8c`（由 `bp8` 改）。判準見 `PREREG.md`，數字在 `results/`，標準格式在 `dse_rows.csv`。
 
+> **整合者複核（12-26）：`p4f4c` 的 T1 改判為不過。** 單元邊界時序以 20 ps 的輸入 slew 量測，頂層最差路徑實際約 60–170 ps。
+> 補上後 `bp8c` 為 959 MHz、`p4f4c` 為 944 MHz（一個 pin 低於 950）。`p4f4c` 另有 717 個 pin 超過 320 ps 的 slew 上限（最差 594 ps），本報告沒有列出。
+> 以下原文保留。數據見 `../../results/e13_recheck.csv`。
+
 ## 1. 結論
 
 1. **兩顆引擎含全部控制路徑都超過 950 MHz**：`bp8c` 975 MHz、`p4f4c` 970 MHz，hold 已修完（+5、+11 ps），repeater 全部合法擺放 [頂]。E11 是 846 與 648 MHz。

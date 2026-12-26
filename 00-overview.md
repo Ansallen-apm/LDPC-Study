@@ -25,6 +25,12 @@
     - 0.8% 時，吞吐量設定用舊 CL2 表只有 36–50 GB/s，換 E12 新表為 72 GB/s、1.15 pJ/bit [模型]，所以新表對這個設定很重要。
     - 能耗比仍成立：A/B 為 0.11／0.09／0.09。
     - 前提：min-sum 載入匯流排每個變數只繞 1 bit（限硬讀取，RTL 未改）；macro 上方的 M4／M5 可用。`bp8` 的 0.272 mm² 很勉強，建議以 0.313 mm² 計。
+11. **RTL 補完後（[E13](experiments/e13-close/REPORT.md)）：速度大幅改善，但還沒有完全達標。** 新版為 `p4f4c` 與 `bp8c`，取代第 10 點的時脈、面積與能耗。
+    - 時脈（含控制）：CL2 844→959 MHz，min-sum 648→944 MHz。E13 自報 975／970；複核時補上單元輸入的實際 slew 後下修，min-sum 差一個 pin 未過 950。仍是頂層擺放後的估計。
+    - 能耗：min-sum 每次迭代 58.1→51.8 nJ；CL2 1.59→2.00 nJ（+26%，判準未過），原因是一個 latch 幾乎每個 cycle 都開。
+    - 省電（1＋1 顆）：0.97 mm²，0.2／0.4／0.6% 為 51／38／26 GB/s、0.31／0.39／0.58 pJ/bit。吞吐量（1＋6 顆）：2.56 mm²、305／229／155 GB/s；0.8% 為 50（舊表）／82（新表）GB/s [模型]。
+    - 導線只要再長幾 % 就會掉到 950 以下。min-sum 另有 717 個 pin 的 slew 超過上限。E14 正在處理。
+    - 1 bit 載入已在 RTL 完成；3 次讀取的軟載入也有（載入 76 cycles），只驗過功能。
 
 **前提假設（未經你確認）**：4KB、碼率約 0.89、dv=4、TLC/QLC、ASIC。通道皆為合成；只有尾端形狀參考一顆低磨耗 QLC 的實測資料。
 
@@ -43,6 +49,7 @@
 | [E9b 硬體 DSE](experiments/e9b-dse-hw/REPORT.md) | min-sum 每次迭代 95→76→54 nJ；每層 4 cycles 省面積 40–44%。D=3 未達 1 GHz；8-column CL2 未通過「效能不變」（損失 1.2% RBER）。建議設定用 P20 碼 | 重新編譯 `p4`、`p4f4`、`o4f4`、`bp8`，新 seed 共 420 frames（36 個失敗）零不一致，min-sum 失敗數與凍結模擬器相同（`results/e9_recheck.csv`）；抽核系統表算式。**合成與功耗未獨立重做** |
 | [E10 FPGA floor 量測](experiments/e10-fpga-floor/REPORT.md) | 測試系統 RTL 與軟體模型 0 mismatch；每個 F=4 core 約 247k LUT（不合併時 293k）。VU9P 放 3 個 core，四個測試點約 2.5 天 [估]。**沒有上板，沒有新的 floor 數據** | 另寫 Python 產生器與解碼器，新 seed 比對 RTL 800 frames（177 個失敗）零不一致；FER 與凍結模擬器合併 50 萬 frames 相符；487 個失敗全部重播成功；時間與判定門檻重算相符。亂數統計曾有兩項異常，追查後新 seed 通過（`results/e10_recheck.csv`）。**合成未獨立重做** |
 | [E11 佈局繞線](experiments/e11-pnr/REPORT.md) | 1 GHz 未過；`p4` 與原切法 `p4f4` 不可繞；修正後 `p4f4q` 0.663 mm²、58.1 nJ/次；`bp8` 0.272 mm²、1.59 nJ/次 | 另寫 router 與切線下界：負面結論成立，`p4f4q` 達 0 溢出；`bp8` 0.272 mm² 在較嚴條件下不可繞，0.313 mm² 可以。RTL 新 seed 42 frames 零不一致，gate-level 與負控制各一（`results/e11_recheck.csv`）。**時序、功耗、floorplan 未重做** |
+| [E13 RTL 補完與時序](experiments/e13-close/REPORT.md) | `bp8c` 0.317 mm²、2.00 nJ/次（能量未過）；`p4f4c` 0.655 mm²、51.8 nJ/次。兩者 overflow 皆 ≤0.1% | 擺放後頂層 netlist 以新 seed 跑 1,405 frames 零不一致；自寫 router 相符；系統表重跑相同。**時脈由 975／970 下修為 959／944 MHz**（`results/e13_recheck.csv`）。**能耗與單元繞線未重做** |
 | [E12 P20 的 CL2 表與 QLC](experiments/e12-p20-cl2-qlc/REPORT.md) | 新表 0.7% 以上全面較好，0.2–0.6% 沒有改善（判準 A1 未過）。QLC 增益與 TLC 一致。另發現 E1 調參程式的亂數種法有錯：影響以前怎麼挑表，不影響評估數字 | 另寫 CL2、`u8` 與 QLC 通道程式，新 seed：CL2 六點、`u8` 七點都相符，負控制有效（`results/e12_recheck.csv`）。**系統模型與 1e-4 的點未重做** |
 | [E5 碼搜尋](experiments/e5-code-search/REPORT.md) | **10 倍目標未達成**：最好的同規格碼只把舊解碼器的 floor 降到約 0.66 倍 [IS]；改用 `u8` 後新碼沒有已證明的價值。維持 C4／C4-orth | 另寫程式重算五個碼的 (5,8) 總數，完全相同（`results/count58.py`）；floor 與 waterfall 未重跑 |
 
