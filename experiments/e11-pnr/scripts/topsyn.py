@@ -32,13 +32,13 @@ if K == 'bf':
     if '--obs' not in sys.argv: R += [(", output wire [PC*G*Z-1:0] hd, output wire [MB*Z-1:0] syn_o", ""), ("assign syn_o = syn;", ""), ("begin : o assign hd[(g*PC+p)*Z + c*CH +: CH] = y[g*CH +: CH] ^ m[g*CH +: CH]; end", "begin : o end")]
 else:
     R += [("wire [SW-1:0] t = tot(sg, k, fg, fc);", "wire [SW-1:0] t = (fg ? sh1_g[k*16 +: 16] : shn_g[k*16 +: 16]) + fc;"), ("(int'(MS_COL[(sg*WT+k)*16 +: 16]) == C)", "(col_g[k*16 +: 16] == C[15:0])"), ("MS_GAP[sc*8 +: 8]", "gap_g[7:0]"), ("MS_COLC[c*32 + sg]", "colc_g[c]"),
-          ("MS_COL[(sl2*WT+k)*16 +: 16] != 16'hffff", "col_2[k*16 +: 16] != 16'hffff"), ("MS_COL[(sl4*WT+k)*16 +: 16] != 16'hffff", "col_4[k*16 +: 16] != 16'hffff"), ("(int'(MS_COL[(sl4*WT+k)*16 +: 16]) == C)", "(col_4[k*16 +: 16] == C[15:0])"),
+          ("MS_COL[(sl2*WT+k)*16 +: 16] != 16'hffff", "col_2[k*16 +: 16] != 16'hffff"), ("MS_COL[(sl4*WT+k)*16 +: 16] != 16'hffff", "col_4[k*16 +: 16] != 16'hffff"), ("(int'(MS_COL[(sl5*WT+k)*16 +: 16]) == C)", "(col_5[k*16 +: 16] == C[15:0])"), ("  if (PIPE_L != 0 && (DMX != 0 || CX != 1)) $error(\"PIPE_L needs DMX = 0, CX = 1\");\n", ""),
           ("  // stage 1 (registered issue)", '  '+'  '.join(rom(*x) for x in (('sh1_g', 'sg', 'NS', 'MS_SH1[(gg*WT+ee)*16 +: 16]', 16, 'WT'), ('shn_g', 'sg', 'NS', 'MS_SHN[(gg*WT+ee)*16 +: 16]', 16, 'WT'), ('col_g', 'sg', 'NS', 'MS_COL[(gg*WT+ee)*16 +: 16]', 16, 'WT'), ('gap_g', 'sc', 'NS', 'MS_GAP[gg*8 +: 8]', 8, '1'), ('colc_g', 'sg', 'NS', 'MS_COLC[ee*32+gg]', 1, 'NB')))+"  // stage 1 (registered issue)"),
-          ("  logic [WC-1:0] rsel, wsel;", '  '+'  '.join(rom(*x) for x in (('col_2', 'sl2', 'NS', 'MS_COL[(gg*WT+ee)*16 +: 16]', 16, 'WT'), ('col_4', 'sl4', 'NS', 'MS_COL[(gg*WT+ee)*16 +: 16]', 16, 'WT')))+"  logic [WC-1:0] rsel, wsel;")]
+          ("  logic [WC-1:0] rsel, wsel;", '  '+'  '.join(rom(*x) for x in (('col_2', 'sl2', 'NS', 'MS_COL[(gg*WT+ee)*16 +: 16]', 16, 'WT'), ('col_4', 'sl4', 'NS', 'MS_COL[(gg*WT+ee)*16 +: 16]', 16, 'WT'), ('col_5', 'sl5', 'NS', 'MS_COL[(gg*WT+ee)*16 +: 16]', 16, 'WT')))+"  logic [WC-1:0] rsel, wsel;")]
     if '--obs' not in sys.argv: R += [(", output wire [CX*NB*Z*QP-1:0] app", ""), (" assign app[c*Z*QP +: Z*QP] = obs;", ""), ("for (genvar x = 0; x < CX; x++) begin : a assign app[((x*NB+c)*FO+f)*ZF*QP +: ZF*QP] = obs[x*ZF*QP +: ZF*QP]; end", "")]
 assert not C.get('DMX') or K == 'bf'
 for x, y in R:
-    if x not in t and x.split('(')[0].split()[-1] not in ('lidx', 'nosel', 'gslot', 'tot', 'adr', 'mkln', 'mkte', 'off', 'pos') and not x.startswith(('return', 'input int')): sys.exit('pattern not found: '+x[:80])
+    if x not in t and (x.split('(')[0].split() or [''])[-1] not in ('lidx', 'nosel', 'gslot', 'tot', 'adr', 'mkln', 'mkte', 'off', 'pos') and not x.startswith(('return', 'input int')): sys.exit('pattern not found: '+x[:80])
     t = t.replace(x, y)
 assert 'return' not in re.sub(r'//.*', '', t), [l for l in t.split('\n') if 'return' in l]
 t = t.replace("int'(", "32'(").replace('$error', '$display') if 0 else re.sub(r"\bint'\(", "32'(", t)
