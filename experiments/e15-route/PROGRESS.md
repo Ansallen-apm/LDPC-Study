@@ -5,3 +5,4 @@ scratch：`/tmp/claude-0/s/274633766428/scratchpad/e15`（`. env.sh` 後執行�
 - 13:16 繞線器設定（用擺放＋繞線、沒有時序的試跑選定；之後固定）：GRMG=1、GRPD=0.25、GRCW=0.3（只有時脈線優先）、最多 40 次。bp8d 整條線＋控制線在 31/21% 為 0.041%。repeater 插在繞線路徑上（`rins.py`）。
 - 13:31 只有擺放＋繞線的試跑（`rtop.py --stage place`，沒有時序，不計次）：repeater 放在路徑上之後，分段重繞 12 秒收斂，bp8d overflow 0.002%（E14 是 4%）；整條線 31/21%：bp8d 0.039%、p4f4d 0.059%。
 - 13:31 兩顆第 1 次迭代開跑（`rtop.py … --out _i1`）。
+- 13:46 bp8d 第 1 次：繞線長度 ×1.0 setup −166、hold −12.7（`sta_i1`）。
