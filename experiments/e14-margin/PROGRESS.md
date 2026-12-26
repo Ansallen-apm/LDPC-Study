@@ -15,3 +15,8 @@ scratch：`/tmp/claude-0/s/274633766428/scratchpad/e14`（`. env.sh` 後執行�
   - 基準更正（RC×1.0）：p4f4c slew 違規 421→2653（最差 603 ps）；bp8c 0→8（最差 366 ps）。setup／hold／cap 不變。
   - bp8d i4 的 −166 ps：6896 個 pin 超過 320 ps（最差 1154），違規的 synd.f 路徑全部經過這些沒被修的線；其餘 synd.f 路徑在 RC×1.1 最差 +17.6 ps。i1–i3 也用同一個有洞的檢查，但沒有重讀，不下結論。
   - p4f4d 第 4 次在更正前已開跑，依規定不重跑，跑完用更正後的檢查評。
+- 11:26 p4f4d 第 4 次（最後一次）完成，檔案 `top/p4f4d/g1.08_9.72w/sta_i3.odb`，評估 `eval_i4.*`：RC×1.0／1.1／1.2 = 1086／1036／976 MHz；hold +11.5／+6.4／−5.5；合法、cap 違規 0；**slew 違規 5395（最差 817 ps，幾乎都是 ld_d）→ T1 未收斂**，不加跑。
+- 協調者同意 bp8d 加跑至多 2 次（見 PREREG 變更紀錄）；前提驗證進行中：`log/ver2_bf.log`、`log/neg.log`，之後 `log/seq.sh` 自動跑 floorplan 與功耗。
+- 11:30 bp8d 新 RTL 驗證：兩張表（seeds 4133／4134）0 不符，含 121 個失敗幀；負控制（anygate 漏看 af[0]）20／20 幀不符。前提成立。
+- 11:34 p4f4d 第 5 次（extra, after the limit；`sloweco.py`，`sta_i5.odb`，`eval_i5`）：×1.0 slew／cap 違規 0／0、合法，但 hold −28.7（ld_d）、setup 只有 1 條控制路徑 −37 → 964 MHz；×1.1／×1.2 = 907／852 MHz。**仍未收斂，停止，沒有第 6 次。**
+- 11:35 bp8d 第 5 次（extra, after the limit）開跑：事前估計（fpt.py，×1.1）各組最差 en +18、phase +23、slice.s +37、lane +66、synd.f +73 ps，預期可收；`sta_i5.log`。

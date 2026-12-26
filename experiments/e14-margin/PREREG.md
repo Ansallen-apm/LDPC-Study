@@ -36,3 +36,9 @@ E13 `p4f4c` 的 max-slew 違規清單（用 E13 舊模型重讀，717 筆，多�
 - 第 6 次也失敗就停，改為 `bp8c`（E13）與 `bp8d` 在新模型下並列比較，並可附 latency 3 的紙上估計（標明估計、不寫 RTL）。
 - `p4f4d` 上限仍是 4 次，不加跑；hold 若仍為負就報未收斂。
 - 6 小時上限不變。
+
+## 變更紀錄 2（11:25 UTC，協調者決定；準則一字未改）
+- `p4f4d` 第 4 次（最後一次）結果：×1.0 setup 1086 MHz、hold +11.5 ps，但更正後的檢查有 5395 個 max-slew 違規 → **T1、N1 判定為「4 次內未收斂」，之後不改**。
+- 協調者同意加跑 1 次（第 5 次）：只從第 4 次的最終擺放做 slew 修復（用更正後的 pin 上限）。所有地方標「extra, after the limit」。沒有第 6 次。
+- 修完在最終資料庫重查：setup／hold ×1.0／1.1／1.2、所有 pin（含 macro 輸入）的 slew 與 cap、check_placement、兩種使用率的 overflow、擺放後 netlist 對參考模型；能量要含新增的 buffer。
+- 背景：max-slew 檢查漏掉 macro 輸入 pin（工具不套用 library 預設上限）。更正後 E13 基準在 ×1.0 為 p4f4c 2653、bp8c 8。

@@ -36,5 +36,7 @@ def sim(nl, tag):
 b = sim(v, 'ref'); det = []
 if K:
     random.seed(7); g = [(m.start(), m.end(), {'AO22x1_': 'OA22x2_', 'NAND2x1_': 'NOR2x1_', 'AND2x2_': 'OR2x2_', 'AOI22x1_': 'OAI22x1_'}[m[0]]) for m in re.finditer(r'\b(?:AO22x1_|NAND2x1_|AND2x2_|AOI22x1_)', v)]
+    if len(g) < K:  # small units: other two-input gates and inverting pairs as well
+        M_ = {'NAND2xp5_': 'NOR2xp33_', 'NAND2xp33_': 'NOR2xp33_', 'NOR2xp33_': 'NAND2xp5_', 'NOR2x1_': 'NAND2x1_', 'OR2x2_': 'AND2x2_', 'INVx1_': 'BUFx2_', 'BUFx2_': 'INVx1_', 'AND3x1_': 'OR3x1_', 'AOI22xp5_': 'OAI22xp5_', 'AO22x2_': 'OA22x2_'}; g += [(m.start(), m.end(), M_[m[0]]) for m in re.finditer(r'\b(?:'+'|'.join(M_)+')', v)]
     for k, (x, y, z) in enumerate(random.sample(g, K)): det.append(sim(v[:x]+z+v[y:], 'neg'))
 print(cfg, un, 'source', os.path.relpath(src, W), 'random cycles', nc, 'mismatches', b, *(['broken copies detected', sum(x > 0 for x in det), 'of', K, det] if K else []), flush=True)
