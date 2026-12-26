@@ -1,0 +1,119 @@
+exp,config_id,code,payload_bytes,rate,dv,Z,dec,qm,qp,amp,num,iters,par,D,fclk_mhz,lib,channel,rber,mi,metric,value,ci_lo,ci_hi,n,errors,seed,evidence,note
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,,,fmax_mhz,975,,,,,,modelled,"post-CTS top STA incl. control paths, routed units, placement-based wire RC, TT 0.7 V; no top detailed routing"
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,1000,asap7,bsc,,,hold_slack_ps,5.16,,,,,,modelled,after hold repair
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,,,floorplan_mm2,0.3168,,,,,,modelled,
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,,,route_overflow_pct,0.0282,,,,,,modelled,"own 2-D router, units use 20/15 % of M4/M5"
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,,,route_overflow_pct,0.0641,,,,,,modelled,"own 2-D router, units use 31/21 % of M4/M5"
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,1000,asap7,bsc,0.004,,energy_pj_per_iter,1999.6,,,,,,modelled,"routed units with extracted parasitics, routed wire lengths; without control flops"
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,1000,asap7,bsc,0.004,,energy_pj_load_per_frame,5353.5,,,,,,modelled,hard read
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,,,fmax_mhz,970,,,,,,modelled,"post-CTS top STA incl. control paths, routed units, placement-based wire RC, TT 0.7 V; no top detailed routing"
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,1000,asap7,bsc,,,hold_slack_ps,11.1,,,,,,modelled,after hold repair
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,,,floorplan_mm2,0.6546,,,,,,modelled,
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,,,route_overflow_pct,0.0026,,,,,,modelled,"own 2-D router, units use 20/15 % of M4/M5"
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,,,route_overflow_pct,0.0059,,,,,,modelled,"own 2-D router, units use 31/21 % of M4/M5"
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,1000,asap7,bsc,0.004,,energy_pj_per_iter,51811.5,,,,,,modelled,"routed units with extracted parasitics, routed wire lengths; without control flops"
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,1000,asap7,bsc,0.004,,energy_pj_load_per_frame,4228.4,,,,,,modelled,hard read
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.002,,mismatch_frames,0,,,60,0,3113,measured,RTL against reference model; final RTL; bp8c with the old CL2 table (E9b); soft load 0; failing frames 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.002,,avg_cycles_per_frame,53.43,,,60,,3113,measured,RTL; without load; final RTL; bp8c with the old CL2 table (E9b); soft load 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.004,,mismatch_frames,0,,,60,0,3113,measured,RTL against reference model; final RTL; bp8c with the old CL2 table (E9b); soft load 0; failing frames 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.004,,avg_cycles_per_frame,81.47,,,60,,3113,measured,RTL; without load; final RTL; bp8c with the old CL2 table (E9b); soft load 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.006,,mismatch_frames,0,,,80,0,3113,measured,RTL against reference model; final RTL; bp8c with the old CL2 table (E9b); soft load 0; failing frames 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.006,,avg_cycles_per_frame,128.29,,,80,,3113,measured,RTL; without load; final RTL; bp8c with the old CL2 table (E9b); soft load 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.008,,mismatch_frames,0,,,120,0,3113,measured,RTL against reference model; final RTL; bp8c with the old CL2 table (E9b); soft load 0; failing frames 19
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.008,,avg_cycles_per_frame,307.4,,,120,,3113,measured,RTL; without load; final RTL; bp8c with the old CL2 table (E9b); soft load 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.0095,,mismatch_frames,0,,,40,0,3113,measured,RTL against reference model; final RTL; bp8c with the old CL2 table (E9b); soft load 0; failing frames 34
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.0095,,avg_cycles_per_frame,442.93,,,40,,3113,measured,RTL; without load; final RTL; bp8c with the old CL2 table (E9b); soft load 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.002,,mismatch_frames,0,,,60,0,3114,measured,RTL against reference model; final RTL; bp8c with the new CL2 table (E12); soft load 0; failing frames 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.002,,avg_cycles_per_frame,53.87,,,60,,3114,measured,RTL; without load; final RTL; bp8c with the new CL2 table (E12); soft load 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.004,,mismatch_frames,0,,,60,0,3114,measured,RTL against reference model; final RTL; bp8c with the new CL2 table (E12); soft load 0; failing frames 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.004,,avg_cycles_per_frame,79.47,,,60,,3114,measured,RTL; without load; final RTL; bp8c with the new CL2 table (E12); soft load 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.006,,mismatch_frames,0,,,80,0,3114,measured,RTL against reference model; final RTL; bp8c with the new CL2 table (E12); soft load 0; failing frames 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.006,,avg_cycles_per_frame,129.75,,,80,,3114,measured,RTL; without load; final RTL; bp8c with the new CL2 table (E12); soft load 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.008,,mismatch_frames,0,,,200,0,3114,measured,RTL against reference model; final RTL; bp8c with the new CL2 table (E12); soft load 0; failing frames 7
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.008,,avg_cycles_per_frame,261.48,,,200,,3114,measured,RTL; without load; final RTL; bp8c with the new CL2 table (E12); soft load 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.0095,,mismatch_frames,0,,,60,0,3114,measured,RTL against reference model; final RTL; bp8c with the new CL2 table (E12); soft load 0; failing frames 42
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.0095,,avg_cycles_per_frame,428.02,,,60,,3114,measured,RTL; without load; final RTL; bp8c with the new CL2 table (E12); soft load 0
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.002,,mismatch_frames,0,,,20,0,3125,measured,RTL against reference model; final RTL; bp8c with the new CL2 table (E12); soft load 0; failing frames 0
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.002,,avg_cycles_per_frame,208.8,,,20,,3125,measured,RTL; without load; final RTL; bp8c with the new CL2 table (E12); soft load 0
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.004,,mismatch_frames,0,,,20,0,3125,measured,RTL against reference model; final RTL; bp8c with the new CL2 table (E12); soft load 0; failing frames 0
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.004,,avg_cycles_per_frame,253.4,,,20,,3125,measured,RTL; without load; final RTL; bp8c with the new CL2 table (E12); soft load 0
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.006,,mismatch_frames,0,,,20,0,3125,measured,RTL against reference model; final RTL; bp8c with the new CL2 table (E12); soft load 0; failing frames 0
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.006,,avg_cycles_per_frame,302.2,,,20,,3125,measured,RTL; without load; final RTL; bp8c with the new CL2 table (E12); soft load 0
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.0105,,mismatch_frames,0,,,30,0,3125,measured,RTL against reference model; final RTL; bp8c with the new CL2 table (E12); soft load 0; failing frames 0
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.0105,,avg_cycles_per_frame,716.07,,,30,,3125,measured,RTL; without load; final RTL; bp8c with the new CL2 table (E12); soft load 0
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.012,,mismatch_frames,0,,,36,0,3125,measured,RTL against reference model; final RTL; bp8c with the new CL2 table (E12); soft load 0; failing frames 27
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.012,,avg_cycles_per_frame,1469.22,,,36,,3125,measured,RTL; without load; final RTL; bp8c with the new CL2 table (E12); soft load 0
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.004,,mismatch_frames,0,,,10,0,3126,measured,RTL against reference model; final RTL; bp8c with the new CL2 table (E12); soft load 1; failing frames 0
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.004,,avg_cycles_per_frame,241.8,,,10,,3126,measured,RTL; without load; final RTL; bp8c with the new CL2 table (E12); soft load 1
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.012,,mismatch_frames,0,,,12,0,3126,measured,RTL against reference model; final RTL; bp8c with the new CL2 table (E12); soft load 1; failing frames 0
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.012,,avg_cycles_per_frame,733.0,,,12,,3126,measured,RTL; without load; final RTL; bp8c with the new CL2 table (E12); soft load 1
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.014,,mismatch_frames,0,,,24,0,3126,measured,RTL against reference model; final RTL; bp8c with the new CL2 table (E12); soft load 1; failing frames 17
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.014,,avg_cycles_per_frame,1470.5,,,24,,3126,measured,RTL; without load; final RTL; bp8c with the new CL2 table (E12); soft load 1
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.002,,mismatch_frames,0,,,300,0,3151,measured,placed top netlist + RTL units against reference model; bp8c old CL2 table; soft load 0; failing frames 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.002,,avg_cycles_per_frame,54.74,,,300,,3151,measured,placed top netlist + RTL units; without load; bp8c old CL2 table; soft load 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.004,,mismatch_frames,0,,,300,0,3151,measured,placed top netlist + RTL units against reference model; bp8c old CL2 table; soft load 0; failing frames 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.004,,avg_cycles_per_frame,81.07,,,300,,3151,measured,placed top netlist + RTL units; without load; bp8c old CL2 table; soft load 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.006,,mismatch_frames,0,,,300,0,3151,measured,placed top netlist + RTL units against reference model; bp8c old CL2 table; soft load 0; failing frames 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.006,,avg_cycles_per_frame,127.92,,,300,,3151,measured,placed top netlist + RTL units; without load; bp8c old CL2 table; soft load 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.008,,mismatch_frames,0,,,300,0,3151,measured,placed top netlist + RTL units against reference model; bp8c old CL2 table; soft load 0; failing frames 44
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.008,,avg_cycles_per_frame,305.94,,,300,,3151,measured,placed top netlist + RTL units; without load; bp8c old CL2 table; soft load 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.0095,,mismatch_frames,0,,,100,0,3151,measured,placed top netlist + RTL units against reference model; bp8c old CL2 table; soft load 0; failing frames 95
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.0095,,avg_cycles_per_frame,449.09,,,100,,3151,measured,placed top netlist + RTL units; without load; bp8c old CL2 table; soft load 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.002,,mismatch_frames,0,,,300,0,3152,measured,placed top netlist + RTL units against reference model; bp8c new CL2 table; soft load 0; failing frames 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.002,,avg_cycles_per_frame,54.48,,,300,,3152,measured,placed top netlist + RTL units; without load; bp8c new CL2 table; soft load 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.004,,mismatch_frames,0,,,300,0,3152,measured,placed top netlist + RTL units against reference model; bp8c new CL2 table; soft load 0; failing frames 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.004,,avg_cycles_per_frame,79.1,,,300,,3152,measured,placed top netlist + RTL units; without load; bp8c new CL2 table; soft load 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.006,,mismatch_frames,0,,,300,0,3152,measured,placed top netlist + RTL units against reference model; bp8c new CL2 table; soft load 0; failing frames 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.006,,avg_cycles_per_frame,128.7,,,300,,3152,measured,placed top netlist + RTL units; without load; bp8c new CL2 table; soft load 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.008,,mismatch_frames,0,,,1000,0,3152,measured,placed top netlist + RTL units against reference model; bp8c new CL2 table; soft load 0; failing frames 25
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.008,,avg_cycles_per_frame,261.39,,,1000,,3152,measured,placed top netlist + RTL units; without load; bp8c new CL2 table; soft load 0
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.0095,,mismatch_frames,0,,,100,0,3152,measured,placed top netlist + RTL units against reference model; bp8c new CL2 table; soft load 0; failing frames 74
+e13,bp8c,P20,4096,0.8667,4,256,cl2,,,,,20,8 columns,,,asap7,bsc,0.0095,,avg_cycles_per_frame,437.51,,,100,,3152,measured,placed top netlist + RTL units; without load; bp8c new CL2 table; soft load 0
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.002,,mismatch_frames,0,,,60,0,3153,measured,placed top netlist + RTL units against reference model; p4f4c hard; soft load 0; failing frames 0
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.002,,avg_cycles_per_frame,204.33,,,60,,3153,measured,placed top netlist + RTL units; without load; p4f4c hard; soft load 0
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.004,,mismatch_frames,0,,,60,0,3153,measured,placed top netlist + RTL units against reference model; p4f4c hard; soft load 0; failing frames 0
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.004,,avg_cycles_per_frame,254.33,,,60,,3153,measured,placed top netlist + RTL units; without load; p4f4c hard; soft load 0
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.006,,mismatch_frames,0,,,60,0,3153,measured,placed top netlist + RTL units against reference model; p4f4c hard; soft load 0; failing frames 0
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.006,,avg_cycles_per_frame,304.73,,,60,,3153,measured,placed top netlist + RTL units; without load; p4f4c hard; soft load 0
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.0105,,mismatch_frames,0,,,60,0,3153,measured,placed top netlist + RTL units against reference model; p4f4c hard; soft load 0; failing frames 1
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.0105,,avg_cycles_per_frame,704.13,,,60,,3153,measured,placed top netlist + RTL units; without load; p4f4c hard; soft load 0
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.012,,mismatch_frames,0,,,60,0,3153,measured,placed top netlist + RTL units against reference model; p4f4c hard; soft load 0; failing frames 37
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.012,,avg_cycles_per_frame,1411.2,,,60,,3153,measured,placed top netlist + RTL units; without load; p4f4c hard; soft load 0
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.004,,mismatch_frames,0,,,30,0,3154,measured,placed top netlist + RTL units against reference model; p4f4c soft; soft load 1; failing frames 0
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.004,,avg_cycles_per_frame,242.6,,,30,,3154,measured,placed top netlist + RTL units; without load; p4f4c soft; soft load 1
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.012,,mismatch_frames,0,,,40,0,3154,measured,placed top netlist + RTL units against reference model; p4f4c soft; soft load 1; failing frames 0
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.012,,avg_cycles_per_frame,671.2,,,40,,3154,measured,placed top netlist + RTL units; without load; p4f4c soft; soft load 1
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.014,,mismatch_frames,0,,,40,0,3154,measured,placed top netlist + RTL units against reference model; p4f4c soft; soft load 1; failing frames 34
+e13,p4f4c,P20,4096,0.8667,4,256,minsum,4,6,7,,20,layer/4,5,,asap7,bsc,0.014,,avg_cycles_per_frame,1545.8,,,40,,3154,measured,placed top netlist + RTL units; without load; p4f4c soft; soft load 1
+e13,p4f4c+1xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+1xbp8c,,975,asap7,bsc,0.002,,throughput_gbs,51.81,,,,,,modelled,CL2 table old; 0.9713 mm2; clocks 970/975 MHz; escalation 7e-05
+e13,p4f4c+1xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+1xbp8c,,975,asap7,bsc,0.002,,energy_pj_per_bit,0.3106,,,,,,modelled,CL2 table old; 0.9713 mm2; clocks 970/975 MHz; escalation 7e-05
+e13,p4f4c+6xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+6xbp8c,,975,asap7,bsc,0.002,,throughput_gbs,310.5,,,,,,modelled,CL2 table old; 2.555 mm2; clocks 970/975 MHz; escalation 7e-05
+e13,p4f4c+6xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+6xbp8c,,975,asap7,bsc,0.002,,energy_pj_per_bit,0.3106,,,,,,modelled,CL2 table old; 2.555 mm2; clocks 970/975 MHz; escalation 7e-05
+e13,p4f4c+1xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+1xbp8c,,975,asap7,bsc,0.004,,throughput_gbs,38.88,,,,,,modelled,CL2 table old; 0.9713 mm2; clocks 970/975 MHz; escalation 7e-05
+e13,p4f4c+1xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+1xbp8c,,975,asap7,bsc,0.004,,energy_pj_per_bit,0.3888,,,,,,modelled,CL2 table old; 0.9713 mm2; clocks 970/975 MHz; escalation 7e-05
+e13,p4f4c+6xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+6xbp8c,,975,asap7,bsc,0.004,,throughput_gbs,233,,,,,,modelled,CL2 table old; 2.555 mm2; clocks 970/975 MHz; escalation 7e-05
+e13,p4f4c+6xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+6xbp8c,,975,asap7,bsc,0.004,,energy_pj_per_bit,0.3888,,,,,,modelled,CL2 table old; 2.555 mm2; clocks 970/975 MHz; escalation 7e-05
+e13,p4f4c+1xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+1xbp8c,,975,asap7,bsc,0.006,,throughput_gbs,26.28,,,,,,modelled,CL2 table old; 0.9713 mm2; clocks 970/975 MHz; escalation 7e-05
+e13,p4f4c+1xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+1xbp8c,,975,asap7,bsc,0.006,,energy_pj_per_bit,0.5832,,,,,,modelled,CL2 table old; 0.9713 mm2; clocks 970/975 MHz; escalation 7e-05
+e13,p4f4c+6xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+6xbp8c,,975,asap7,bsc,0.006,,throughput_gbs,157.6,,,,,,modelled,CL2 table old; 2.555 mm2; clocks 970/975 MHz; escalation 7e-05
+e13,p4f4c+6xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+6xbp8c,,975,asap7,bsc,0.006,,energy_pj_per_bit,0.5832,,,,,,modelled,CL2 table old; 2.555 mm2; clocks 970/975 MHz; escalation 7e-05
+e13,p4f4c+1xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+1xbp8c,,975,asap7,bsc,0.008,,throughput_gbs,11.69,,,,,,modelled,CL2 table old; 0.9713 mm2; clocks 970/975 MHz; escalation 0.1527
+e13,p4f4c+1xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+1xbp8c,,975,asap7,bsc,0.008,,energy_pj_per_bit,2.505,,,,,,modelled,CL2 table old; 0.9713 mm2; clocks 970/975 MHz; escalation 0.1527
+e13,p4f4c+6xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+6xbp8c,,975,asap7,bsc,0.008,,throughput_gbs,51.08,,,,,,modelled,CL2 table old; 2.555 mm2; clocks 970/975 MHz; escalation 0.1527
+e13,p4f4c+6xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+6xbp8c,,975,asap7,bsc,0.008,,energy_pj_per_bit,2.505,,,,,,modelled,CL2 table old; 2.555 mm2; clocks 970/975 MHz; escalation 0.1527
+e13,p4f4c+1xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+1xbp8c,,975,asap7,bsc,0.002,,throughput_gbs,51.81,,,,,,modelled,CL2 table new; 0.9713 mm2; clocks 970/975 MHz; escalation 7e-05
+e13,p4f4c+1xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+1xbp8c,,975,asap7,bsc,0.002,,energy_pj_per_bit,0.3106,,,,,,modelled,CL2 table new; 0.9713 mm2; clocks 970/975 MHz; escalation 7e-05
+e13,p4f4c+6xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+6xbp8c,,975,asap7,bsc,0.002,,throughput_gbs,310.5,,,,,,modelled,CL2 table new; 2.555 mm2; clocks 970/975 MHz; escalation 7e-05
+e13,p4f4c+6xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+6xbp8c,,975,asap7,bsc,0.002,,energy_pj_per_bit,0.3106,,,,,,modelled,CL2 table new; 2.555 mm2; clocks 970/975 MHz; escalation 7e-05
+e13,p4f4c+1xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+1xbp8c,,975,asap7,bsc,0.004,,throughput_gbs,38.88,,,,,,modelled,CL2 table new; 0.9713 mm2; clocks 970/975 MHz; escalation 7e-05
+e13,p4f4c+1xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+1xbp8c,,975,asap7,bsc,0.004,,energy_pj_per_bit,0.3888,,,,,,modelled,CL2 table new; 0.9713 mm2; clocks 970/975 MHz; escalation 7e-05
+e13,p4f4c+6xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+6xbp8c,,975,asap7,bsc,0.004,,throughput_gbs,233,,,,,,modelled,CL2 table new; 2.555 mm2; clocks 970/975 MHz; escalation 7e-05
+e13,p4f4c+6xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+6xbp8c,,975,asap7,bsc,0.004,,energy_pj_per_bit,0.3888,,,,,,modelled,CL2 table new; 2.555 mm2; clocks 970/975 MHz; escalation 7e-05
+e13,p4f4c+1xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+1xbp8c,,975,asap7,bsc,0.006,,throughput_gbs,26.23,,,,,,modelled,CL2 table new; 0.9713 mm2; clocks 970/975 MHz; escalation 7e-05
+e13,p4f4c+1xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+1xbp8c,,975,asap7,bsc,0.006,,energy_pj_per_bit,0.5839,,,,,,modelled,CL2 table new; 0.9713 mm2; clocks 970/975 MHz; escalation 7e-05
+e13,p4f4c+6xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+6xbp8c,,975,asap7,bsc,0.006,,throughput_gbs,157.3,,,,,,modelled,CL2 table new; 2.555 mm2; clocks 970/975 MHz; escalation 7e-05
+e13,p4f4c+6xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+6xbp8c,,975,asap7,bsc,0.006,,energy_pj_per_bit,0.5839,,,,,,modelled,CL2 table new; 2.555 mm2; clocks 970/975 MHz; escalation 7e-05
+e13,p4f4c+1xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+1xbp8c,,975,asap7,bsc,0.008,,throughput_gbs,13.98,,,,,,modelled,CL2 table new; 0.9713 mm2; clocks 970/975 MHz; escalation 0.02275
+e13,p4f4c+1xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+1xbp8c,,975,asap7,bsc,0.008,,energy_pj_per_bit,1.319,,,,,,modelled,CL2 table new; 0.9713 mm2; clocks 970/975 MHz; escalation 0.02275
+e13,p4f4c+6xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+6xbp8c,,975,asap7,bsc,0.008,,throughput_gbs,83.29,,,,,,modelled,CL2 table new; 2.555 mm2; clocks 970/975 MHz; escalation 0.02275
+e13,p4f4c+6xbp8c,P20,4096,0.8667,4,256,hybrid,,,,,20,p4f4c+6xbp8c,,975,asap7,bsc,0.008,,energy_pj_per_bit,1.319,,,,,,modelled,CL2 table new; 2.555 mm2; clocks 970/975 MHz; escalation 0.02275

@@ -16,9 +16,11 @@ for n, w, _ in I:
     elif n in onehot: st.append(f'{n} = 0; {n}[$urandom % {w}] = 1;')
     else: st.append(f'for (k = 0; k < {w}; k = k+1) {n}[k] = $urandom;')
 if un.startswith('ms_col'): st.append('if (|we) begin ld_s = 0; ld_m = 0; ld_w = 0; end if (!ld_m) ld_w = 0;')  # the source buses are zero unless written: loads and writes never coincide
+if un == 'bf_phase':  # new syndrome every 5 cycles, any density, thresholds within +-3 of its weight, so that a wrong count of one check is visible
+    w = dict((x[0], x[1]) for x in I); st = [f'enp = 1; en1 = 1; en2 = 1; en2b = 1; if (i % 5 == 0) begin den = $urandom % 64; for (k = 0; k < {w["s"]}; k = k+1) s[k] = ($urandom % 64) < den; for (k = 0; k < {w["lut"]}; k = k+1) lut[k] = $urandom; kicked = ($urandom % 8) == 0; '+' '.join(f'thr[{13*k} +: 13] = $countones(s) + ($urandom % 7) - 3;' for k in range(3))+' end']
 for n, w, _ in O: s.append(f'wire [{w-1}:0] {n}_a, {n}_b;')
 con = lambda x: ', '.join([f'.{n}({n})' for n, w, _ in I]+[f'.{n}({n}_{x})' for n, w, _ in O])
-s += [f"reg clk, g; integer i, k, bad; {U['mod']} #({par}) a(.clk(clk), {con('a')}); unit b(.clk(clk), {con('b')});", 'reg [8*300:1] sf; initial if ($value$plusargs("sdf=%s", sf)) $sdf_annotate(sf, b);',
+s += [f"reg clk, g; integer i, k, bad, den; {U['mod']} #({par}) a(.clk(clk), {con('a')}); unit b(.clk(clk), {con('b')});", 'reg [8*300:1] sf; initial if ($value$plusargs("sdf=%s", sf)) $sdf_annotate(sf, b);',
  'initial begin bad = 0; clk = 0; g = 0; '+' '.join(f'{n} = 0;' for n, w, _ in I)+' #1000;', f'for (i = 0; i < {nc}; i = i+1) begin #1 clk = g; #300 '+'\n '.join(st)+f"\n #1 g = {U['ucg'] or 1}; #2698 clk = 0; #2000 if (i > {min(400, int(nc)//3)} && {{{', '.join(n+'_a' for n, w, _ in O)}}} !== {{{', '.join(n+'_b' for n, w, _ in O)}}}) bad = bad+1; end", '$display("RESULT %0d %0d", i, bad); $finish; end endmodule']
 open(f'{d}/tb.v', 'w').write('\n'.join(s)); v = open(f'{src}/unit.v').read()
 rtl = re.sub(r'wire (\[[^\]]*\]) x = ([^;]*), y;', r'wire \1 y; wire \1 x = \2;', open(f'{H}/rtl/{CFG[cfg]["kind"]}_units.sv').read()); open(f'{d}/rtl.sv', 'w').write(rtl)  # iverilog cannot parse the mixed declaration

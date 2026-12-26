@@ -1,0 +1,7 @@
+cfg,unit,die_um,cell_um2,drc,setup_ps,hold_ps,reg2reg_ps,out_ps,inp_setup_ps
+bp8c,bf_slice0_0,50.54x36.72,1227,0,240.45,4.97,472.59,af:219 flip:237 m:278 y:268,acte:-10 en1:-11 en2:80 ld:225 act_d:-42 ld_d:20 rsel:77 s:437 wsel:14
+bp8c,bf_phase,84.67x75.60,3894,0,93.57,9.23,189.44,act_d:376,en1:-26 en2:-54 en2b:-52 enp:116 s:398 thr:318
+p4f4c,ms_cnu0,29.81x36.72,726,0,265.66,6.63,278.95,clean:165 l:243 wr:523,first2:311 v2:-5 v3:-4 v4:-6 p:270 rd:384
+p4f4c,ms_cmem0,62.21x36.72,1526,0,407.05,-5.14,678.29,rd:281,re:-17 we:36 rsel:127 wd:105 wsel:3
+p4f4c,ms_col35,49.25x36.72,1166,0,204.22,130.17,,q:328,ld_m:167 ld_s:111 ld_w:27 ld_d:-59 wd:-72 we:147
+p4f4c,ms_col37,38.88x36.72,921,0,205.02,120.39,,q:326,ld_m:95 ld_s:71 ld_w:38 ld_d:-58 wd:-82 we:102
