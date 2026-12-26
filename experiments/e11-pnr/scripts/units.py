@@ -23,7 +23,7 @@ def ms_units(j, cfg):
         g = f'g_np[0].g_cnu[{z}]'
         U[f'ms_cmem{z}'] = dict(grp='cmem', mod='ms_cmem', count=ZF*P, par=dict(MB=WC, RW=RW, RR=rdr), ucg='we|re' if rdr else 'we',
             inp=[('we', 1, 'vv[S4]'), ('wsel', WC, 'wsel'), ('wd', RW, g+'.wr'), ('re', 1, 'vv[SR]'), ('rsel', WC, 'rsel')], out=[('rd', RW, g+'.rd')])
-        U[f'ms_cnu{z}'] = dict(grp='cnu', mod='ms_cnu', count=ZF*P, par=dict(W=W, QM=QM, QP=QP, NUM=0, SM=1, PIPE_Q=pq, PIPE_M=pm, PIPE_L=cfg.get('PIPE_L', 0), HOLE=cfg.get('HOLE', 1), LATCH=lat, DMX=dmx, INV=inv, TE=TE, LN=f"{4*W}'h{sum(n << (4*i) for i, n in enumerate(ln)):x}", **tabpar(cfg)), ucg='v2|v3',
+        U[f'ms_cnu{z}'] = dict(grp='cnu', mod='ms_cnu', count=ZF*P, par=dict(W=W, QM=QM, QP=QP, NUM=0, SM=1, PIPE_Q=pq, PIPE_M=pm, PIPE_L=cfg.get('PIPE_L', 0), HOLE=cfg.get('HOLE', 1), LATCH=lat, DMX=dmx, INV=inv, TE=TE, LN=f"{4*W}'h{sum(n << (4*i) for i, n in enumerate(ln)):x}", **tabpar(cfg)), ucg='v2|v3|v4' if cfg.get('PIPE_L') else 'v2|v3',
             inp=[('v2', 1, 'vv[S2]'), ('first2', 1, 't2[TW-1]'), ('rd', RW, g+'.rd'), ('used', W, f'used2[0 +: {W}]'), ('p', W*QP, g+'.cp'), ('v3', 1, 'vv[S3]'), ('used4', W, f'used4[0 +: {W}]'), ('v4', 1, 'vv[S4]'), ('ds', TE, 'g_np[0].ds')],
             out=[('wr', RW, g+'.wr'), ('l', TE*QP, g+'.cl'), ('clean', 1, f'clean[{z}]')])
     nb = j['nb']; ty = [N for N in sorted(set(no)) if no.count(N) > .1*nb]

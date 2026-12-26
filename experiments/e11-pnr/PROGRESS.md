@@ -8,3 +8,4 @@
 - 02:49 p4f4r 在 0.583 mm² 可繞，但 25 萬個 repeater 塞不進 14% 的 channel（detailed placement 15 分鐘未完成，已中止）；改用列距 9.72 µm、repeater 間距 220 µm。
 - 03:25 p4f4r（0.66 mm²、15 萬 repeater）detailed placement 20 分鐘仍卡在 shiftMove，中止；改 `--nodpl` 只做時序估計（repeater 未合法化）。
 - 03:35 RTL 負控制：把參考模型 REC 最後一項 8→7，p4f4q 4/4 frames 不符（檢查確實會失敗）。
+- 04:06 p4f4q 頂層時序完成（control 內 −543 為 early stop；資料路徑 −18 ps），energy11 可跑 bp8/p4f4/p4f4r/p4f4q；剩 p4r/p4 頂層、bp8 OpenROAD GR 複核、報告。
