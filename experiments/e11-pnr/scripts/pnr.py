@@ -7,7 +7,7 @@ import argparse, os, re, sys, subprocess, math, time, json
 import numpy as np
 from units import *
 a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('cu'); a.add_argument('--util', type=float, default=65); a.add_argument('--ar', type=float, default=1.); a.add_argument('--h', type=float, default=0); a.add_argument('--thr', type=int, default=1); a.add_argument('--tag', default=''); a.add_argument('--syn', default='')
-a.add_argument('--top', default='M5'); a.add_argument('--stop', default=''); a = a.parse_args(); W = os.path.abspath(a.work); cfg, n = a.cu.split(':'); C = CFG[cfg]; u = units(C, W)[0][n] if n in units(C, W)[0] else None
+a.add_argument('--imin', type=float, default=130, help='earliest input arrival, ps (hold)'); a.add_argument('--top', default='M5'); a.add_argument('--stop', default=''); a = a.parse_args(); W = os.path.abspath(a.work); cfg, n = a.cu.split(':'); C = CFG[cfg]; u = units(C, W)[0][n] if n in units(C, W)[0] else None
 S = os.path.dirname(W); PL = f'{S}/git/orfs/flow/platforms/asap7'; L = f'{W}/lib/asap7'; src = a.syn or next(p for p in (f'{S}/e9b/impl/asap7/{cfg}/{n}/syn.v', f'{W}/impl/asap7/{cfg}/{n}/syn.v') if os.path.exists(p))
 d = f'{W}/impl/{cfg}/{n}{a.tag}'; os.makedirs(d, exist_ok=True); PER = 1000
 # assumed arrival / required margins at the unit boundary (ps): first estimate of the neighbour's logic plus top-level wire; the real values are checked in xsta.py
@@ -20,7 +20,7 @@ read_liberty {L}/sta.lib
 CONS = f"""create_clock -name c -period {PER} [get_ports clk]
 set din {{}}; foreach p [all_inputs] {{ if {{[get_property $p full_name] ne "clk"}} {{lappend din $p}} }}
 set_input_delay -max {idl} -clock c $din
-set_input_delay -min 130 -clock c $din
+set_input_delay -min {a.imin:g} -clock c $din
 set_output_delay -max {odl} -clock c [all_outputs]
 set_output_delay -min -60 -clock c [all_outputs]
 set_input_transition 20 [all_inputs]

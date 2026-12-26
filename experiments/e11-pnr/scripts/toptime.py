@@ -22,6 +22,7 @@ def bnd(i):
 def val(i, k, port, bit): b = bnd(i); v = b[k].get(f'{port}[{bit}]') or b[k].get(port); return v[0] if v else b[k+'max'].get(port, -1e9)
 L = [l.split() for l in open(f'{d}/pins.txt')]; D = [list(map(float, l.split())) for l in open(f'{d}/len{s}.txt')]; nets = []; flin = collections.defaultdict(lambda: -1e9)
 for l, v in zip(L, D):
+    if l[1].startswith('ext.'): continue
     P = [(int(l[k]), l[k+1], int(l[k+2])) for k in range(2, len(l), 5)]; nets.append((l[1], P, v[1:]))
 W_ = collections.defaultdict(list); wire = lambda x: a.k*x+a.drv
 for t, P, v in nets:  # first pass: arrival at flane.d (transparent latch behind it)
