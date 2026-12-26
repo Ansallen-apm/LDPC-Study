@@ -7,16 +7,17 @@ DUMP = '''set f [open %s w]; set b [[[ord::get_db] getChip] getBlock]
 foreach n [$b getNets] { if {[$n getSigType] in {POWER GROUND}} continue; set o {}; foreach t [$n getBTerms] { lassign [$t getFirstPinLocation] ok x y; lappend o "@P [$t getName] [expr {[$t getIoType] eq {INPUT} ? 1 : 0}] $x $y PORT" }; foreach t [$n getITerms] { set i [$t getInst]; lassign [$t getAvgXY] ok x y; lappend o "[$i getName] [[$t getMTerm] getName] [expr {[$t isOutputSignal] ? 1 : 0}] $x $y [[$i getMaster] getName]" }; if {[llength $o] > 1} { puts $f "[expr {[$n getSigType] eq {CLOCK} ? {@C} : {}}][$n getName] [join $o " "]" } }
 close $f
 '''
-def mst(P):
-    """edges (parent, child, length), grown from pin 0"""
-    n = len(P); D = np.abs(P-P[0]).sum(1); par = np.zeros(n, int); inn = np.zeros(n, bool); inn[0] = True; e = []
-    for _ in range(n-1): d = np.where(inn, 1e30, D); j = int(d.argmin()); e.append((int(par[j]), j, float(d[j]))); inn[j] = True; q = np.abs(P-P[j]).sum(1); u = q < D; D = np.where(u, q, D); par = np.where(u, j, par)
+def mst(P, al=.5):
+    """edges (parent, child, length), grown from pin 0; Prim-Dijkstra trade-off: attach cost = edge + al * path length of the parent (al = 0: minimum spanning tree, whose
+    detours to single pins made the first version much too pessimistic). al = 0.5 was fixed before looking at results."""
+    n = len(P); D = np.abs(P-P[0]).sum(1).astype(float); K = D.copy(); par = np.zeros(n, int); inn = np.zeros(n, bool); inn[0] = True; e = []; pl = np.zeros(n)
+    for _ in range(n-1): j = int(np.where(inn, 1e30, K).argmin()); L = float(np.abs(P[j]-P[par[j]]).sum()); pl[j] = pl[par[j]]+L; e.append((int(par[j]), j, L)); inn[j] = True; q = np.abs(P-P[j]).sum(1)+al*pl[j]; u = q < K; K = np.where(u, q, K); par = np.where(u & ~inn, j, par)
     return e
 def spef(nets, pins, lens, base, ks):
     fam = {}; r_ = []
     for l, o in zip(open(pins), open(lens)):
         q = l.split(); P = np.array(q[2:]).reshape(-1, 5)[:, 3:].astype(float); L = float(o.split()[0])
-        if L > 0: t = sum(x[2] for x in mst(P)); fam[q[0]] = max(1., L/max(t, 8.64)); r_.append((L, t, fam[q[0]], q[1]))
+        if L > 0: t = sum(x[2] for x in mst(P, 0.)); fam[q[0]] = max(1., L/max(t, 8.64)); r_.append((L, t, fam[q[0]], q[1]))
     S = {}; drv = {}; CK = set()
     for l in open(nets):
         q = l.split(); ck = q[0].startswith('@C'); q[0] = q[0].removeprefix('@C'); CK.add(q[0]) if ck else None; T = [q[1+6*i:7+6*i] for i in range((len(q)-1)//6)]; T.sort(key=lambda x: -int(x[2])); S[q[0]] = T

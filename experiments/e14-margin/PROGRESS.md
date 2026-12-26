@@ -24,3 +24,5 @@ scratch：`/tmp/claude-0/s/274633766428/scratchpad/e14`（`. env.sh` 後執行�
   - iso 不靠 false path：單 cycle 計時時 phase.s +25、lane.d +44；`bf_synd.iso` 的 −550 是沒有暫存器的 pin 被當成 setup 端點的假值。
   - ×1.1 變差的原因：15 個 clock gate 後面的 CLK pin 322 ps（上限 320），repair_design 修不到，卻在別處插 buffer，setup 由 +2.5 掉到 −29。第 6 次改用 ICGx4。
 - p4f4d 第 5 次 netlist 對參考：hard／soft 共 8 點 0 不符，含 40＋34 個失敗幀。
+- 12:11 bp8d 第 6 次（extra, after the limit）完成：`sta_i6.odb`／`eval_i6`：×1.0／1.1／1.2 = 1013／955／889 MHz（T=1053 直接驗證 ×1.1 slack +2.9），hold +10.0／+8.9／+6.8，slew／cap 全部 0，合法。這是最終 bp8d。netlist 驗證 `log/fin_bf6.log`。
+- gr.cpp 加 GRMG（繞路視窗上限；預設不變）：原設定讓短線繞到 8 倍；設 1、40 次後 overflow bp8d 0.0038%、p4f4d 0.0007%。T3 兩種長度都報（`len_open.txt`、`len_open_m1.txt`）。
