@@ -66,13 +66,19 @@ inp += [f'{len(l)} '+' '.join(f'{i} {P(i, p, j, L)[0]:.2f} {P(i, p, j, L)[1]:.2f
 r = subprocess.run([f'{W}/fp'], input='\n'.join(inp)+'\n', capture_output=True, text=True); print(cfg, tag, f'{len(M)} macros, {R} rows, {Wd:.1f} x {R*pitch:.1f} um, cell/floorplan {cell/(Wd*R*pitch):.3f}, macro/floorplan {mblk/(Wd*R*pitch):.3f};', r.stderr.strip().replace('\n', '; '), 'exit', r.returncode, flush=True)
 pl = [l.split() for l in r.stdout.strip().split('\n')]; MG = 2.16  # die margin around the rows
 X = [round((float(p[0])+MG)/.054)*.054 for p in pl]; Y = [round((float(p[1])+MG+((2*H+gy-x['h'])/2 if x['dbl'] else 0))/.27)*.27 for p, x in zip(pl, M)]; O = [('R0', 'MY', 'MX', 'R180')[int(p[2])] for p in pl]; DW = round((Wd+2*MG)/.54)*.54; DH = round((R*pitch+2*MG)/.54)*.54
-with open(f'{d}/macros.lef', 'w') as f:
-    f.write('VERSION 5.8 ;\nBUSBITCHARS "[]" ;\nDIVIDERCHAR "/" ;\n')
-    for x in memo.values():
-        f.write(f"MACRO {x['name']}\n CLASS BLOCK ;\n ORIGIN 0 0 ;\n SIZE {x['w']:.3f} BY {x['h']:.3f} ;\n SYMMETRY X Y ;\n")
-        for p, (px, py) in x['pins'].items(): f.write(f" PIN {p}\n  DIRECTION {'OUTPUT' if x['dir'][p.split('[')[0]] == 'output' else 'INPUT'} ;\n  USE {'CLOCK' if p == 'clk' else 'SIGNAL'} ;\n  PORT\n   LAYER M6 ;\n    RECT {px-.064:.3f} {py-.016:.3f} {px+.064:.3f} {py+.016:.3f} ;\n  END\n END {p}\n")
-        f.write(' OBS\n'+''.join(f"  LAYER M{l} ;\n   RECT 0 0 {x['w']:.3f} {x['h']:.3f} ;\n" for l in range(1, 6))+f" END\nEND {x['name']}\n")
-    f.write('END LIBRARY\n')
+def pxy(i, port, j, L):
+    q = P(i, port, j, L); x = M[i]; o = O[i]; return X[i]+(x['w']-q[0] if o in ('MY', 'R180') else q[0]), Y[i]+(x['h']-q[1] if o in ('MX', 'R180') else q[1])
+with open(f'{d}/pins.txt', 'w') as f:  # one macro-to-macro net per line: net, bus type, then "macro port bit x y" with the driver first
+    for (b, t), l in zip(pnb, pn):
+        l = sorted(l, key=lambda q: (q[0], q[1]) != drv[b]); f.write(f'n{b} {t} '+' '.join('%d %s %d %.2f %.2f' % (i, p, j, *pxy(i, p, j, L)) for i, p, j, L in l)+'\n')
+if True:
+  with open(f'{d}/macros.lef', 'w') as f:
+      f.write('VERSION 5.8 ;\nBUSBITCHARS "[]" ;\nDIVIDERCHAR "/" ;\n')
+      for x in memo.values():
+          f.write(f"MACRO {x['name']}\n CLASS BLOCK ;\n ORIGIN 0 0 ;\n SIZE {x['w']:.3f} BY {x['h']:.3f} ;\n SYMMETRY X Y ;\n")
+          for p, (px, py) in x['pins'].items(): f.write(f" PIN {p}\n  DIRECTION {'OUTPUT' if x['dir'][p.split('[')[0]] == 'output' else 'INPUT'} ;\n  USE {'CLOCK' if p == 'clk' else 'SIGNAL'} ;\n  PORT\n   LAYER M6 ;\n    RECT {px-.064:.3f} {py-.016:.3f} {px+.064:.3f} {py+.016:.3f} ;\n  END\n END {p}\n")
+          f.write(' OBS\n'+''.join(f"  LAYER M{l} ;\n   RECT 0 0 {x['w']:.3f} {x['h']:.3f} ;\n" for l in range(1, 6))+f" END\nEND {x['name']}\n")
+      f.write('END LIBRARY\n')
 # ---- netlist: nets are n<bit>; constants are tied to one cell
 ports = m['ports']; pb = {}; al = []
 for p, v in ports.items():

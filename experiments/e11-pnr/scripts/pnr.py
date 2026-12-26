@@ -8,7 +8,7 @@ import numpy as np
 from units import *
 a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('cu'); a.add_argument('--util', type=float, default=65); a.add_argument('--ar', type=float, default=1.); a.add_argument('--h', type=float, default=0); a.add_argument('--thr', type=int, default=1); a.add_argument('--tag', default=''); a.add_argument('--syn', default='')
 a.add_argument('--top', default='M5'); a.add_argument('--stop', default=''); a = a.parse_args(); W = os.path.abspath(a.work); cfg, n = a.cu.split(':'); C = CFG[cfg]; u = units(C, W)[0][n] if n in units(C, W)[0] else None
-S = os.path.dirname(W); PL = f'{S}/git/orfs/flow/platforms/asap7'; L = f'{W}/lib/asap7'; src = a.syn or f'{S}/e9b/impl/asap7/{cfg}/{n}/syn.v'
+S = os.path.dirname(W); PL = f'{S}/git/orfs/flow/platforms/asap7'; L = f'{W}/lib/asap7'; src = a.syn or next(p for p in (f'{S}/e9b/impl/asap7/{cfg}/{n}/syn.v', f'{W}/impl/asap7/{cfg}/{n}/syn.v') if os.path.exists(p))
 d = f'{W}/impl/{cfg}/{n}{a.tag}'; os.makedirs(d, exist_ok=True); PER = 1000
 # assumed arrival / required margins at the unit boundary (ps): first estimate of the neighbour's logic plus top-level wire; the real values are checked in xsta.py
 IO = {'lane': (330, 300), 'flane': (280, 250), 'fix': (330, 300), 'slice': (330, 300), 'synd': (300, 330), 'weight': (400, 300), 'cnu': (300, 200), 'cmem': (300, 300), 'col': (300, 300)}

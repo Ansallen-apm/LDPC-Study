@@ -17,3 +17,6 @@ p4:ms_col37 --h 36.72
 p4f4:ms_lane4 --h 36.72
 bp8:bf_phase --h 75.6
 p4:ms_lane4 --h 75.6
+p4f4r:ms_col35 --h 36.72
+p4f4r:ms_col37 --h 36.72
+p4f4r:ms_lane4 --h 36.72

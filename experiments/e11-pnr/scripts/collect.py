@@ -8,19 +8,19 @@ def steiner(k): return {1: .667, 2: .667+.33, 3: 1.2, 4: 1.4}.get(k, .7124*math.
 def tot(txt):
     m = re.findall(r'^Total\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)\s+100', txt, re.M); s = re.findall(r'^Sequential\s+(\S+)\s+(\S+)', txt, re.M)
     return [tuple(map(float, x)) for x in m]
-def collect(W, lib, cfg, tag='', util=.65, wl=.5, rep=1.3, tree=1.0, repl=None, cw=None, fanlen=True):
+def collect(W, lib, cfg, tag='', util=.65, wl=.5, rep=1.3, tree=1.0, repl=None, cw=None, fanlen=True, base='impl/asap7'):
     C = CFG[cfg]; U, j = units(C, W); V = .7 if lib == 'asap7' else 1.1; cw = cw or (.1658 if lib == 'asap7' else .104)  # fF/um
     R = collections.defaultdict(lambda: collections.defaultdict(float)); A = collections.defaultdict(float); outt = {}; T = {}; seen = collections.defaultdict(float)
-    avail = {n: u for n, u in U.items() if os.path.exists(f"{W}/impl/{lib}/{cfg}/{u.get('same', n)}/{n}{tag}.jobs.json")}
+    avail = {n: u for n, u in U.items() if os.path.exists(f"{W}/{base}/{cfg}/{u.get('same', n)}/{n}{tag}.jobs.json")}
     full = collections.Counter(); got = collections.Counter()
     for n, u in U.items(): full[u['grp']] += u['count']
     for n, u in avail.items(): got[u['grp']] += u['count']
     gr = collections.Counter()  # per rber: only units that were simulated at that rber are scaled up
     for n, u in avail.items():
-        for r in {x[0] for x in json.load(open(f"{W}/impl/{lib}/{cfg}/{u.get('same', n)}/{n}{tag}.jobs.json"))['jobs']}: gr[(r, u['grp'])] += u['count']
+        for r in {x[0] for x in json.load(open(f"{W}/{base}/{cfg}/{u.get('same', n)}/{n}{tag}.jobs.json"))['jobs']}: gr[(r, u['grp'])] += u['count']
     if set(full) != set(got): raise FileNotFoundError(f'{lib} {cfg}{tag}: no result for {set(full)-set(got)}')
     for n, u in avail.items():
-        d = f"{W}/impl/{lib}/{cfg}/{u.get('same', n)}"; J = json.load(open(f'{d}/{n}{tag}.jobs.json'))['jobs']; P = tot(open(f'{d}/{n}_pwr{tag}.log').read()); assert len(P) == len(J), n
+        d = f"{W}/{base}/{cfg}/{u.get('same', n)}"; J = json.load(open(f'{d}/{n}{tag}.jobs.json'))['jobs']; P = tot(open(f'{d}/{n}_pwr{tag}.log').read()); assert len(P) == len(J), n
         k = u['count']*full[u['grp']]/got[u['grp']]; A[u['grp']] += k*float(re.findall(r'Design area (\S+)', open(f'{d}/place.log').read())[-1])
         cap = {}
         for b in re.split(r'(?m)^Net ', open(f'{d}/{n}{tag}_ports.txt').read())[1:]:
