@@ -30,10 +30,11 @@ int main(int argc, char **argv) {
     for (int e : n.ed) use[e]++; };
   vector<int> ord(nn); iota(ord.begin(), ord.end(), 0); auto bb = [&](int k) { int a = 1e9, b = -1, c = 1e9, d = -1; for (int q : N[k].cell) { a = min(a, q%NX); b = max(b, q%NX); c = min(c, q/NX); d = max(d, q/NX); } return b-a+d-c; }; vector<int> bs(nn); for (int k = 0; k < nn; k++) bs[k] = bb(k); stable_sort(ord.begin(), ord.end(), [&](int a, int b) { return bs[a] < bs[b]; });
   double ab = getenv("GRAB") ? atof(getenv("GRAB")) : .04; // give up after 3 iterations above this overflow
+  double mxm = getenv("GRMG") ? atof(getenv("GRMG")) : 1e9; // E14: limit of the search window around a net (bounded detours)
   pf = .5; for (int k : ord) route(N[k], .5, true); double t0 = clock(); double ov = 0; long wl = 0; int it;
   for (it = 0;; it++) { ov = 0; wl = 0; for (int e = 0; e < 2*NC; e++) { wl += use[e]; if (use[e] > cap[e]) { ov += use[e]-cap[e]; } } fprintf(stderr, "it %d wl %.4g um overflow %.0f (%.3f%% of use)\n", it, wl*g, ov, 100*ov/wl); if (it >= nit || ov < 1 || (it >= 3 && ov > ab*wl)) break;
     for (int e = 0; e < 2*NC; e++) if (use[e] > cap[e]) hist[e] += min(1., .3*(use[e]-cap[e])/max<double>(4, cap[e])+.05); pf *= 1.5; if (pf > 60) pf = 60;
-    for (int k : ord) { bool h = false; for (int e : N[k].ed) if (use[e] > cap[e]) { h = true; break; } if (!h) continue; for (int e : N[k].ed) use[e]--; route(N[k], 1+it*.5); } }
+    for (int k : ord) { bool h = false; for (int e : N[k].ed) if (use[e] > cap[e]) { h = true; break; } if (!h) continue; for (int e : N[k].ed) use[e]--; route(N[k], min(mxm, 1+it*.5)); } }
   double sc = 0, su = 0, mx = 0; int full = 0, ne = 0; for (int e = 0; e < 2*NC; e++) if (cap[e] > 0) { sc += cap[e]; su += use[e]; ne++; mx = max(mx, use[e]/(double)cap[e]); full += use[e] > .9*cap[e]; }
   fprintf(stderr, "RESULT wl_um %.6g overflow_pct %.4f overflow %.0f mean_use %.4f full90 %.4f max %.2f iters %d\n", wl*g, 100*ov/wl, ov, su/sc, full/(double)ne, mx, it);
   // lengths: tree distance from the driver, plus the offsets inside the end cells

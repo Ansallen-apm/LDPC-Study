@@ -20,3 +20,7 @@ scratch：`/tmp/claude-0/s/274633766428/scratchpad/e14`（`. env.sh` 後執行�
 - 11:30 bp8d 新 RTL 驗證：兩張表（seeds 4133／4134）0 不符，含 121 個失敗幀；負控制（anygate 漏看 af[0]）20／20 幀不符。前提成立。
 - 11:34 p4f4d 第 5 次（extra, after the limit；`sloweco.py`，`sta_i5.odb`，`eval_i5`）：×1.0 slew／cap 違規 0／0、合法，但 hold −28.7（ld_d）、setup 只有 1 條控制路徑 −37 → 964 MHz；×1.1／×1.2 = 907／852 MHz。**仍未收斂，停止，沒有第 6 次。**
 - 11:35 bp8d 第 5 次（extra, after the limit）開跑：事前估計（fpt.py，×1.1）各組最差 en +18、phase +23、slice.s +37、lane +66、synd.f +73 ps，預期可收；`sta_i5.log`。
+- 11:55 bp8d 第 5 次（extra, after the limit）完成，`sta_i5.odb`／`eval_i5`：×1.0 setup 1007 MHz、hold +8.8、slew／cap 0／0、合法 → T1 五項在加跑中成立（事前登記判定仍是未達）；×1.1／×1.2 = 945／881 MHz，×1.1 差 5 MHz。
+  - iso 不靠 false path：單 cycle 計時時 phase.s +25、lane.d +44；`bf_synd.iso` 的 −550 是沒有暫存器的 pin 被當成 setup 端點的假值。
+  - ×1.1 變差的原因：15 個 clock gate 後面的 CLK pin 322 ps（上限 320），repair_design 修不到，卻在別處插 buffer，setup 由 +2.5 掉到 −29。第 6 次改用 ICGx4。
+- p4f4d 第 5 次 netlist 對參考：hard／soft 共 8 點 0 不符，含 40＋34 個失敗幀。
