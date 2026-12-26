@@ -5,7 +5,7 @@
  4 setup repair with signal RC x --rc   5 legalise, repair of max slew and max cap, until no violation is left (at most --fix rounds)
  6 hold repair with RC x 1.0 and margin --hm, then step 5 again. Evaluate the result with topeval.py."""
 import argparse, json, os, re, subprocess, time, maclib
-a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('cfg'); a.add_argument('tag'); a.add_argument('--out', default='_x'); a.add_argument('--len', type=float, default=200); a.add_argument('--rc', type=float, default=1.1); a.add_argument('--T', type=float, default=1000); a.add_argument('--skew', default=''); a.add_argument('--hm', type=float, default=15); a.add_argument('--sm', type=float, default=20, help='slew margin, percent'); a.add_argument('--fix', type=int, default=4); a.add_argument('--tns', type=float, default=40); a.add_argument('--buf', default='BUFx12f'); a.add_argument('--density', default='0.6'); a.add_argument('--weak', action='store_true', help='use smaller buffers for the hold and slew repair after legalisation'); a.add_argument('--opt', type=int, default=0, help='rounds of useful-skew optimisation (skewopt.py) for the types in --skew; chains must be three HB*/BUFx4f cells and a last BUFx4f'); a.add_argument('--stage', default='all'); a = a.parse_args()
+a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('cfg'); a.add_argument('tag'); a.add_argument('--out', default='_x'); a.add_argument('--len', type=float, default=200); a.add_argument('--rc', type=float, default=1.1); a.add_argument('--T', type=float, default=1000); a.add_argument('--skew', default=''); a.add_argument('--hm', type=float, default=15); a.add_argument('--sm', type=float, default=20, help='slew margin, percent'); a.add_argument('--fix', type=int, default=4); a.add_argument('--tns', type=float, default=40); a.add_argument('--buf', default='BUFx12f'); a.add_argument('--density', default='0.6'); a.add_argument('--weak', action='store_true', help='use smaller buffers for the hold and slew repair after legalisation'); a.add_argument('--opt', type=int, default=0, help='rounds of useful-skew optimisation (skewopt.py) for the types in --skew; chains must be three HB*/BUFx4f cells and a last BUFx4f'); a.add_argument('--stage', default='all'); a.add_argument('--hm0', type=float, default=5); a = a.parse_args()
 W = os.path.abspath(a.work); S = os.path.dirname(W); PL = f'{S}/git/orfs/flow/platforms/asap7'; d = f'{W}/top/{a.cfg}/{a.tag}'; I = json.load(open(f'{d}/info.json')); o = f'{d}/sta{a.out}'; maclib.write(W, a.cfg, d, a.T, f'{o}.lib')
 N = open(f'{d}/net.v').read(); al = dict((y, x) for x, y in re.findall(r'(?m)^wire \w+; BUFx12f_ASAP7_75t_R nb\d+ \(\.A\((\w+)\), \.Y\((\w+)\)\);$', N)); N = re.sub(r'(?m)^wire \w+; BUFx12f_ASAP7_75t_R nb\d+ \(.*\n', '', N); rs = lambda x: rs(al[x]) if x in al else x; N = re.sub(r'\b(n\w+)\b', lambda m: rs(m[1]), N)  # E15: without the helper buffers of nets.py; rins.py isolates branches itself
 SK = dict(x.split(':') for x in a.skew.split(';') if x); add = ''
@@ -72,13 +72,16 @@ estimate_parasitics -placement; rep "B after clock tree"
 write_db {o}_b.odb
 {skw}
 proc viol {{}} {{ with_output_to_variable s {{report_check_types -max_slew -max_capacitance -violators}}; set b [[[ord::get_db] getChip] getBlock]; set f [open {o}.viol w]; foreach l [split $s "\\n"] {{ if {{[regexp {{^ *(\\S+)/(\\S+) .*VIOL}} $l x i p]}} {{ set z [$b findInst $i]; if {{$z ne "NULL"}} {{ set t [$z findITerm $p]; if {{$t ne "NULL" && [$t getNet] ne "NULL"}} {{ puts $f [[$t getNet] getName] }} }} }} }}; close $f }}
+use {{BUFx4f BUFx6f BUFx12f BUFx16f}}
+rc 1.0; estimate_parasitics -placement; rep "H estimate"
+set_false_path -from [get_pins m*/clk]; catch {{repair_timing -setup -repair_tns {a.tns}}} e; puts $e; reset_path -from [get_pins m*/clk]; own_legal; estimate_parasitics -placement; rep "H paths from control flops repaired"
+catch {{repair_timing -hold -hold_margin {a.hm0} -allow_setup_violations}} e; puts $e; own_legal
 for {{set h 0}} {{$h < {a.fix}}} {{incr h}} {{
-  use {{BUFx4f BUFx6f BUFx12f BUFx16f}}
-  rc 1.0; estimate_parasitics -placement; rep "H$h estimate"
-  catch {{repair_timing -hold -hold_margin {a.hm} -allow_setup_violations}} e; puts $e; own_legal
   routed 1.0; rep "R$h routed"
   if {{$::viol == 0 && [string trim $::hold] >= 0}} break
+  if {{$h == {a.fix}-1}} break
   if {{$::viol > 0}} {{ viol; set ::env(RPRE) "rc$h"; insert --only {o}.viol; routed 1.0; rep "V$h routed after new repeaters" }}
+  if {{[string trim $::hold] < 0}} {{ catch {{repair_timing -hold -hold_margin {a.hm} -allow_setup_violations}} e; puts $e; own_legal }}
 }}
 puts "=== CHECK"
 report_design_area

@@ -6,3 +6,6 @@ scratch：`/tmp/claude-0/s/274633766428/scratchpad/e15`（`. env.sh` 後執行�
 - 13:31 只有擺放＋繞線的試跑（`rtop.py --stage place`，沒有時序，不計次）：repeater 放在路徑上之後，分段重繞 12 秒收斂，bp8d overflow 0.002%（E14 是 4%）；整條線 31/21%：bp8d 0.039%、p4f4d 0.059%。
 - 13:31 兩顆第 1 次迭代開跑（`rtop.py … --out _i1`）。
 - 13:46 bp8d 第 1 次：繞線長度 ×1.0 setup −166、hold −12.7（`sta_i1`）。
+- 14:12 bp8d 第 1 次最終：T_min 1281 ps（780 MHz），hold −12.7，slew/cap 0，overflow 0.003/0.096%。原因：af、bf_synd.q 的線繞遠（路徑 1.36–1.5 mm，直線只有 0.6 mm）。
+- 14:29 p4f4d 第 1 次最終：1352 ps（740 MHz），hold −37，slew 210，overflow 0.61/1.46%（不可繞）。原因：hold 邊際 35 ps 用估計線長插了 8214 顆緩衝，全擠在中央控制區；ld_d 繞 3 mm。
+- 14:50 繞線器改：關鍵網走最短路徑樹（GRPDC=1）、每類匯流排給路徑長上限（超過者優先）、af 直達。bp8d 試跑 bf_synd.q p99 1155→895 µm、af 1356→765 µm，overflow 31/21 0.075%。只影響 repeater 插入時的繞線；檢查用的繞線設定不變。
