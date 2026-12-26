@@ -1,0 +1,6 @@
+bp8c:bf_phase --h 75.6 --util 60
+bp8c:bf_slice0_0 --h 36.72
+p4f4c:ms_cmem0 --h 36.72
+p4f4c:ms_cnu0 --h 36.72
+p4f4c:ms_col35 --h 36.72 --imin 300
+p4f4c:ms_col37 --h 36.72 --imin 300
