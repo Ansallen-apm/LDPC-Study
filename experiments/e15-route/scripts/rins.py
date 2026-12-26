@@ -18,7 +18,7 @@ for n, ck, T in N:
     A.append((R, cm, 1e5 if skip else LAMN if ld else LB.get(f"{t}.{d[1].split('[')[0]}", LAM), G.isck(n, ck))); sel.append(not skip)
 with open(base+'.att', 'w') as f:
     for (n, ck, T), a in zip(N, A): f.write('%g %g %g %d ' % a+' '.join('%.2f' % pc(t) for t in T[1:])+'\n')
-R = G.route(W, N, I, base, uses=((.31, .21),) if only is None else ((.2, .15),), env=dict(GRATT=base+'.att', GRBUF=base+'.buf')); nb = nn = 0
+R = G.route(W, N, I, base, uses=((.31, .21),) if only is None else ((.2, .15),), env=dict(GRATT=base+'.att', GRBUF=base+'.buf'), cache=only is None); nb = nn = 0
 with open(base+'.eco.tcl', 'w') as f:
     for (n, ck, T), s, l in zip(N, sel, open(base+'.buf')):
         v = l.split(); k = int(v[0])

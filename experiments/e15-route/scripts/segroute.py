@@ -13,7 +13,7 @@ def load(f):
         q = l.split(); ck = q[0].startswith('@C'); T = [(q[i], q[i+1], q[i+2] == '1', int(q[i+3])/1e3, int(q[i+4])/1e3, q[i+5]) for i in range(1, len(q), 6)]; T.sort(key=lambda x: not x[2])
         if T[0][2]: N.append((q[0].removeprefix('@C'), ck, T))
     return N
-def route(W, N, I, base, uses=((.2, .15), (.31, .21)), env={}):
+def route(W, N, I, base, uses=((.2, .15), (.31, .21)), env={}, cache=False):
     """routes at each unit usage in parallel; returns the summaries; the trees of the first usage are in base.tree"""
     ps = []; own = 'GRATT' not in env; env = dict(env)
     if own:  # clock nets have priority (short, direct routes)
@@ -23,6 +23,7 @@ def route(W, N, I, base, uses=((.2, .15), (.31, .21)), env={}):
         with open(f'{base}.gin{i}', 'w') as f:
             f.write(f"{I['W']} {I['H']} {GC} {IT} {len(I['items'])} {len(N)} {ch[0]:.3f} {ch[1]:.3f} {mc[0]:.3f} {mc[1]:.3f}\n"+''.join(f"{m['x']:.2f} {m['y']:.2f} {m['w']:.2f} {m['h']:.2f}\n" for m in I['items']))
             for n, ck, T in N: f.write(f'{len(T)} '+' '.join(f'{t[3]:.3f} {t[4]:.3f}' for t in T)+'\n')
+        if cache: import hashlib; os.makedirs(f'{W}/rcache', exist_ok=True); env['GRCACHE'] = f"{W}/rcache/{hashlib.md5(open(f'{base}.gin{i}', 'rb').read()+json.dumps(SET).encode()).hexdigest()}"
         ps.append(subprocess.Popen([f'{W}/gr'], stdin=open(f'{base}.gin{i}'), stdout=subprocess.DEVNULL, stderr=open(f'{base}.gr{i}.log', 'w'), env=dict(os.environ, **SET, **env, **({'GRTREE': base+'.tree'} if i == 0 else {}))))
     R = {}
     for i, p in enumerate(ps): assert p.wait() == 0, base; r = re.search(r'RESULT (.*)', open(f'{base}.gr{i}.log').read())[1].split(); R['%g/%g' % (100*uses[i][0], 100*uses[i][1])] = dict(zip(r[::2], map(float, r[1::2]))); os.remove(f'{base}.gin{i}')
