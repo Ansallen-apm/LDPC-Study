@@ -14,7 +14,7 @@ if neg:  # swap one 2-input gate in the middle of the netlist: AND2 -> OR2, NAND
         m = list(re.finditer(a_, v))
         if m: q = m[len(m)//2]; v = v[:q.start()]+b_+v[q.end():]; print('negative control:', a_, '->', b_, v[q.start():q.start()+90].replace('\n', ' ')); break
 open(f'{d}/unit.v', 'w').write(v); shutil.copy(f'{src}/rcx.log', f'{d}/place.log')
-U = units(CFG[cfg], W)[0]; names = [n for n, u in U.items() if u.get('same', n) == unit or (os.path.exists(f'{W}/../e9b/impl/asap7/{cfg}/{n}/syn.v') and os.path.exists(f'{W}/../e9b/impl/asap7/{cfg}/{unit}/syn.v') and open(f'{W}/../e9b/impl/asap7/{cfg}/{n}/syn.v').read() == open(f'{W}/../e9b/impl/asap7/{cfg}/{unit}/syn.v').read())]
+C9 = {'bp8c': 'bp8', 'p4f4c': 'p4f4'}.get(cfg, cfg); U = units(CFG[cfg], W)[0]; names = [n for n, u in U.items() if u.get('same', n) == unit or (os.path.exists(f'{W}/../e9b/impl/asap7/{C9}/{n}/syn.v') and os.path.exists(f'{W}/../e9b/impl/asap7/{C9}/{unit}/syn.v') and open(f'{W}/../e9b/impl/asap7/{C9}/{n}/syn.v').read() == open(f'{W}/../e9b/impl/asap7/{C9}/{unit}/syn.v').read())]
 for n in names:  # units with identical netlists but their own stimulus use the same layout
     b = U[n].get('same', n)
     if b != unit:

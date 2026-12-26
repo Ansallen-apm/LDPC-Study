@@ -34,7 +34,7 @@ def terms(base, only=None):
     return R, T, O, A, sorted(n for n in use if f'{W}/rt/' not in use[n])
 def frames(): F = json.load(open(f'{W}/dump/{cfg}/0.004/frames.json')); return F['frames'], (F['avg_slots']/j['mb'] if F['dec'] == 'ms' else F['avg_iter'])
 def run():
-    R, T, O, A, est = terms('rt'); nf, it = frames(); I = json.load(open(f'{d}/info.json')); s = '_open' if a.open else ''; wl = collections.defaultdict(float); nn = collections.Counter(); nr = collections.Counter(); sj = json.load(open(f'{d}/sta.json')) if os.path.exists(f'{d}/sta.json') else {}; SP = {'bp8c': 223}.get(cfg, 89)  # um of wire per repeater as inserted by repair_design (bp8 / p4f4r runs)
+    R, T, O, A, est = terms('rt'); nf, it = frames(); I = json.load(open(f'{d}/info.json')); s = '_open' if a.open else ''; wl = collections.defaultdict(float); nn = collections.Counter(); nr = collections.Counter(); sj = json.load(open(f'{d}/sta.json')) if os.path.exists(f'{d}/sta.json') else {}; SP = {'bp8c': 225, 'p4f4c': int(__import__("os").environ.get("SPMS", 362))}.get(cfg, 89)  # E13: routed length per inserted repeater; um of wire per repeater as inserted by repair_design (bp8 / p4f4r runs)
     typ = {'bf_synd': 'synd', 'bf_slice': 'slice', 'bf_flane': 'flane', 'rdlane': 'lane', 'orlane': 'lane', 'ms_appcol': 'col', 'ms_colsel': 'col', 'ms_cnu': 'cnu', 'ms_cmem': 'cmem', 'bf_phase': 'weight'}; m = {f'm{i}': x for i, x in enumerate(I['items'])}
     for l, v in zip(open(f'{d}/pins.txt'), open(f'{d}/len{s}.txt')):
         q = l.split(); g, x = q[1].split('.')
