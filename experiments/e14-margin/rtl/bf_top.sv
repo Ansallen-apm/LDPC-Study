@@ -67,7 +67,7 @@ module bf_top #(parameter int `BF_PARAMS)
       rdlane #(.Z(Z), .B(1), .N(N), .REG(1), .ORD(ORD)) u_rd(.clk(clk), .en(v1), .d(di), .sel(sel[e*CN +: N]), .sh(shr[e*SW +: SW]), .q(sl[e*Z +: Z]));
       wire v3c; dffone u_v3(.CK(clk), .D(v2 | ld2), .Q(v3c)); // own copy: the latch enable has only half a cycle
       // E14: latch and destination selection stay closed when no bit of this column flipped (af: registered in the slices, valid in the cycle of v3)
-      wire fen; wire [N-1:0] dsg; assign fen = v3c & (|af_c[P*(Z/CH) +: Z/CH]); assign dsg = ds & {N{|af_c[P*(Z/CH) +: Z/CH]}};
+      wire fen; wire [N-1:0] dsg; anygate #(.N(N)) u_ag(.af(af_c[P*(Z/CH) +: Z/CH]), .v(v3c), .s(ds), .en(fen), .so(dsg)); // needs Z/CH = 8
       bf_flane #(.Z(Z), .N(N), .DMX(1), .ORD(ORD)) u_fl(.clk(clk), .en(fen), .d(flip[P*Z +: Z]), .sh(s3), .sel(dsg), .q(fd[e*CN*Z +: N*Z]));
     end
   end

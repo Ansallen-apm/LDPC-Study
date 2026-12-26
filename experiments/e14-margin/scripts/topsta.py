@@ -13,6 +13,18 @@ for i, x in enumerate(I['items']):
     m_ = re.search(rf'(?m)^\S+ m{i} \(.*$', N); ck = re.search(r'\.clk\(\{?(\w+)', m_[0])[1]; t = re.sub(r'\.clk\(\{?(\w+)\}?\)', f'.clk(sk{i}_end)', m_[0]); ch = SK[x['type']].split(','); N = N.replace(m_[0], t)
     for k, b in enumerate(ch): o_ = f'sk{i}_end' if k == len(ch)-1 else f'sk{i}_{k}'; add += f"wire {o_}; {b}_ASAP7_75t_R skb{i}_{k} (.A({ck if k == 0 else f'sk{i}_{k-1}'}), .Y({o_}));\n"
 j_ = N.index('TIELOx1'); open(f'{o}.v', 'w').write(N[:j_]+add+N[j_:])
+# gates of the flane enable next to the pin: the long way from the slices is then driven by repeaters only
+gp = ''
+if a.cfg[:2] == 'bp':
+    cg = {}; dr = {}
+    for m_ in re.finditer(r'(?m)^((?:AND2|NOR2|NAND4)\w*) (c\d+) \((.*)\);$', N): p_ = dict(re.findall(r'\.(\w+)\((\w+)\)', m_[3])); cg[m_[2]] = p_; dr[p_['Y']] = m_[2]
+    lef_ = open(f'{d}/macros.lef').read()
+    for i, x in enumerate(I['items']):
+        if x['type'] != 'bf_flane': continue
+        l_ = re.search(rf'(?m)^\S+ m{i} \(.*$', N)[0]; b_ = re.search(rf"MACRO {x['master']}\n(.*?)END {x['master']}\n", lef_, re.S)[1]; q_ = re.search(r' PIN en\n.*?RECT (\S+) (\S+) (\S+) (\S+)', b_, re.S); px, py = (float(q_[1])+float(q_[3]))/2, (float(q_[2])+float(q_[4]))/2
+        px = x['x']+(x['w']-px if x['o'] in ('MY', 'R180') else px); py = x['y']+(x['h']-py if x['o'] in ('MX', 'R180') else py); e_ = dr[re.search(r'\.en\((\w+)\)', l_)[1]]; y_ = cg[e_]['B']; g_ = [e_, dr[y_]]+[dr[cg[dr[y_]][k]] for k in 'ABCD']+[c for c, p_ in cg.items() if p_.get('B') == y_ and c != e_]
+        for c in g_: gp += f'pg $b {c} {px:.3f} {py:.3f}\n'
+    gp = 'proc pg {b n x y} { set i [$b findInst $n]; $i setLocation [expr round($x*1000)] [expr round($y*1000)]; $i setPlacementStatus PLACED }\nset b [[[ord::get_db] getChip] getBlock]\n'+gp
 ALLB = ['BUFx4', 'BUFx4f', 'BUFx5', 'BUFx6f', 'BUFx8', 'BUFx10', 'BUFx12', 'BUFx12f', 'BUFx16f', 'BUFx24']; bufs = a.buf.split(',')
 open(f'{o}.tcl', 'w').write(f"""read_lef {PL}/lef/asap7_tech_1x_201209.lef
 read_lef {PL}/lef/asap7sc7p5t_28_R_1x_220121a.lef
@@ -21,7 +33,7 @@ read_liberty {W}/lib/asap7/sta.lib
 read_liberty {o}.lib
 proc own_legal {{}} {{
   set b [[[ord::get_db] getChip] getBlock]; set bl {{}}; set ce {{}}; set in {{}}
-  foreach i [$b getInsts] {{ set m [$i getMaster]; set bb [$i getBBox]; if {{[$i isFixed]}} {{ lappend bl "[$bb xMin] [$bb yMin] [$bb xMax] [$bb yMax]" }} else {{ lappend in $i; lappend ce "[$bb xMin] [$bb yMin] [$m getWidth] [regexp {{^(clkbuf|skb|c[0-9]+$|kf)}} [$i getName]]" }} }}
+  foreach i [$b getInsts] {{ set m [$i getMaster]; set bb [$i getBBox]; if {{[$i isFixed]}} {{ lappend bl "[$bb xMin] [$bb yMin] [$bb xMax] [$bb yMax]" }} else {{ lappend in $i; lappend ce "[$bb xMin] [$bb yMin] [$m getWidth] [regexp {{^(clkbuf|skb|c[0-9]+$|kf|ki)}} [$i getName]]" }} }}
   set r [$b getDieArea]; set f [open {o}.lgin w]; puts $f "[$r xMax] [$r yMax] [llength $bl] [llength $ce] [llength [$b getRows]]"; foreach r [$b getRows] {{ set bb [$r getBBox]; puts $f "[$bb xMin] [$bb yMin] [$bb xMax] [expr {{[$r getOrient] eq "MX"}}]" }}; puts $f [join $bl "\\n"]; puts $f [join $ce "\\n"]; close $f
   catch {{exec {W}/legal < {o}.lgin > {o}.lgout 2> {o}.lgerr}}; set f [open {o}.lgerr]; puts [read $f]; close $f; set f [open {o}.lgout]
   foreach i $in {{ gets $f l; lassign $l x y r; if {{$x >= 0}} {{ $i setOrient [expr {{$r ? "MX" : "R0"}}]; $i setLocation $x $y; $i setPlacementStatus PLACED }} }}; close $f; file delete {o}.lgin {o}.lgout {o}.lgerr
@@ -49,10 +61,9 @@ source {PL}/setRC.tcl
 rc {a.rc}
 global_placement -skip_io -density {a.density} -bin_grid_count 256 -overflow 0.2
 place_pins -hor_layers {{M4 M6 M8}} -ver_layers {{M5 M7 M9}}
-estimate_parasitics -placement
+{gp}estimate_parasitics -placement
 use {{{' '.join(bufs)}}}
-rsz::repair_design_cmd {a.len} {a.sm} {a.sm} 0
-estimate_parasitics -placement
+for {{set k 0}} {{$k < 4}} {{incr k}} {{ rsz::repair_design_cmd {a.len} {a.sm} {a.sm} 0; estimate_parasitics -placement; rep "A.$k"; if {{$::viol < 3}} break }}
 rep "A repeaters, ideal clock"
 use {{{' '.join(bufs)} BUFx8 BUFx12f}}
 clock_tree_synthesis -clk_nets clk -root_buf BUFx12f_ASAP7_75t_R -buf_list "BUFx8_ASAP7_75t_R BUFx12f_ASAP7_75t_R" -sink_clustering_enable -sink_clustering_size 30 -sink_clustering_max_diameter 60 -balance_levels

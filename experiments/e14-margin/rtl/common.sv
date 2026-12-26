@@ -47,6 +47,8 @@ endmodule
 // One flop as a library cell in synthesis, so that intentional copies are not merged.
 `ifndef SYNTH
 module dffone(input wire CK, input wire D, output logic Q); always_ff @(posedge CK) Q <= D; endmodule
+// E14: flip-any gate of one write lane: OR of the eight slice flags, gates the latch enable and the destination selection. One hand-mapped copy per lane.
+module anygate #(parameter int N = 5)(input wire [7:0] af, input wire v, input wire [N-1:0] s, output wire en, output wire [N-1:0] so); assign en = v & (|af); assign so = s & {N{|af}}; endmodule
 `endif
 
 // Latches transparent while clk is low and en is set; en must settle in the high phase. In RTL simulation the held value is a flop, which is

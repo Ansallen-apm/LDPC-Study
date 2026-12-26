@@ -5,7 +5,7 @@ destinations) get a width scaled with the cell area of the extra selector inputs
 Writes WORK/top/CONFIG/TAG/: macros.lef (M1-M5 blocked, pins on M6), net.v, place.tcl, info.json (macro list, buses, HPWL)."""
 import argparse, json, re, os, sys, subprocess, collections, math, numpy as np
 from units import *
-a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('cfg'); a.add_argument('--gx', type=float, default=2.16); a.add_argument('--gy', type=float, default=4.32); a.add_argument('--mv', type=int, default=30); a.add_argument('--seed', type=int, default=1); a.add_argument('--ar', type=float, default=1); a.add_argument('--tag', default=''); a.add_argument('--fill', type=float, default=.985); a.add_argument('--syn', default=''); a.add_argument('--wt', default='', help='placement weight per bus type, e.g. bf_slice.flip:3'); a.add_argument('--star', default='', help='bus type driven by one buffer per die quadrant, e.g. bf_phase.act'); a = a.parse_args()
+a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('cfg'); a.add_argument('--gx', type=float, default=2.16); a.add_argument('--gy', type=float, default=4.32); a.add_argument('--mv', type=int, default=30); a.add_argument('--seed', type=int, default=1); a.add_argument('--ar', type=float, default=1); a.add_argument('--tag', default=''); a.add_argument('--fill', type=float, default=.985); a.add_argument('--syn', default=''); a.add_argument('--wt', default='', help='placement weight per bus type, e.g. bf_slice.flip:3'); a.add_argument('--star', default='', help='bus type driven by one buffer per die quadrant, e.g. bf_phase.act'); a.add_argument('--tim', default='', help='bp8d: weight and limits (um) of the timing terms: w,flip+flane.q,synd-lane,synd-phase,lane-slice'); a = a.parse_args()
 W = os.path.abspath(a.work); cfg = a.cfg; C = CFG[cfg]; H = 36.72; tag = a.tag or f'g{a.gx:g}_{a.gy:g}'; T = f'{W}/top/{cfg}'; d = f'{T}/{tag}'; os.makedirs(d, exist_ok=True)
 m = json.load(open(f'{T}{a.syn}/top.json'))['modules']['top']; J = json.load(open(f'{W}/gen/{tab(C)}.json')); I2 = lambda s: int(s, 2) if isinstance(s, str) else s
 # ---- unit library: (module, key) -> hardened unit, its key, um2 of cells per extra source
@@ -63,6 +63,22 @@ inp = [f'{Wd:.4f} {R} {H} {gx} {gy} {len(M)} {len(bus)} {len(pn)} {a.seed} {a.mv
 inp += [f'{w} {len(s)} '+' '.join(map(str, s)) for s, w in bus.items()]
 P = lambda i, port, j, L: M[i]['pins'][f'{port}[{j}]' if L > 1 else port]
 inp += [f'{len(l)} '+' '.join(f'{i} {P(i, p, j, L)[0]:.2f} {P(i, p, j, L)[1]:.2f}' for i, p, j, L in l) for l in pn]
+tt = []
+if a.tim:  # distances centre to centre; see fp.cpp
+    tw, l1, l2, l3, l4 = map(float, a.tim.split(',')); ty = [x['type'] for x in M]; C1, C2, C3, C4 = ({} for _ in range(4)); put = lambda D_, k, v: D_.setdefault(k, set()).add(v)
+    for (b, t), l in zip(pnb, pn):
+        di = drv[b][0]
+        for x in l:
+            if x[0] == di: continue
+            u = ty[x[0]]
+            if t == 'bf_slice.flip' and u == 'bf_flane': put(C1, x[0], di)
+            elif t == 'bf_flane.q': put(C2, di, x[0])
+            elif t == 'bf_synd.q' and u in ('rdlane', 'bf_phase'): put(C3, x[0], di)
+            elif t == 'rdlane.q': put(C4, di, x[0])
+    for i in C1: tt.append((l1, tw, i, C1[i], C2[i]))
+    for i in C3: tt.append((l2 if ty[i] == 'rdlane' else l3, tw, i, (), C3[i]))
+    for i in C4: tt.append((l4, tw, i, (), C4[i]))
+inp.append(str(len(tt))); inp += [f'{l} {w} {len(p)} {len(q)} {i} '+' '.join(map(str, list(p)+list(q))) for l, w, i, p, q in tt]
 r = subprocess.run([f'{W}/fp'], input='\n'.join(inp)+'\n', capture_output=True, text=True); print(cfg, tag, f'{len(M)} macros, {R} rows, {Wd:.1f} x {R*pitch:.1f} um, cell/floorplan {cell/(Wd*R*pitch):.3f}, macro/floorplan {mblk/(Wd*R*pitch):.3f};', r.stderr.strip().replace('\n', '; '), 'exit', r.returncode, flush=True)
 pl = [l.split() for l in r.stdout.strip().split('\n')]; MG = 2.16  # die margin around the rows
 X = [round((float(p[0])+MG)/.054)*.054 for p in pl]; Y = [round((float(p[1])+MG+((2*H+gy-x['h'])/2 if x['dbl'] else 0))/.27)*.27 for p, x in zip(pl, M)]; O = [('R0', 'MY', 'MX', 'R180')[int(p[2])] for p in pl]; DW = round((Wd+2*MG)/.54)*.54; DH = round((R*pitch+2*MG)/.54)*.54

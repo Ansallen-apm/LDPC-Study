@@ -3,7 +3,7 @@
 (directly or through inverters and buffers) and whose macro sinks span more than --span um (half perimeter) is split into k spatial clusters; every cluster
 gets its own copy of the flop and its inverter, with the same data input. No change of function. Rewrites WORK/top/CONFIG/TAG/net.v (original: net0.v)."""
 import argparse, json, re, os, collections, numpy as np
-a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('cfg'); a.add_argument('tag'); a.add_argument('--span', type=float, default=420); a.add_argument('--min', type=int, default=4); a.add_argument('--max', type=int, default=12); a = a.parse_args()
+a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('cfg'); a.add_argument('tag'); a.add_argument('--span', type=float, default=420); a.add_argument('--min', type=int, default=4); a.add_argument('--max', type=int, default=12); a.add_argument('--skip', default='ms_colsel', help='macro types whose nets are left alone (load data and enables have slack)'); a = a.parse_args()
 d = f'{a.work}/top/{a.cfg}/{a.tag}'; src = f'{d}/net0.v'
 if not os.path.exists(src): os.rename(f'{d}/net.v', src)
 V = open(src).read(); I = json.load(open(f'{d}/info.json'))['items']; pos = {}
@@ -28,7 +28,7 @@ for k, l in enumerate(lines):
 new = []; nn = 0; stat = collections.Counter(); names = {}; ports = set(re.findall(r'(?m)^assign \S+ = (\w+);', V))
 for n, l in list(sink.items()):
     M = [q for q in l if len(q) == 3]
-    if len(M) < a.min or n not in drv or n in ports: continue
+    if len(M) < a.min or n not in drv or n in ports or I[M[0][0]]['type'] in a.skip.split(','): continue
     c, p = drv[n]; inv = 0
     while c is not None and re.match('INVx|BUFx', cells[c][0]): inv ^= cells[c][0].startswith('INVx'); q = drv.get(cells[c][1]['A']); c, p = q if q else (None, None)
     if c is None or not cells[c][0].startswith('DFFHQN'): continue
