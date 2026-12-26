@@ -16,6 +16,8 @@ def ms_units(j, cfg):
     six = sorted(range(WT), key=lambda k: (abs(ni[k]-sum(ni)/WT), k)); k = cfg.get('lane', sorted(six[:2])[-1]); N = ni[k]*F
     U[f'ms_lane{k}'] = dict(grp='lane', mod='rdlane', count=WT, par=dict(Z=ZF, B=QP, N=N, REG=pp, ORD=ord_), ucg='en',
         inp=[('en', 1, 'v1'), ('d', N*B, f'g_lane[{k}].di'), ('sel', N, f'sel[{k*CN*F} +: {N}]'), ('sh', SW, f'sh[{k*SW} +: {SW}]')], out=[('q', B, f'lane[{k*B} +: {B}]')])
+    if cfg.get('CSEL'): U[f'ms_lane{k}'] = dict(grp='lane', mod='orlane', count=WT, par=dict(Z=ZF, B=QP, N=ni[k], ORD=ord_), ucg='en',
+        inp=[('en', 1, 'v1'), ('d', ni[k]*B, f'cs[{k*CN*B} +: {ni[k]*B}]'), ('sh', SW, f'sh[{k*SW} +: {SW}]')], out=[('q', B, f'lane[{k*B} +: {B}]')])
     RW = W+2*(QM-1)+clog2(W); ln = ni[:W] if dmx else [1]*W; TE = sum(ln)
     for z in cfg.get('zs', [0]):
         g = f'g_np[0].g_cnu[{z}]'
@@ -29,6 +31,8 @@ def ms_units(j, cfg):
         cs = [c for c in range(nb) if no[c] == N]; c = cs[len(cs)//4]
         U[f'ms_col{c}'] = dict(grp='col', mod='ms_appcol', count=len(cs)*F*nb/sum(no.count(n) for n in ty), par=dict(Z=ZF, QP=QP, N=N, C=C, GATED=dmx), ucg='(|ld)|((|we)&(|wc))',
             inp=[('ld', C, f'g_col[{c}].ldc'), ('ld_d', B, f'g_col[{c}].g_f[0].ldf'), ('we', N, f'g_col[{c}].g_f[0].wef'), ('wc', C, 'wc'), ('wd', N*B, f'g_col[{c}].wd'), ('rsel', C, f'crs[{c*C} +: {C}]')], out=[('q', B, f'cq[{c*F*B} +: {B}]')])
+        if cfg.get('CSEL'): U[f'ms_col{c}'] = dict(grp='col', mod='ms_colsel', count=len(cs)*nb/sum(no.count(n) for n in ty), par=dict(ZF=ZF, QP=QP, N=N, FO=F), ucg='ld|(|we)',
+            inp=[('ld', 1, f'g_col[{c}].ldc[0]'), ('ld_d', B*F, f'g_col[{c}].g_cs.ldm'), ('we', N*F, f'g_col[{c}].g_cs.wem'), ('wd', N*B, f'g_col[{c}].wd'), ('sel', N*F, f'g_col[{c}].g_cs.sem')], out=[('q', N*B, f'g_col[{c}].g_cs.qq')])
     return U
 OPT = ('ISO', 'LATCH', 'WP', 'DMX', 'ORD', 'OM')
 def spread(ids, val, n, key=lambda e: 0):
@@ -81,11 +85,12 @@ CFG.update({                                      # parallelism, all with the ad
  'p4f2': ms('P20', D=4, F=2, **G), 'p4f4': ms('P20', D=4, F=4, **G),
  'o4':   ms('C4o', D=4, **G), 'o3': ms('C4o', D=3, **G), 'o4f2': ms('C4o', D=4, F=2, **G), 'o4f4': ms('C4o', D=4, F=4, **G), 'o4c2': ms('C4o', D=4, C=2, **G), 'o3p2c3': ms('C4o', D=3, P=2, C=3, **G),
 })
+CFG.update(p4f4r=ms('P20', D=4, F=4, CSEL=1, **G), p4r=ms('P20', D=4, CSEL=1, **G))  # E11: column select at the column
 bf = lambda code='C4', pc=4, wp=2: dict(kind='bf', code=code, pc=pc, MIS=1, ISO=1, LATCH=1, WP=wp, DMX=1, ORD=2, OM=1, **(dict(es=[2, 6, 11, 14], rs=[1, 5, 10, 11], sl=[(0, 0), (1, 3), (2, 6), (3, 1)]) if (code, pc) == ('C4', 4) else {}))
 CFG.update(b4o=bf(wp=1), b4=bf(), b2=bf(pc=2), b8=bf(pc=8), bo4=bf('C4o'), bo8=bf('C4o', pc=8), bp4=bf('P20'), bp8=bf('P20', pc=8))  # b4o: bf_d of E8 (control); others with the four-stage weight pipeline
 def params(c, W):
     if c['kind'] == 'bf': return ', '.join(f'{k} = {v}' for k, v in dict(NLUT=5, NT=3, WLAT=c['WP']+1, CH=32, MIS=c['MIS'], **{k: c.get(k, 0) for k in OPT}).items())
-    t = tabpar(c); P = c['PIPE']; I = dict(QM=c['QM'], QP=c['QP'], NUM=0, SM=1, PIPE_P=P[0], PIPE_Q=P[1], PIPE_M=P[2], NT=t['NT'], RB=t['RB'], PTREE=1, TREE=1, PIPE_X=0, **{k: c.get(k, 0) for k in ('RDR', 'LATCH', 'DMX', 'INV', 'ORD')})
+    t = tabpar(c); P = c['PIPE']; I = dict(QM=c['QM'], QP=c['QP'], NUM=0, SM=1, PIPE_P=P[0], PIPE_Q=P[1], PIPE_M=P[2], NT=t['NT'], RB=t['RB'], PTREE=1, TREE=1, PIPE_X=0, **{k: c.get(k, 0) for k in ('RDR', 'LATCH', 'DMX', 'INV', 'ORD', 'CSEL')})
     return ', '.join(f'{k} = {v}' for k, v in I.items())+f", parameter [39:0] THR = {t['THR']}, parameter [31:0] REC = {t['REC']}"
 if __name__ == '__main__': # units.py CONFIG WORK : shell assignments for run.sh; makes the table file if it is missing
     import sys, subprocess

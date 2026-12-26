@@ -8,7 +8,7 @@
 `default_nettype none
 `include "code_pkg.svh"
 `ifndef MS_PARAMS
- `define MS_PARAMS QM = 4, QP = 6, NUM = 0, SM = 1, PIPE_P = 1, PIPE_Q = 1, PIPE_M = 1, NT = 6, RB = 4, PTREE = 1, TREE = 1, PIPE_X = 0, RDR = 0, LATCH = 0, DMX = 0, INV = 0, ORD = 0, parameter [39:0] THR = 0, parameter [31:0] REC = 0
+ `define MS_PARAMS QM = 4, QP = 6, NUM = 0, SM = 1, PIPE_P = 1, PIPE_Q = 1, PIPE_M = 1, NT = 6, RB = 4, PTREE = 1, TREE = 1, PIPE_X = 0, RDR = 0, LATCH = 0, DMX = 0, INV = 0, ORD = 0, CSEL = 0, parameter [39:0] THR = 0, parameter [31:0] REC = 0
 `endif
 module ms_top #(parameter int `MS_PARAMS)
   (input wire clk, input wire rst, input wire ld, input wire [7:0] ld_c, input wire [7:0] ld_g, input wire [PC*Z*QP-1:0] ld_d,
@@ -63,13 +63,15 @@ module ms_top #(parameter int `MS_PARAMS)
   function automatic int pos(int k, int c); for (int n = 0; n < CN; n++) if (n < int'(MS_LANE_N[k*8 +: 8]) && int'(MS_LANE_L[(k*CN+n)*16 +: 16]) == c) return n; return 0; endfunction
   // ---- lanes, check slices, posterior columns
   wire [FO*NB*ZF*QP-1:0] cq; // column outputs, one word per fold
+  wire [WT*CN*ZF*QP-1:0] cs; // CSEL: gated column outputs, one word per connection
   wire [WT*ZF*QP-1:0] lane; wire [WT*CN*ZF*QP-1:0] wlane; wire [NP*ZF-1:0] clean; wire [WT*CN-1:0] dsel;
   for (genvar k = 0; k < WT; k++) begin : g_lane
     localparam int N = int'(MS_LANE_N[k*8 +: 8]); wire [N*FO*ZF*QP-1:0] di;
     for (genvar n = 0; n < N; n++) begin : i localparam int C = int'(MS_LANE_L[(k*CN+n)*16 +: 16]);
       for (genvar f = 0; f < FO; f++) begin : j assign di[(n*FO+f)*ZF*QP +: ZF*QP] = cq[(C*FO+f)*ZF*QP +: ZF*QP]; end
       assign dsel[k*CN+n] = vv[S4] & (int'(MS_COL[(sl4*WT+k)*16 +: 16]) == C); end
-    rdlane #(.Z(ZF), .B(QP), .N(N*FO), .REG(PIPE_P), .ORD(ORD)) u(.clk(clk), .en(v1), .d(di), .sel(sel[k*CN*FO +: N*FO]), .sh(sh[k*HW +: HW]), .q(lane[k*ZF*QP +: ZF*QP]));
+    if (CSEL != 0) begin : g_or orlane #(.Z(ZF), .B(QP), .N(N), .ORD(ORD)) u(.clk(clk), .en(v1), .d(cs[k*CN*ZF*QP +: N*ZF*QP]), .sh(sh[k*HW +: HW]), .q(lane[k*ZF*QP +: ZF*QP])); end
+    else begin : g_sl rdlane #(.Z(ZF), .B(QP), .N(N*FO), .REG(PIPE_P), .ORD(ORD)) u(.clk(clk), .en(v1), .d(di), .sel(sel[k*CN*FO +: N*FO]), .sh(sh[k*HW +: HW]), .q(lane[k*ZF*QP +: ZF*QP])); end
   end
   for (genvar p = 0; p < NP; p++) begin : g_np
     localparam logic [4*W-1:0] LN = mkln(p); localparam int TE = mkte(p); wire [TE-1:0] ds;
@@ -93,6 +95,13 @@ module ms_top #(parameter int `MS_PARAMS)
       assign we[n] = dsel[K*CN+Q]; assign wd[n*ZF*QP +: ZF*QP] = wlane[(K*CN+Q)*ZF*QP +: ZF*QP]; end
     wire [CX-1:0] ldc; for (genvar x = 0; x < CX; x++) begin : l assign ldc[x] = ld & (int'(ld_g) == c/PC) & (int'(ld_c) == x); end
     wire [Z*QP-1:0] cl_d = ld_d[(c%PC)*Z*QP +: Z*QP] ^ MI;
+    if (CSEL != 0) begin : g_cs // needs FO > 1 or FO = 1, CX = 1, DMX = 0
+      wire [FO*ZF*QP-1:0] ldm, obs; wire [N*FO-1:0] wem, sem; wire [N*ZF*QP-1:0] qq;
+      for (genvar f = 0; f < FO; f++) for (genvar i = 0; i < ZF; i++) begin : m assign ldm[(f*ZF+i)*QP +: QP] = cl_d[(i*FO+f)*QP +: QP]; end
+      for (genvar n = 0; n < N; n++) begin : o localparam int K = int'(MS_COLU_L[(c*CN+n)*16 +: 16]), Q = pos(K, c); assign sem[n*FO +: FO] = sel[(K*CN+Q)*FO +: FO]; assign cs[(K*CN+Q)*ZF*QP +: ZF*QP] = qq[n*ZF*QP +: ZF*QP];
+        for (genvar f = 0; f < FO; f++) begin : g assign wem[n*FO+f] = we[n] & (int'(t4[LW+8 +: 8]) == f); end end
+      ms_colsel #(.ZF(ZF), .QP(QP), .N(N), .FO(FO)) u(.clk(clk), .ld(ldc[0]), .ld_d(ldm), .we(wem), .wd(wd), .sel(sem), .obs(obs), .q(qq)); assign app[c*Z*QP +: Z*QP] = obs;
+    end else
     for (genvar f = 0; f < FO; f++) begin : g_f
       wire [ZF*QP-1:0] ldf; if (FO == 1) begin : m1 assign ldf = cl_d; end else for (genvar i = 0; i < ZF; i++) begin : m assign ldf[i*QP +: QP] = cl_d[(i*FO+f)*QP +: QP]; end
       wire [N-1:0] wef = we & {N{int'(t4[LW+8 +: 8]) == f}};

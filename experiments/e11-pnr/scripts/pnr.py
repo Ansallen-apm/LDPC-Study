@@ -7,7 +7,7 @@ import argparse, os, re, sys, subprocess, math, time, json
 import numpy as np
 from units import *
 a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('cu'); a.add_argument('--util', type=float, default=65); a.add_argument('--ar', type=float, default=1.); a.add_argument('--h', type=float, default=0); a.add_argument('--thr', type=int, default=1); a.add_argument('--tag', default=''); a.add_argument('--syn', default='')
-a.add_argument('--top', default='M5'); a = a.parse_args(); W = os.path.abspath(a.work); cfg, n = a.cu.split(':'); C = CFG[cfg]; u = units(C, W)[0][n] if n in units(C, W)[0] else None
+a.add_argument('--top', default='M5'); a.add_argument('--stop', default=''); a = a.parse_args(); W = os.path.abspath(a.work); cfg, n = a.cu.split(':'); C = CFG[cfg]; u = units(C, W)[0][n] if n in units(C, W)[0] else None
 S = os.path.dirname(W); PL = f'{S}/git/orfs/flow/platforms/asap7'; L = f'{W}/lib/asap7'; src = a.syn or f'{S}/e9b/impl/asap7/{cfg}/{n}/syn.v'
 d = f'{W}/impl/{cfg}/{n}{a.tag}'; os.makedirs(d, exist_ok=True); PER = 1000
 # assumed arrival / required margins at the unit boundary (ps): first estimate of the neighbour's logic plus top-level wire; the real values are checked in xsta.py
@@ -119,6 +119,7 @@ filler_placement {{FILLERxp5_ASAP7_75t_R FILLER_ASAP7_75t_R DECAPx1_ASAP7_75t_R 
 global_connect
 write_db {d}/place.odb
 """, 'place.odb')
+if a.stop == 'place': sys.exit(0)
 go('route', f"""{HEAD}read_db {d}/place.odb
 {CONS}
 set_propagated_clock [all_clocks]

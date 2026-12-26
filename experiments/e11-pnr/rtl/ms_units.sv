@@ -19,6 +19,34 @@ module ms_appcol #(parameter int Z = 256, QP = 6, N = 2, C = 1, GATED = 0)
   else begin : g_m always_comb begin q = '0; for (int c = 0; c < C; c++) q |= mem[c*Z*QP +: Z*QP] & {(Z*QP){rsel[c]}}; end end
 endmodule
 
+// E11 repartition (CSEL = 1): one whole column (FO folds of ZF positions) with the selection for the lanes at its output: lane n receives
+// OR_f(fold f & sel[n][f]), so only ZF*QP wires per lane leave the column and they are 0 unless that lane reads it.
+module ms_colsel #(parameter int ZF = 64, QP = 6, N = 2, FO = 4)
+  (input wire clk, input wire ld, input wire [FO*ZF*QP-1:0] ld_d, input wire [N*FO-1:0] we, input wire [N*ZF*QP-1:0] wd, input wire [N*FO-1:0] sel,
+`ifndef SYNTH
+   output wire [FO*ZF*QP-1:0] obs, // test bench only
+`endif
+   output logic [N*ZF*QP-1:0] q); /*verilator hier_block*/
+  localparam int B = ZF*QP; wire [FO*B-1:0] mem;
+`ifndef SYNTH
+  assign obs = mem;
+`endif
+  for (genvar f = 0; f < FO; f++) begin : g_f
+    wire [N-1:0] w; logic [B-1:0] d; for (genvar n = 0; n < N; n++) begin : g_w assign w[n] = we[n*FO+f]; end
+    always_comb begin d = ld_d[f*B +: B] & {B{ld}}; for (int n = 0; n < N; n++) d |= wd[n*B +: B] & {B{w[n]}}; end
+    regbank #(.W(B)) u_q(.clk(clk), .en(ld | (|w)), .d(d), .q(mem[f*B +: B]));
+  end
+  always_comb begin q = '0; for (int n = 0; n < N; n++) for (int f = 0; f < FO; f++) q[n*B +: B] |= mem[f*B +: B] & {B{sel[n*FO+f]}}; end
+endmodule
+
+// Lane for CSEL = 1: the sources are already gated, so they are only ORed, then rotated and registered.
+module orlane #(parameter int Z = 64, B = 6, N = 7, SW = $clog2(Z), ORD = 2)
+  (input wire clk, input wire en, input wire [N*Z*B-1:0] d, input wire [SW-1:0] sh, output wire [Z*B-1:0] q); /*verilator hier_block*/
+  logic [Z*B-1:0] m; wire [Z*B-1:0] r;
+  always_comb begin m = '0; for (int n = 0; n < N; n++) m |= d[n*Z*B +: Z*B]; end
+  rot #(.Z(Z), .B(B), .ORD(ORD)) u_rot(.d(m), .sh(sh), .q(r)); regbank #(.W(Z*B)) u_q(.clk(clk), .en(en), .d(r), .q(q));
+endmodule
+
 // Compressed C2V storage of one check slice: MB words {signs, |min1|, |min2|, idx}, one write and one read port,
 // clock-gated flops with an AND-OR read. Kept separate so that it can be exchanged for a macro.
 // RR: registered output, rsel is given one cycle earlier.
