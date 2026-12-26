@@ -4,7 +4,8 @@ from lib12 import *
 import csv
 E9=os.environ.get('E9BW','/tmp/claude-0/s/274633766428/scratchpad/e9b');src=open(E9B+'/scripts/system9.py').read().split("if __name__ == '__main__':")[0]
 a="if len(fail) < 5: esc = max(esc, K['esc_low'].get(r, 1e-4) if b['code'] != 'P20' else 7e-5)";assert a in src
-src=src.replace(a,"esc = ESC[r] if ESC else esc if len(fail) >= 5 else max(esc, 7e-5)");sys.argv=['x',E9,'/tmp'];G=dict(ESC=None,__name__='m');exec(src,G)
+src=src.replace(a,"esc = ESC[r] if ESC else esc if len(fail) >= 5 else max(esc, 7e-5)");a="for q in fail)/len(s)/m['o']";assert a in src;src=src.replace(a,"for q in fail)/(len(fail)/esc if ESC and fail else len(s))/m['o']") # min-sum energy of the unsolved frames scaled to the measured rate
+sys.argv=['x',E9,'/tmp'];G=dict(ESC=None,__name__='m');exec(src,G)
 K=G['K'];tb=K['trend'];RB=['0.001','0.002','0.004','0.005','0.006','0.007','0.008','0.009','0.01']
 lin=lambda t,r:t[r] if r in t else float(np.interp(float(r),[float(x) for x in sorted(t)],[t[x] for x in sorted(t)])) if float(r)<.008 else t['0.008']+(t['0.008']-t['0.006'])/.002*(float(r)-.008)
 T={k:{r:lin(tb[k],r) for r in RB} for k in tb};rows=[]

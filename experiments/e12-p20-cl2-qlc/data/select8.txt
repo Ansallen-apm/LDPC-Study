@@ -1,0 +1,6 @@
+p8_bal_7.lut           J 1.0166 it ratio 1.0000 1.0000 1.0014 esc0.8 ratio 0.161 low fails [0, 0, 5] p 0.5
+p8_low_76.lut          J 1.0206 it ratio 1.0000 1.0000 0.9952 esc0.8 ratio 0.222 low fails [0, 0, 4] p 0.656
+p8_low_72.lut          J 1.0242 it ratio 1.0000 1.0000 0.9988 esc0.8 ratio 0.246 low fails [0, 0, 4] p 1
+CL2_pc8.lut            J 1.1000 it ratio 1.0000 1.0000 1.0000 esc0.8 ratio 1.000 low fails [0, 0, 4] p 1
+TOP p8_bal_7.lut
+select END

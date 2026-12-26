@@ -38,7 +38,7 @@ def run():
     typ = {'bf_synd': 'synd', 'bf_slice': 'slice', 'bf_flane': 'flane', 'rdlane': 'lane', 'orlane': 'lane', 'ms_appcol': 'col', 'ms_colsel': 'col', 'ms_cnu': 'cnu', 'ms_cmem': 'cmem', 'bf_phase': 'weight'}; m = {f'm{i}': x for i, x in enumerate(I['items'])}
     for l, v in zip(open(f'{d}/pins.txt'), open(f'{d}/len{s}.txt')):
         q = l.split(); g, x = q[1].split('.')
-        if g == 'ext': (x == 'ld_d') and (wl.__setitem__(('ext', x), wl[('ext', x)]+float(v.split()[0])), nn.update({('ext', x): 1}), nr.update({('ext', x): float(v.split()[0])/SP})); continue
+        if g == 'ext': (x == 'ld_d' and float(v.split()[0]) > 0) and (wl.__setitem__(('ext', x), wl[('ext', x)]+float(v.split()[0])), nn.update({('ext', x): 1}), nr.update({('ext', x): float(v.split()[0])/SP})); continue
         g = typ.get(g) or 'zlane'+m['m'+q[2]]['master'].split('_')[-1]; L = float(v.split()[0])*a.wl; wl[(g, x)] += L; nn[(g, x)] += 1; nr[(g, x)] += L/SP
     out = {}
     tree = json.load(open(f'{d}/sta.json')).get('tree_fF') if os.path.exists(f'{d}/sta.json') else None

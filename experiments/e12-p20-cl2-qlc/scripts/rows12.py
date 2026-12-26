@@ -17,7 +17,7 @@ for ch in dict.fromkeys(o['ch'] for o in wf):
             if x:
                 row(config_id=c+'-u8',code=c,rate=RT[c],channel=ch,metric='rber_at_fer'+s,value=float(x[0]),ci_lo=float(x[1]),ci_hi=float(x[2]),seed=4401,evidence='measured',note='log-linear interpolation; bracket errors %d/%d'%x[3],**U)
                 m=[gen(ch,v)[2] for v in x[:3]];row(config_id=c+'-u8',code=c,rate=RT[c],channel=ch,metric='mi_at_fer'+s,value=m[0],ci_lo=m[2],ci_hi=m[1],seed=4401,evidence='measured',**U)
-for st in('final','qlc','asym','ret'):
+for st in('final','qlc','asym','asym2','ret'):
     for pc in(8,4):
         for (l,ch,r),d in pool([o for o in load('cl2.jsonl') if o['stage']==st and o['pc']==pc]).items():
             lo,hi=cp(d['fe'],d['n']);k=dict(config_id=f'P20-{l[:-4]}-pc{pc}',code='P20',rate=RT['P20'],dec='cl2',iters=20,par=f'{pc} columns',channel=ch+(f'_S{r:g}' if '_ret_' in ch else ''),rber=r if ch=='bsc' else gen(ch,r)[1],n=d['n'],seed=dict(final=4301).get(st,4601),evidence='measured')

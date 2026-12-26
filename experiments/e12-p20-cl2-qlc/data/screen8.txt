@@ -1,0 +1,11 @@
+p8_free_77.lut         J 1.0047 it ratio 0.9879 1.0000 0.9933 esc0.8 ratio 0.109 low fails [0, 0, 0] p 1
+p8_bal_7.lut           J 1.0154 it ratio 1.0000 1.0000 1.0010 esc0.8 ratio 0.151 low fails [0, 0, 0] p 1
+p8_low_76.lut          J 1.0199 it ratio 1.0000 0.9999 0.9948 esc0.8 ratio 0.217 low fails [0, 0, 0] p 1
+p8_low_72.lut          J 1.0231 it ratio 1.0000 1.0000 0.9988 esc0.8 ratio 0.235 low fails [0, 0, 1] p 1
+p8_bal_74.lut          J 1.0232 it ratio 1.0094 1.0147 1.0086 esc0.8 ratio 0.123 low fails [0, 0, 1] p 0.75
+p8_pc4bal_75.lut       J 1.0267 it ratio 1.0000 1.0000 1.0131 esc0.8 ratio 0.223 low fails [0, 0, 0] p 1
+p8_E1bal_73.lut        J 1.0288 it ratio 1.0000 0.9996 1.0007 esc0.8 ratio 0.287 low fails [0, 0, 0] p 1
+p8_esc_71.lut          J 1.0292 it ratio 1.0116 1.0301 1.0168 esc0.8 ratio 0.097 low fails [0, 0, 0] p 1
+CL2_pc8.lut            J 1.1000 it ratio 1.0000 1.0000 1.0000 esc0.8 ratio 1.000 low fails [0, 0, 1] p 1
+TOP p8_bal_7.lut p8_low_76.lut p8_low_72.lut
+screen END

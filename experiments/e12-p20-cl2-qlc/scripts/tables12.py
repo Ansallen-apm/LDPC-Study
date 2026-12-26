@@ -29,7 +29,7 @@ for st in('screen','select'):
     for pc in(8,4):
         r=[o for o in cl if o['stage']==st and o['pc']==pc]
         if r: print('--',st,pc);table(r,f'CL2_pc{pc}.lut')
-for st in('final','refchk','finalfree','qlc','asym','ret'):
+for st in('final','refchk','finalfree','qlc','asym','asym2','ret'):
     for pc in(8,4):
         D=pool([o for o in cl if o['stage']==st and o['pc']==pc]);old=f'CL2_pc{pc}.lut';new=f'CL2_P20_pc{pc}.lut' if st!='finalfree' else next((o['lut'] for o in cl if o['stage']==st and 'free' in o['lut']),'')
         if D: print('--',st,pc,'| old fails, new fails / n [CI new] | McNemar (new only, old only) p2 | mean iterations old new, paired diff (se), 99% one-sided upper, relative')
