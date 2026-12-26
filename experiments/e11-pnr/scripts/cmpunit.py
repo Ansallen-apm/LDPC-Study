@@ -21,6 +21,6 @@ for cfg in ('bp8', 'p4f4', 'p4', 'p4f4r', 'p4f4q', 'p4r'):
         b = u.get('same', n); ref = f'{W}/../e9b/impl/asap7' if os.path.exists(f'{W}/../e9b/impl/asap7/{cfg}/{b}/{n}.jobs.json') else f'{W}/impl/asap7'
         if not os.path.exists(f'{W}/rt/{cfg}/{b}/{n}.jobs.json'): continue
         r = one(f'{W}/rt', cfg, b, n, u); e = one(ref, cfg, b, n, u) if os.path.exists(f'{ref}/{cfg}/{b}/{n}.jobs.json') else None
-        ds = lambda f: float(re.findall(r'Design area (\S+)', open(f).read())[-1]); rl = open(f'{W}/rt/{cfg}/{b}/place.log').read(); A1 = float(re.findall(r'Design area (\S+)', rl)[-1]); ws = re.findall(r'worst slack (\S+)', rl)
+        ds = lambda f: float(re.findall(r'Design area (\S+)', open(f).read())[-1]) if os.path.exists(f) else ''; rl = open(f'{W}/rt/{cfg}/{b}/place.log').read(); A1 = float(re.findall(r'Design area (\S+)', rl)[-1]); ws = re.findall(r'worst slack (\S+)', rl)
         rows.append(dict(cfg=cfg, unit=n, count=round(u['count'], 1), area_e9b=ds(f'{ref}/{cfg}/{b}/place.log'), area_routed=A1, e9b_fJ=round(e['tot'], 1) if e else '', routed_fJ=round(r['tot'], 1), ratio=round(r['tot']/e['tot'], 3) if e else '', int_ratio=round(r['int']/e['int'], 3) if e else '', sw_ratio=round(r['sw']/e['sw'], 3) if e else '', inp_ratio=round(r['inp']/e['inp'], 3) if e and e['inp'] else '', clk_ratio=round(r['clkroot']/e['clkroot'], 3) if e and e['clkroot'] else '', setup_ps=ws[0], hold_ps=ws[1]))
 w = csv.DictWriter(open(sys.argv[2], 'w', newline='') if len(sys.argv) > 2 else sys.stdout, rows[0].keys()); w.writeheader(); w.writerows(rows)
