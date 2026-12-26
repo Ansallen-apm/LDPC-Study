@@ -4,7 +4,7 @@ units (bnd.json), places control cells, runs CTS on the macro clock pins and con
 setup/hold at 1 GHz with placement-based (Steiner) parasitics of the platform's layer RC. Results: WORK/top/CONFIG/TAG/sta.log, sta.json."""
 import argparse, json, os, re, sys, subprocess, time, collections
 from units import *
-a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('cfg'); a.add_argument('tag'); a.add_argument('--len', type=float, default=130); a.add_argument('--thr', default='1'); a.add_argument('--nodpl', action='store_true', help='repeaters stay where repair_design puts them (also above macros): timing estimate only, no legal placement, no hold repair'); a.add_argument('--skew', default='', help='useful skew: macro type:buffer,buffer;... = chain in front of the clock pin of these macros, e.g. bf_synd:HB2xp67,BUFx4f'); a.add_argument('--out', default='', help='suffix of the output files'); a.add_argument("--hm", default="5"); a.add_argument('--query', action='store_true', help='only re-read sta.odb and report the groups'); a = a.parse_args()
+a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('cfg'); a.add_argument('tag'); a.add_argument('--len', type=float, default=130); a.add_argument('--thr', default='1'); a.add_argument('--nodpl', action='store_true', help='repeaters stay where repair_design puts them (also above macros): timing estimate only, no legal placement, no hold repair'); a.add_argument('--skew', default='', help='useful skew: macro type:buffer,buffer;... = chain in front of the clock pin of these macros, e.g. bf_synd:HB2xp67,BUFx4f'); a.add_argument('--out', default='', help='suffix of the output files'); a.add_argument("--own", action="store_true", help="own legaliser (legal.cpp) instead of detailed_placement"); a.add_argument("--hm", default="5"); a.add_argument('--query', action='store_true', help='only re-read sta.odb and report the groups'); a = a.parse_args()
 W = os.path.abspath(a.work); S = os.path.dirname(W); PL = f'{S}/git/orfs/flow/platforms/asap7'; d = f'{W}/top/{a.cfg}/{a.tag}'; I = json.load(open(f'{d}/info.json'))
 tt = open(f'{W}/lib/asap7/sta.lib').read(); cb = tt[tt.index('cell (BUFx2_ASAP7_75t_R)'):]; cb = cb[:cb.index('\n\tcell (', 10) if '\n\tcell (' in cb[10:] else 60000]
 def table(name):
@@ -72,7 +72,7 @@ tapcell -distance 25 -tapcell_master TAPCELL_ASAP7_75t_R -halo_width_x 0.108 -ha
 source {PL}/setRC.tcl
 set_wire_rc -signal -resistance 1.07e-2 -capacitance 1.44E-01
 set_wire_rc -clock -resistance 1.22e-2 -capacitance 1.75E-01
-global_placement -skip_io -density 0.6{' -bin_grid_count 256 -overflow 0.2' if a.nodpl else ''}
+global_placement -skip_io -density 0.6{' -bin_grid_count 256 -overflow 0.2' if a.nodpl or a.own else ''}
 write_db {d}/sta{a.out}_a.odb
 place_pins -hor_layers {{M4 M6 M8}} -ver_layers {{M5 M7 M9}}
 repair_design -max_wire_length {a.len}
@@ -113,6 +113,15 @@ puts {{=== groups}}
 {Q}puts DONE
 exit
 """)
+LG = f"""proc own_legal {{}} {{
+  set b [[[ord::get_db] getChip] getBlock]; set bl {{}}; set ce {{}}; set in {{}}
+  foreach i [$b getInsts] {{ set m [$i getMaster]; set bb [$i getBBox]; if {{[$i isFixed]}} {{ lappend bl "[$bb xMin] [$bb yMin] [$bb xMax] [$bb yMax]" }} else {{ lappend in $i; lappend ce "[$bb xMin] [$bb yMin] [$m getWidth]" }} }}
+  set r [$b getDieArea]; set f [open {d}/lg{a.out}.in w]; puts $f "[$r xMax] [$r yMax] [llength $bl] [llength $ce]"; puts $f [join $bl "\\n"]; puts $f [join $ce "\\n"]; close $f
+  catch {{exec {W}/legal < {d}/lg{a.out}.in > {d}/lg{a.out}.out 2> {d}/lg{a.out}.err}}; set f [open {d}/lg{a.out}.err]; puts [read $f]; close $f; set f [open {d}/lg{a.out}.out]
+  foreach i $in {{ gets $f l; lassign $l x y r; if {{$x >= 0}} {{ $i setOrient [expr {{$r % 2 ? "MX" : "R0"}}]; $i setLocation $x $y; $i setPlacementStatus PLACED }} }}; close $f; file delete {d}/lg{a.out}.in {d}/lg{a.out}.out
+}}
+"""
+if a.own: q = open(f'{d}/sta{a.out}.tcl').read().replace('if {[catch {detailed_placement} e]} {puts "DPL $e"}', 'own_legal\ncatch {check_placement -verbose} e; puts "CHECK $e"').replace('\ndetailed_placement\n', '\nown_legal\n').replace('estimate_parasitics -placement\nputs "=== B', 'own_legal\nestimate_parasitics -placement\nputs "=== B').replace('\nread_verilog', '\n'+LG+'read_verilog', 1); open(f'{d}/sta{a.out}.tcl', 'w').write(q)
 if a.query: open(f'{d}/q.tcl', 'w').write(f"read_liberty {W}/lib/asap7/sta.lib\nread_liberty {d}/macros{a.out}.lib\nread_db {d}/sta{a.out}.odb\ncreate_clock -name c -period 1000 [get_ports clk]\nset_propagated_clock [all_clocks]\nset_false_path -from [get_ports {{lut* thr* kick* kper* max_it* rst* dump* et_en* max_slots*}}]\nsource {PL}/setRC.tcl\nset_wire_rc -signal -resistance 1.07e-2 -capacitance 1.44E-01\nset_wire_rc -clock -resistance 1.22e-2 -capacitance 1.75E-01\nestimate_parasitics -placement\nreport_worst_slack -max\n{Q}exit\n"); subprocess.run([f'{W}/or.sh', f'{d}/q.tcl', f'{d}/q.log'], env=dict(os.environ, THR='1')); open(f'{d}/sta{a.out}.log', 'a').write(open(f'{d}/q.log').read()); sys.exit()
 if a.nodpl:
     q = open(f'{d}/sta{a.out}.tcl').read().replace('\ndetailed_placement\n', '\n').replace('catch {repair_timing -hold', '# catch {repair_timing -hold').replace('if {[catch {detailed_placement} e]} {puts "DPL $e"}', '').replace('-repair_tns 30', '-repair_tns 0'); open(f'{d}/sta{a.out}.tcl', 'w').write(q)

@@ -8,3 +8,7 @@ scratch：`$S/e13`（`env.sh` 設環境）。時間為 UTC，2026-12-26。
 - 07:20 bp8c 頂層 STA 第 1 次：904 MHz（含全部控制路徑；唯一超過的是 slice.flip→flane→synd −106 ps），hold −10 ps。下一步：synd 時脈加有用偏斜（useful skew）。
 - 07:25 正式驗證全部 0 不符（bp8c 失敗幀 102，見 verify.jsonl；兩張 CL2 表；p4f4c 硬／軟載入）。bp8c STA 第 2 次（synd 時脈偏斜 HB4+BUFx4f）：967 MHz，hold +11 ps，中繼器合法擺放。slice／phase 單元仍是擺放估計，繞線中（`log/r2.log`）。
 - 07:29 p4f4c 樓面 g1.08_9.72w（0.652 mm²）overflow 0.004 %（20/15）。
+- 07:36 閘級模擬抓到 `ms_col35` 12 個不符：yosys 0.33 把 `~PW'(A1)` 的 `~` 丟掉，載入強度沒有取補數。RTL 改用整數常數，重新合成；舊版繞線作廢（移到 scratch `old/`）。
+- 07:44 RTL 改後重跑 min-sum 驗證（硬載入 126 幀、26 失敗；軟載入 46 幀、17 失敗），0 不符。
+- 07:43 p4f4c 頂層 STA 第 1 次（中繼器未合法擺放）：987 MHz。寫好自製合法化 `scripts/legal.cpp`。
+- 08:00 新增檢查：擺放後的頂層 netlist（控制邏輯＋中繼器＋時脈樹＋hold buffer）接單元 RTL，用同一個 testbench 跑（`scripts/gatetop.py`）；bp8c 10 幀 0 不符。
