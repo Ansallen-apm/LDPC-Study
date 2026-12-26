@@ -61,6 +61,9 @@ for n in dr:
     while f'{dr[r][0]}/{dr[r][1]}' not in ACT and dr[r][0] in bf and k < 300: r = bf[dr[r][0]]; k += 1
     d_ = f'{dr[r][0]}/{dr[r][1]}'; RT[n] = d_ if dr[r][0] != '@P' else r
 print('nets without activity', sum(x not in ACT for x in RT.values()), 'of', len(RT), [n for n, x in RT.items() if x not in ACT][:5])
+Tr = G.trees(spef[:spef.rindex('_')]); CAP = collections.defaultdict(list); OWN = collections.Counter(); CI = {'BUFx12f': 2.34, 'BUFx16f': 2.34, 'BUFx8': .85, 'BUFx6f': 1.6}
+for (n, ck, T_), (_, E_) in zip(Nn, Tr):
+    if not ck and not G.isck(n, ck): CAP[T_[0][0]].append((n, .144*sum(e[2] for e in E_)+sum(0 if re.match(r'm\d+$', t[0]) else CI.get(t[5].split('_')[0], 1.) for t in T_[1:])))  # macro input pins are counted in the units (energy11.py)
 def power(ph):
     with open(base+'.tcl', 'w') as f:
         f.write('\n'.join(re.findall(r'(?m)^read_liberty .*$', head))+f'\nread_db {odb}\ncreate_clock -name c -period {T} [get_ports clk]\nset_propagated_clock [get_clocks c]\nsource {os.environ["ORFS"]}/flow/platforms/asap7/setRC.tcl\nread_spef {spef}\nset b [[[ord::get_db] getChip] getBlock]\n')
@@ -70,12 +73,17 @@ def power(ph):
         f.write('report_power -digits 6 -instances [get_cells *]\nputs PWEND\nexit\n')
     subprocess.run([f'{W}/or.sh', base+'.tcl', base+f'{ph}.log']); G = collections.defaultdict(lambda: [0., 0., 0., 0]); L = open(base+f'{ph}.log').read()
     for q in re.finditer(r'(?m)^\s*([-\d.e+]+)\s+([-\d.e+]+)\s+([-\d.e+]+)\s+([-\d.e+]+)\s+(\S+)\s*$', L):
-        n = q[5]; k = 'macro output nets' if re.match(r'm\d+$', n) else 'repeaters' if re.match(r'(rb|rc\d+x)|(wire|max_cap|max_length|load_slew|fanout|rebuffer|split|place)\d', n) else 'hold cells' if n.startswith('hold') else 'clock tree' if n.startswith(('clkbuf', 'skb', 'clkload', 'delaybuf')) else 'control'
+        n = q[5]; q = list(map(float, q.groups()[:4])); q = [0]+q
+        # the tool gives zero for cells that no clocked path reaches in its graph (behind orlane/ms_cnu, and buses 'm5/q[3]'): own C V^2 / 2 per toggle; internal = .45 of it, the ratio the tool gives for the others
+        if n in CAP and q[2] == 0:
+            y = sum(.5*c*1e-15*.49*(ACT.get(RT[x]) or (0, 0))[ph]/max(1, cy[ph])/(T*1e-12) for x, c in CAP[n])
+            if y > 0: q[2] = y; q[1] = 0. if re.match(r'm\d+$', n) else .45*y; OWN[ph] += 1
+        k = 'macro output nets' if re.match(r'm\d+$', n) else 'repeaters' if re.match(r'(rb|rc\d+x)|(wire|max_cap|max_length|load_slew|fanout|rebuffer|split|place)\d', n) else 'hold cells' if n.startswith('hold') else 'clock tree' if n.startswith(('clkbuf', 'skb', 'clkload', 'delaybuf')) else 'control'
         if k == 'control': k = 'control '+('flops' if n in FF else 'clock gates' if n in ICG else 'logic')
         g = G[k]; [g.__setitem__(i, g[i]+float(q[i+1])) for i in range(3)]; g[3] += 1
     return {k: dict(internal=v[0], switching=v[1], leakage=v[2], cells=v[3]) for k, v in G.items()}
 v = open(sys.argv[sys.argv.index('--power')+5]).read(); FF = set(re.findall(r'(?m)^\s*DFF\w+ (\S+) \(', v)) | set(re.findall(r'(?m)^\s*DLL\w+ (\S+) \(', v)); ICG = set(re.findall(r'(?m)^\s*ICG\w+ (\S+) \(', v)); R = {}
 for ph, nm in ((1, 'iter'), (0, 'load')):
     p = power(ph); div = (its if ph == 1 else nf); R[nm] = {k: dict(x, nJ=(x['internal']+x['switching']+x['leakage'])*T*1e-12*cy[ph]/div*1e9) for k, x in p.items()}
-R['cycles'] = cy; R['frames'] = F; json.dump(R, open(f'{out}/power.json', 'w'), indent=1)
+print('cells with own switching energy', dict(OWN)); R['cycles'] = cy; R['frames'] = F; json.dump(R, open(f'{out}/power.json', 'w'), indent=1)
 for nm in ('iter', 'load'): print(cfg, nm, {k: (round(x['nJ'], 4), x['cells']) for k, x in R[nm].items()})

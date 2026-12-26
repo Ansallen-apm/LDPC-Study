@@ -19,3 +19,4 @@ scratch：`/tmp/claude-0/s/274633766428/scratchpad/e15`（`. env.sh` 後執行�
 - 16:36 p4f4d 第 2 次在插入 repeater 的繞線階段（還沒有任何時序）就看得出 33% 容量下 overflow 停在 0.14%，中止；沒有時序結果，不計次。改 RLIM（ms_cnu.l、ms_colsel.q 也給寬鬆上限 → 平時用短樹）重跑第 2 次。
 - 17:20 p4f4d 第 3 次開跑（log/i3ms.sh）：第 2 次的中間結果顯示 5152 顆 hold 緩衝把中央塞爆（20/15% overflow 0.06→0.41%），其中約一半是 ld_d 暫存器直接打到附近的 ms_colsel。改成把這 1024 個載入暫存器的時脈延後（`ldskew.py`，每 16 個一組），其他不變。
 - 17:43 p4f4d 第 2 次最終（`sta_i2`）：1202 ps（832 MHz），hold −8.3，slew 151、cap 2，overflow 0.43/1.19%。第 3 次進行中（20/15% overflow 0.06%、hold +9、slew 114）。因為 6 小時上限，p4f4d 第 4 次不跑，以第 3 次為定案。
+- 17:58 p4f4d 第 3 次最終（`sta_i3`）：1126 ps（888 MHz），hold −20.5（最後幾輪補 slew 時又壞掉），slew 99、cap 1，overflow 0.062/0.415%。第 4 次（最後一次，改變先前「不跑」的決定，因為只需約 10 分鐘）：不重新擺放，從 `sta_i3.odb` 用繞線後寄生做一次 slew → 控制 setup → hold 修復，hold 放最後（log/i4ms.tcl）。
