@@ -1,0 +1,17 @@
+check,condition,frames,seed,e12_value,recheck_value,note
+CL2 pc8,BSC 0.8%,10000,880011,"fail 15.47%/2.31%; it 13.960/11.804","fail 15.61%/2.34%; it 13.962/11.786",old/new table
+CL2 pc8,BSC 0.7%,30000,880016,"fail 0.152%/0.0085%; it 8.184/7.992","fail 0.147%/0.017%; it 8.191/7.995",44 and 5 failures
+CL2 pc8,BSC 0.6%,60000,880017,"diff +0.0059 (se 0.0007)","diff +0.0128 (se 0.0028); failures 0/2",new table slightly worse; confirmed sign
+CL2 pc8,BSC 0.4%,10000,880012,"it 3.709/3.709","it 3.718/3.718",0 failures
+CL2 pc8,BSC 0.2%,10000,880013,"it 2.515/2.515","it 2.519/2.519",0 failures
+CL2 pc8,asymmetric 1.2%/0.4% (mean 0.8%),6000,880014,"fail about 15.7%/2.4%","fail 15.0%/2.2%",p10/p01=3
+negative control,"new table with 2 entries changed, BSC 0.8%",4000,880015,,"fail 2.2% -> 15.3%",check is sensitive to the table
+channel model,"3 QLC points at given RBER",,,"MI .905297 (P20 b0)","MI .905297; b3 .905166; C4-orth .923443",own implementation
+u8 P20,QLC b0 t10 3-read 1.9847%,8000,880021,FER 0.0633,FER 0.0673,
+u8 P20,QLC b3 t10 3-read 2.0269%,6000,880022,FER 0.0549,FER 0.0528,
+u8 C4-orth,QLC b0 t10 3-read 1.5646%,8000,880023,FER 0.0537,FER 0.0511,
+u8 P20,QLC b3 3-read stale S=0.34,3000,880024,FER 0.295,FER 0.289,
+u8 P20,QLC b3 3-read llrfix S=0.34,6000,880025,FER 0.0643,FER 0.0612,
+u8 P20,QLC b3 3-read recal S=0.34,3000,880026,0 failures at S=0.35,0 failures,
+u8 P20,QLC b3 hard stale S=0.21,6000,880027,FER 0.0006,FER 0.00083,5 failures
+tuneMain RNG fault,consecutive frames,,7,216/216 shared after 1-position shift,reproduced with the agent's script and confirmed by reading the seeding code,
