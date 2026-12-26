@@ -78,10 +78,10 @@ set_false_path -from [get_pins m*/clk]; catch {{repair_timing -setup -repair_tns
 catch {{repair_timing -hold -hold_margin {a.hm0} -allow_setup_violations}} e; puts $e; own_legal
 for {{set h 0}} {{$h < {a.fix}}} {{incr h}} {{
   routed 1.0; rep "R$h routed"
-  if {{$::viol == 0 && [string trim $::hold] >= 0}} break
+  if {{$::viol == 0 && [string trim $::hold] >= ($h < 2 ? {a.hm}-5 : 0)}} break
   if {{$h == {a.fix}-1}} break
   if {{$::viol > 0}} {{ viol; set ::env(RPRE) "rc$h"; insert --only {o}.viol; routed 1.0; rep "V$h routed after new repeaters" }}
-  if {{[string trim $::hold] < 0}} {{ catch {{repair_timing -hold -hold_margin {a.hm} -allow_setup_violations}} e; puts $e; own_legal }}
+  if {{[string trim $::hold] < {a.hm}-5}} {{ catch {{repair_timing -hold -hold_margin {a.hm} -allow_setup_violations}} e; puts $e; own_legal }}
 }}
 puts "=== CHECK"
 report_design_area
