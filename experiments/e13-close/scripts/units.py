@@ -79,7 +79,7 @@ def bf_units(j, cfg):
         l = rl[r]; le = [e for e in range(NE) if r in j['bf_el'][e]]; ns = sum((not fix[e]) << n for n, e in enumerate(le))
         U[f'bf_synd{r}'] = dict(grp='synd', mod='bf_synd', count=MB/len(rs), par=dict(Z=Z, N=l, ISO=iso, NOSEL=f"32'd{ns}", OM=1, NP=pc, GS=f"64'd{sum(slot[e] << SB*n for n, e in enumerate(le))}"), ucg='clr|en',
             inp=[('clr', 1, 'clr'), ('en', 1, f'g_s[{r}].sen'), ('iso', 1, 'run'), ('sel', l, f'g_s[{r}].s'), ('f', l*Z, f'g_s[{r}].f')], out=[('q', Z, f'syn[{r*Z} +: {Z}]'), ('nz', 1, f'nz[{r}]')])
-    U['bf_phase'] = dict(grp='weight', mod='bf_phase', count=1, par=dict(M=M, NT=3, NLUT=5, ST=wp+2), ucg='enp|en1|en2|en2b', inp=[('enp', 1, 'ph_p'), ('en1', 1, 'ph_1'), ('s', M, 'syn'), ('en2', 1, 'ph_2'), ('en2b', 1, 'ph_3'), ('kicked', 1, 'kicked'), ('thr', 3*CW, 'thr'), ('lut', 200, 'lut')], out=[('act_d', 40, 'act_d')])
+    U['bf_phase'] = dict(grp='weight', mod='bf_phase', count=1, par=dict(M=M, NT=3, NLUT=5), abcd=.35, ucg='enp|en1|en2|en2b', inp=[('enp', 1, 'ph_p'), ('en1', 1, 'ph_1'), ('s', M, 'syn'), ('en2', 1, 'ph_2'), ('en2b', 1, 'ph_3'), ('kicked', 1, 'kicked'), ('thr', 3*CW, 'thr'), ('lut', 200, 'lut')], out=[('act_d', 40, 'act_d')])
     return U
 def tab(cfg): return cfg['code']+('_D%d_F%d_C%d_P%d' % tuple(cfg['geo']) if cfg['kind'] == 'ms' else '_pc%d' % cfg['pc'])
 def units(cfg, W): j = json.load(open(f'{W}/gen/{tab(cfg)}.json')); return (ms_units if cfg['kind'] == 'ms' else bf_units)(j, cfg), j

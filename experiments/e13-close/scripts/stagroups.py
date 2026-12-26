@@ -2,7 +2,7 @@
 """stagroups.py WORK CONFIG TAG: worst setup slack per endpoint port type; writes sta.json
 (wns/tns/hold/skew/buffers/tree capacitance if reported)."""
 import sys, re, json, collections
-W, cfg, tag = sys.argv[1:4]; d = f'{W}/top/{cfg}/{tag}'; L = open(f'{d}/sta.log').read(); I = json.load(open(f'{d}/info.json'))['items']
+W, cfg, tag = sys.argv[1:4]; out = sys.argv[4] if len(sys.argv) > 4 else ''; d = f'{W}/top/{cfg}/{tag}'; L = open(f'{d}/sta{out}.log').read(); I = json.load(open(f'{d}/info.json'))['items']
 def name(x): m = re.match(r'm(\d+)/(\w+)', x); return I[int(m[1])]['type']+'.'+m[2] if m else 'control flop'
 o = dict(cfg=cfg, tag=tag)
 for k in 'ABC':
@@ -13,4 +13,5 @@ o['worst_endpoints'] = {m[1]: dict(slack=float(m[2]), start=name(m[3])) for m in
 o['fmax'] = round(1e6/(1000-o['C']['setup'])); m = re.search(r'Inserted (\d+) buffers in', L); o['repeaters'] = int(m[1]) if m else None
 m = re.search(r'TREE_fF (\S+)', L)
 if m: o['tree_fF'] = float(m[1])
-json.dump(o, open(f'{d}/sta.json', 'w'), indent=1); print(json.dumps(o))
+H = o['worst_endpoints'].get('bf_flane.en', {}).get('slack', 0); o['T_min'] = round(max(1000-o['C']['setup'], 1000-2*H), 1); o['fmax'] = round(1e6/o['T_min'])  # flane.en is a half-cycle path
+json.dump(o, open(f'{d}/sta{out}.json', 'w'), indent=1); print(json.dumps(o))

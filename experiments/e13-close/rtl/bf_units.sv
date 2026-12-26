@@ -70,66 +70,38 @@ module bf_flane #(parameter int Z = 256, N = 1, DMX = 0, ORD = 0, SW = $clog2(Z)
   end else begin : g_nd assign q = l; end
 endmodule
 
-// Syndrome weight -> phase. Inputs are isolated unless en.
-module bf_weight #(parameter int M = 4096, CW = $clog2(M+1), NT = 3)
-  (input wire clk, input wire en, input wire [M-1:0] s, input wire [NT*CW-1:0] thr, output logic [NT-1:0] le); /*verilator hier_block*/
-  wire [M-1:0] x = s & {M{en}}; wire [CW-1:0] w;
-`ifdef SYNTH
-  localparam int L = $clog2(M);
-  wire [(L+1)*(M+1)*CW-1:0] t; // t[level][node]
-  for (genvar i = 0; i < M; i++) begin : g0 assign t[i*CW +: CW] = CW'(x[i]); end
-  for (genvar l = 1; l <= L; l++) begin : gl
-    for (genvar i = 0; i < ((M + (1 << l) - 1) >> l); i++) begin : gi
-      localparam int P = (M + (1 << (l-1)) - 1) >> (l-1);
-      wire [l-1:0] a = t[((l-1)*(M+1)+2*i)*CW +: l];
-      if (2*i+1 < P) begin : g2 wire [l-1:0] b = t[((l-1)*(M+1)+2*i+1)*CW +: l]; wire [l:0] y = a + b; assign t[(l*(M+1)+i)*CW +: CW] = CW'(y); end
-      else begin : g1 assign t[(l*(M+1)+i)*CW +: CW] = CW'(a); end
-    end
-  end
-  assign w = t[L*(M+1)*CW +: CW];
-`else
-  assign w = CW'($countones(x)); // same function; the explicit adder tree is very slow to simulate
-`endif
-  always_ff @(posedge clk) if (en) for (int i = 0; i < NT; i++) le[i] <= w <= thr[i*CW +: CW];
-endmodule
-
-// Pipelined syndrome weight and LUT selection. ST=3 (E8): [first 6 adder levels] [remaining levels] [thresholds, LUT mux]. ST=4 (E9b):
-// [first 5 levels] [sums of 8] [sum of 16] [thresholds, LUT mux]. E13: the last stage has no
-// register; act_d is captured in every bf_slice at the end of the cycle that reads the first column group.
-module bf_phase #(parameter int M = 4096, CW = $clog2(M+1), NT = 3, NLUT = 5, ST = 3, LS = ST == 4 ? 5 : 6)
+// Pipelined syndrome weight and LUT selection. E13: [ones of 32 checks each] [carry-save sum to at most 10 terms] [carry-save sum, comparison with the
+// thresholds by the sign of w - thr - 1, decoded LUT index] and, without a register, [LUT mux, wires to the slices]: act_d is captured in every bf_slice at
+// the end of the cycle that reads the first column group.
+module bf_phase #(parameter int M = 4096, CW = $clog2(M+1), NT = 3, NLUT = 5, LS = 5)
   (input wire clk, input wire enp, input wire en1, input wire [M-1:0] s, input wire en2, input wire en2b, input wire kicked, input wire [NT*CW-1:0] thr, input wire [NLUT*40-1:0] lut, output wire [39:0] act_d); /*verilator hier_block*/
-  localparam int K = 1 << LS, N1 = M / K; wire [M-1:0] x; wire [N1*(LS+1)-1:0] a, aq; wire [N1-1:0] ec;
+  localparam int K = 1 << LS, N1 = M / K, NB = 10; wire [M-1:0] x; wire [N1*(LS+1)-1:0] a, aq; wire [N1-1:0] ec;
   // enp: en1 one cycle ahead; the input isolation is driven by one registered copy per 2**LS inputs instead of a slow 4096-load tree
-  for (genvar i = 0; i < N1; i++) begin : ge dffone u(.CK(clk), .D(enp), .Q(ec[i])); end wire [CW-1:0] w, wq;
+  for (genvar i = 0; i < N1; i++) begin : ge dffone u(.CK(clk), .D(enp), .Q(ec[i])); end
   for (genvar i = 0; i < N1; i++) begin : g1 assign x[i*K +: K] = s[i*K +: K] & {K{ec[i]}}; popc #(.M(K)) u(.x(x[i*K +: K]), .n(a[i*(LS+1) +: LS+1])); end
   regbank #(.W(N1*(LS+1))) u_a(.clk(clk), .en(en1), .d(a), .q(aq));
-  if (ST == 4) begin : g4
-    localparam int N2 = N1/8, W2 = LS+4; wire [N2*W2-1:0] b, bq;
-    for (genvar i = 0; i < N2; i++) begin : h addt #(.N(8), .W(LS+1), .CW(W2)) u(.x(aq[i*8*(LS+1) +: 8*(LS+1)]), .n(b[i*W2 +: W2])); end
-    regbank #(.W(N2*W2)) u_b(.clk(clk), .en(en2), .d(b), .q(bq)); addt #(.N(N2), .W(W2), .CW(CW)) u_t(.x(bq), .n(w)); regbank #(.W(CW)) u_w(.clk(clk), .en(en2b), .d(w), .q(wq));
-  end else begin : g3 addt #(.N(N1), .W(LS+1), .CW(CW)) u_t(.x(aq), .n(w)); regbank #(.W(CW)) u_w(.clk(clk), .en(en2), .d(w), .q(wq)); end
-  logic [NT-1:0] le; logic [NLUT-1:0] hot; logic [39:0] o;
-  always_comb begin
-    for (int i = 0; i < NT; i++) le[i] = wq <= thr[i*CW +: CW];
-    for (int i = 0; i < NLUT; i++) hot[i] = (i == NLUT-1) ? kicked : ~kicked & ($countones(le) == i);
-    o = '0; for (int i = 0; i < NLUT; i++) o |= lut[i*40 +: 40] & {40{hot[i]}};
-  end
+  wire [NB*CW-1:0] b, bq; csa #(.N(N1), .W(LS+1), .CW(CW), .NO(NB)) u_c(.x(aq), .y(b)); regbank #(.W(NB*CW)) u_b(.clk(clk), .en(en2), .d(b), .q(bq));
+  wire [2*CW-1:0] v; csa #(.N(NB), .W(CW), .CW(CW), .NO(2)) u_t(.x(bq), .y(v)); wire [CW-1:0] v0 = v[0 +: CW], v1 = v[CW +: CW];
+  wire [NT-1:0] le; logic [NLUT-2:0] hot, hq; logic [39:0] o;
+  for (genvar i = 0; i < NT; i++) begin : gt wire [CW-1:0] n = ~thr[i*CW +: CW]; wire [CW:0] p = {1'b0, v0 ^ v1 ^ n}, c = {(v0 & v1) | (v0 & n) | (v1 & n), 1'b0}; wire [CW:0] d = p + c; assign le[i] = ~d[CW]; end // w + (2^CW - 1 - thr) < 2^CW
+  always_comb for (int i = 0; i < NLUT-1; i++) hot[i] = $countones(le) == i;
+  regbank #(.W(NLUT-1)) u_h(.clk(clk), .en(en2b), .d(hot), .q(hq));
+  always_comb begin o = lut[(NLUT-1)*40 +: 40] & {40{kicked}}; for (int i = 0; i < NLUT-1; i++) o |= lut[i*40 +: 40] & {40{hq[i] & ~kicked}}; end
   assign act_d = o;
+endmodule
+// carry-save (3:2) reduction of N terms of W bits to NO terms (unused outputs are 0)
+module csa #(parameter int N = 64, W = 7, CW = 13, NO = 2)(input wire [N*W-1:0] x, output wire [NO*CW-1:0] y);
+  if (N <= NO) begin : g1 for (genvar i = 0; i < NO; i++) begin : o if (i < N) begin : u assign y[i*CW +: CW] = CW'(x[i*W +: W]); end else begin : z assign y[i*CW +: CW] = '0; end end end
+  else begin : g
+    localparam int T = N/3, R = N - 3*T, N2 = 2*T + R, W2 = (W < CW) ? W+1 : CW; wire [N2*W2-1:0] t;
+    for (genvar i = 0; i < T; i++) begin : f wire [W-1:0] a = x[3*i*W +: W], b = x[(3*i+1)*W +: W], c = x[(3*i+2)*W +: W];
+      assign t[2*i*W2 +: W2] = W2'(a ^ b ^ c); assign t[(2*i+1)*W2 +: W2] = W2'({(a & b) | (a & c) | (b & c), 1'b0}); end
+    for (genvar i = 0; i < R; i++) begin : r assign t[(2*T+i)*W2 +: W2] = W2'(x[(3*T+i)*W +: W]); end
+    csa #(.N(N2), .W(W2), .CW(CW), .NO(NO)) u(.x(t), .y(y));
+  end
 endmodule
 module popc #(parameter int M = 64, L = $clog2(M))(input wire [M-1:0] x, output wire [L:0] n);
   if (M == 1) begin : g1 assign n = x; end
   else begin : g wire [L-1:0] a, b; popc #(.M(M/2)) u0(.x(x[0 +: M/2]), .n(a)); popc #(.M(M/2)) u1(.x(x[M/2 +: M/2]), .n(b)); assign n = a + b; end
-endmodule
-// carry-save (3:2) tree of N terms, then one adder
-module addt #(parameter int N = 64, W = 7, CW = 13)(input wire [N*W-1:0] x, output wire [CW-1:0] n);
-  if (N == 1) begin : g1 assign n = CW'(x); end
-  else if (N == 2) begin : g2 assign n = CW'(x[0 +: W]) + CW'(x[W +: W]); end
-  else begin : g
-    localparam int T = N/3, R = N - 3*T, N2 = 2*T + R, W2 = (W < CW) ? W+1 : CW; wire [N2*W2-1:0] y;
-    for (genvar i = 0; i < T; i++) begin : t wire [W-1:0] a = x[3*i*W +: W], b = x[(3*i+1)*W +: W], c = x[(3*i+2)*W +: W];
-      assign y[2*i*W2 +: W2] = W2'(a ^ b ^ c); assign y[(2*i+1)*W2 +: W2] = W2'({(a & b) | (a & c) | (b & c), 1'b0}); end
-    for (genvar i = 0; i < R; i++) begin : r assign y[(2*T+i)*W2 +: W2] = W2'(x[(3*T+i)*W +: W]); end
-    addt #(.N(N2), .W(W2), .CW(CW)) u(.x(y), .n(n));
-  end
 endmodule
 `default_nettype wire

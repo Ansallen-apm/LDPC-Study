@@ -9,10 +9,8 @@ a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('cfg'); a.
 W = os.path.abspath(a.work); cfg = a.cfg; C = CFG[cfg]; H = 36.72; tag = a.tag or f'g{a.gx:g}_{a.gy:g}'; T = f'{W}/top/{cfg}'; d = f'{T}/{tag}'; os.makedirs(d, exist_ok=True)
 m = json.load(open(f'{T}{a.syn}/top.json'))['modules']['top']; J = json.load(open(f'{W}/gen/{tab(C)}.json')); I2 = lambda s: int(s, 2) if isinstance(s, str) else s
 # ---- unit library: (module, key) -> hardened unit, its key, um2 of cells per extra source
-S5 = {'bp8': dict(rdlane=('bf_lane1', 5, 26), sellane=('bf_zlane0', 6, 26), bf_flane=('bf_flane1', 5, 41), bf_slice=('bf_slice0_0', 4, 0), bf_synd=(None, None, 26), bf_phase=('bf_phase', 0, 0)),
-      'p4f4': dict(rdlane=('ms_lane4', 7, 156), ms_appcol=('ms_col37', 1, 23), ms_cnu=('ms_cnu0', 0, 0), ms_cmem=('ms_cmem0', 0, 0)), 'p4': dict(rdlane=('ms_lane4', 7, 156), ms_appcol=('ms_col37', 1, 88), ms_cnu=('p4f4/ms_cnu0', 0, 0), ms_cmem=('ms_cmem0', 0, 0)),
-      'p4f4r': dict(orlane=('ms_lane4', 7, 33), ms_colsel=('ms_col37', 1, 249), ms_cnu=('p4f4/ms_cnu0', 0, 0), ms_cmem=('p4f4/ms_cmem0', 0, 0)), 'p4f4q': dict(orlane=('ms_lane4', 7, 33), ms_colsel=('ms_col37', 1, 249), ms_cnu=('ms_cnu0', 0, 0), ms_cmem=('ms_cmem0', 0, 0)),
-      'p4r': dict(orlane=('ms_lane4', 7, 132), ms_colsel=('ms_col37', 1, 249), ms_cnu=('ms_cnu0', 0, 0), ms_cmem=('ms_cmem0', 0, 0))}[cfg.split('+')[0]]
+S5 = {'bp8c': dict(rdlane=('bf_lane1', 5, 26), sellane=('bf_zlane0', 6, 26), bf_flane=('bf_flane1', 5, 41), bf_slice=('bf_slice0_0', 4, 0), bf_synd=(None, None, 26), bf_phase=('bf_phase', 0, 0)),
+      'p4f4c': dict(orlane=('ms_lane4', 7, 33), ms_colsel=('ms_col37', 1, 249), ms_cnu=('ms_cnu0', 0, 0), ms_cmem=('ms_cmem0', 0, 0))}[cfg.split('+')[0]]
 HARD = {('sellane', 7): 'bf_zlane4', ('bf_synd', 8): 'bf_synd0', ('bf_synd', 9): 'bf_synd9', ('bf_synd', 10): 'bf_synd9', ('bf_synd', 7): 'bf_synd0', ('ms_appcol', 2): 'ms_col35', ('ms_appcol', 3): 'ms_col35', ('ms_colsel', 2): 'ms_col35', ('ms_colsel', 3): 'ms_col35'}
 def unitdir(n): return f'{W}/impl/{n}' if '/' in n else f'{W}/impl/{cfg}/{n}'
 Uall = units(C, W)[0]

@@ -86,7 +86,7 @@ module bf_top #(parameter int `BF_PARAMS)
     bf_synd #(.Z(Z), .N(N), .ISO(ISO), .NOSEL(nosel(r)), .OM(OM), .NP(PC), .GS(gslot(r))) u(.clk(clk), .clr(clr), .en(sen), .iso(run), .sel(s), .f(f), .q(syn[r*Z +: Z]), .nz(nz[r]));
   end
   wire ph_1 = run & (cnt == G+2) & ~last_it, ph_2 = run & (cnt == G+3) & ~last_it, ph_3 = run & (cnt == G+4) & ~last_it, ph_p = start | (at_d & need_w & ~last_it);
-  bf_phase #(.M(MB*Z), .NT(NT), .NLUT(NLUT), .ST(WP+2)) u_w(.clk(clk), .enp(ph_p), .en1(ph_1), .s(syn), .en2(ph_2), .en2b(ph_3), .kicked(kicked), .thr(thr), .lut(lut), .act_d(act_d));
+  bf_phase #(.M(MB*Z), .NT(NT), .NLUT(NLUT)) u_w(.clk(clk), .enp(ph_p), .en1(ph_1), .s(syn), .en2(ph_2), .en2b(ph_3), .kicked(kicked), .thr(thr), .lut(lut), .act_d(act_d));
   // ---- stop. In cycle t+2: z2 = group t read a zero syndrome; f1, f2 = flips of groups t-1, t-2 that were not in it yet
   logic z1, z2, f1, f2; assign done = z2 & ~f1 & ~f2;
   always_ff @(posedge clk) begin z0 <= ~(|nz); if (rst | start) begin z1 <= 0; z2 <= 0; f1 <= 0; f2 <= 0; end else begin z1 <= v1 & ~(|nz); z2 <= z1; f1 <= v3 & (|anyf); f2 <= f1; end end
