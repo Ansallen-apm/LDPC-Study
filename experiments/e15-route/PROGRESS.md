@@ -13,3 +13,5 @@ scratch：`/tmp/claude-0/s/274633766428/scratchpad/e15`（`. env.sh` 後執行�
 - 15:16 bp8d 試跑 d2（插入時容量用 32.5/22%，路徑上限 bf_synd.q 1000、flip 1150 µm）：分段重繞 0.0015/0.073%。→ 第 3 次開跑（`RLIM=bf_synd.q:1000,bf_slice.flip:1150,ld:1500`，--hm 20）。p4f4d 試跑 d1（RLIM=ld:1500,orlane.q:1400,ms_cnu.l:1900）。
 - 15:26 bp8d 第 3 次在 15:22 因 Tcl 指令名稱錯（reset_path）中斷，沒有寫出資料庫。設定、RTL、約束完全不改，只改這個指令後重跑；依 PREREG 的定義是同一次迭代的續跑（仍是第 3 次），未因看到的中間時序改任何設定。
 - 15:42 bp8d 第 3 次最終（`sta_i3`）：T_min 1133.6 ps（882 MHz），hold +12.7，slew 違反 1（控制閘 c8639/A 360 ps），cap 0，overflow 0.003/0.103%。未關閉。瓶頸：bf_flane.en 半週期 −67（af 來）、bf_synd.f −110（被修 slew 弄壞的 af 線）、bf_phase.s −82、rdlane.d −73。
+- 16:18 試跑（只有擺放＋繞線）：對超過路徑上限的匯流排給較弱的優先權（GRCWL=0.6，原 0.3）、插入時容量 33/22.5%、act_d 與 iso/en 控制線直達：bp8d 分段重繞 0.0004/0.055%（d5），原 0.0015/0.073%。skewopt 不再讓沒有可動端點的路徑限制其他路徑；控制路徑的 setup 修復移到 skew 之前；繞線長超過 250 µm 的分段補 repeater。
+- 16:18 bp8d **第 4 次（最後一次）**開跑（log/i4.sh）；p4f4d 第 2 次開跑（log/i2ms.sh）。

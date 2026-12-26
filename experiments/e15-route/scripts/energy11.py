@@ -41,7 +41,9 @@ def run():
         if g == 'ext': (x == 'ld_d' and float(v.split()[0]) > 0) and (wl.__setitem__(('ext', x), wl[('ext', x)]+float(v.split()[0])), nn.update({('ext', x): 1}), nr.update({('ext', x): float(v.split()[0])/SP})); continue
         g = typ.get(g) or 'zlane'+m['m'+q[2]]['master'].split('_')[-1]; L = float(v.split()[0])*a.wl; wl[(g, x)] += L; nn[(g, x)] += 0 if '_s' in q[0] and not q[0].endswith('_s0') else 1; nr[(g, x)] += L/SP  # branches of a split net count once
     out = {}
-    tree = json.load(open(f'{d}/sta.json')).get('tree_fF') if os.path.exists(f'{d}/sta.json') else None
+    bj = json.load(open(f'{d}/bus.json')); B = bj['um']  # E15: routed segments and repeaters of the final database (busrep.py) replace length / SP
+    for k in list(wl): v = '.'.join(k); assert v in B or wl[k] == 0, v; wl[k] = B.get(v, 0.); nr[k] = bj['rep'].get(v, 0.)
+    ck = sum(json.load(open(f"{W}/impl/{m_['unit'] if '/' in m_['unit'] else cfg+'/'+m_['unit']}/bnd.json"))['cap'].get('clk', 1) for m_ in I['items']); tree = bj['tree_fF']+ck
     if tree: tree = 1.3*tree-sum(json.load(open(f"{W}/impl/{m_['unit'] if '/' in m_['unit'] else cfg+'/'+m_['unit']}/bnd.json"))['cap'].get('clk', 1) if os.path.exists(f"{W}/impl/{m_['unit'] if '/' in m_['unit'] else cfg+'/'+m_['unit']}/bnd.json") else 1 for m_ in I['items'])  # CTS result: wire+pins of all clock nets, +30 % buffer internal energy, without the macro clock pins (counted in clkroot)
     else: tree = .175*1.35*1.3*math.sqrt(I['area']*sum(1 for x in I['items']))*.75 # Steiner tree over all macro clock pins incl. buffers, modelled
     for ph, e in R.items():

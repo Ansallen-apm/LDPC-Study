@@ -28,3 +28,29 @@ endmodule
     b = open(f'{out}/build.sh').read(); tb = {'ms': 'ms', 'bf': 'bf'}[re.search(r'tb_(\w+)\.cpp|K=\$1', b) and ('bf' if cfg.startswith('bp') else 'ms')]; t = open(f'{H}/tb/tb_{tb}.cpp').read(); a = re.search(r'\bVms_top t;|\bVbf_top t;', t)[0]
     k = t.rindex('return ') if t.rstrip().rfind('return ') > t.rindex('printf') else t.rstrip().rindex('}'); t = t[:k]+'t.final();'+t[k:]; open(f'{out}/tb_act.cpp', 'w').write(t)
     b = b.replace('"$H/tb/tb_$K.cpp"', f'"{out}/tb_act.cpp"'); open(f'{out}/build.sh', 'w').write(b); print('BUILD files written', len(nets), 'nets'); sys.exit()
+# --power
+odb, spef, act, info = sys.argv[sys.argv.index('--power')+1:][:4]; names = json.load(open(f'{out}/nets.json')); tg = {}; cy = None
+for l in open(act):
+    if l.startswith('TGCY'): cy = list(map(int, l.split()[1:3]))
+    elif l.startswith('TG '):
+        q = l.split(); u = int(re.search(r'\btg(\d+)', q[1])[1]); tg[names[u*CH+int(q[2])]] = (int(q[3]), int(q[4]))
+F = json.loads([l for l in open(act) if l.startswith('{')][-1]); nf = F['frames']; T = 1000.; lib = open(re.sub(r'\.odb$', '.tcl', odb)).read(); base = f'{out}/pw'
+its = nf*(F['avg_iter'] if 'avg_iter' in F else F['avg_slots']/json.load(open(info))['mb']) if 'avg_iter' in F or os.path.exists(info) else None
+head = lib[:lib.index('proc own_legal')]; assert cy and len(tg) == len(names), (cy, len(tg), len(names))
+def power(ph):
+    with open(base+'.tcl', 'w') as f:
+        f.write('\n'.join(re.findall(r'(?m)^read_liberty .*$', head))+f'\nread_db {odb}\ncreate_clock -name c -period {T} [get_ports clk]\nset_propagated_clock [get_clocks c]\nsource {os.environ["ORFS"]}/flow/platforms/asap7/setRC.tcl\nread_spef {spef}\nset b [[[ord::get_db] getChip] getBlock]\n')
+        f.write('proc a {n v} { global b; set x [$b findNet $n]; if {$x eq "NULL"} { return }; set d [$x getFirstOutput]; if {$d eq "NULL"} { return }; set p [get_pins "[[$d getInst] getName]/[[$d getMTerm] getName]"]; if {[llength $p]} { set_power_activity -pins $p -activity $v -duty 0.5 } }\nset_power_activity -input -activity 0 -duty 0.5\n')
+        for n, c in tg.items(): f.write('a {%s} %.6g\n' % (n, c[ph]/max(1, cy[ph])))
+        f.write('report_power -digits 6 -instances [get_cells *]\nputs PWEND\nexit\n')
+    subprocess.run([f'{W}/or.sh', base+'.tcl', base+f'{ph}.log']); G = collections.defaultdict(lambda: [0., 0., 0., 0]); L = open(base+f'{ph}.log').read()
+    for q in re.finditer(r'(?m)^\s*([-\d.e+]+)\s+([-\d.e+]+)\s+([-\d.e+]+)\s+([-\d.e+]+)\s+(\S+)\s*$', L):
+        n = q[5]; k = 'macro output nets' if re.match(r'm\d+$', n) else 'repeaters' if re.match(r'(rb|rc\d+x)|(wire|max_cap|max_length|load_slew|fanout|rebuffer|split|place)\d', n) else 'hold cells' if n.startswith('hold') else 'clock tree' if n.startswith(('clkbuf', 'skb', 'clkload', 'delaybuf')) else 'control'
+        if k == 'control': k = 'control '+('flops' if n in FF else 'clock gates' if n in ICG else 'logic')
+        g = G[k]; [g.__setitem__(i, g[i]+float(q[i+1])) for i in range(3)]; g[3] += 1
+    return {k: dict(internal=v[0], switching=v[1], leakage=v[2], cells=v[3]) for k, v in G.items()}
+v = open(nl).read(); FF = set(re.findall(r'(?m)^\s*DFF\w+ (\S+) \(', v)) | set(re.findall(r'(?m)^\s*DLL\w+ (\S+) \(', v)); ICG = set(re.findall(r'(?m)^\s*ICG\w+ (\S+) \(', v)); R = {}
+for ph, nm in ((1, 'iter'), (0, 'load')):
+    p = power(ph); div = (its if ph == 1 else nf); R[nm] = {k: dict(x, nJ=(x['internal']+x['switching']+x['leakage'])*T*1e-12*cy[ph]/div*1e9) for k, x in p.items()}
+R['cycles'] = cy; R['frames'] = F; json.dump(R, open(f'{out}/power.json', 'w'), indent=1)
+for nm in ('iter', 'load'): print(cfg, nm, {k: (round(x['nJ'], 4), x['cells']) for k, x in R[nm].items()})
