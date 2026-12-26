@@ -1,0 +1,15 @@
+check,item,e15_value,recheck_value,note
+timing,bp8d RC x1.0,937 MHz; hold +13.8; slew/cap 0/0,T=1067: slack +0.18; hold +13.82; 0/0 -> same,"own STA script on sta_i4.odb; only static configuration inputs unconstrained; parasitics are E15's own routed SPEF"
+timing,bp8d RC x1.1,886 MHz; slew 6; cap 1,T=1129: slack -0.24; 6; 1 -> same,
+timing,p4f4d RC x1.0,891 MHz; hold +9.4; slew/cap 92/3,T=1123: slack +0.63; hold +9.37; 92/3 -> same,worst slew 597 ps (macro input)
+timing,p4f4d RC x1.1,828 MHz; slew 262; cap 6,T=1208: slack +0.09; 262; 6 -> same,
+placement,check_placement both,legal,legal,
+netlist,simulated netlist vs final database,same,identical cell and macro instance lines (bp8d); same size and cell count (p4f4d),
+overflow,bp8d 20/15 and 31/21,0.002/0.074%,0.0022/0.0464%,"own router (8 um cells, 40 iterations), every segment, own net dump"
+overflow,p4f4d 20/15 and 31/21,0.062/0.417%,0.0202/0.3826%,same
+function,bp8d placed netlist new seeds,0 mismatch,"1200 frames, 41 failing, 0 mismatch","seeds 90210 (new table), 90211 and 90214 (old table)"
+function,p4f4d placed netlist new seeds,0 mismatch,"260 frames, 59 failing, 0 mismatch","seeds 90212, 90213, hard input"
+system,system15.csv,,byte-identical,rerun of sys15.py; same model
+E14,bp8d run 6 every segment routed,4.0/5.3%; 708 MHz; hold -111; slew 3989,4.04/5.29%; 726 MHz; hold -18.5; slew 3889,"E15's final scripts; E15 used an earlier router and timing model version; conclusion unchanged"
+E14,p4f4d run 5 every segment routed,not done,8.05/9.73%; 326 MHz; hold -95.8; slew 6456,load data path; slew far outside the table so the clock is extrapolated
+not redone,,,,"energy, control energy, unit tables, E15 SPEF generation, negative controls, soft input"

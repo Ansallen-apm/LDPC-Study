@@ -1,0 +1,3 @@
+routed: overflow {'20/15': 4.0419, '31/21': 5.2938} wire mm 14493 detour of 2-pin nets um p50 p90 p99 p99.9 max [0.0, 51.8, 121.0, 190.1, 311.0]
+bp8d g4.32_12.96t sta_i6.odb T 1000 legal True
+  RC 1.0 routed: setup -376.94 tns -826246.25 hold -18.53 slew viol 3889 (worst 2066.48) cap viol 377 -> Tmin 1376.9 fmax 726; control.D -377<-control flop, rdlane.d -377<-bf_synd.q, bf_synd.f -283<-bf_slice.flip, bf_phase.s -249<-control flop, bf_flane.en -183<-bf_slice.af, sellane.d -57<-bf_synd.q, bf_flane.d -9<-bf_slice.flip | hold bf_flane.sel -19<-control flop, rdlane.sh -17<-control flop, bf_synd.sel -13<-control flop

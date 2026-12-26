@@ -1,0 +1,48 @@
+bp 8 ('.2', '.15')
+  nets 141889 HPWL 13.8 m; HPWL/capacity 0.57; worst cut demand/capacity V 0.86 H 0.97; overflow lower bound 0.0%
+  it 0 wl 14.1 m overflow 4.0888%
+  it 5 wl 15.0 m overflow 0.0240%
+  it 10 wl 15.1 m overflow 0.0082%
+  it 15 wl 15.1 m overflow 0.0058%
+  it 20 wl 15.1 m overflow 0.0046%
+  it 25 wl 15.1 m overflow 0.0035%
+  it 30 wl 15.1 m overflow 0.0030%
+  it 35 wl 15.1 m overflow 0.0027%
+  it 40 wl 15.1 m overflow 0.0022%
+
+bp 8 ('.31', '.21')
+  nets 141889 HPWL 13.8 m; HPWL/capacity 0.58; worst cut demand/capacity V 0.90 H 1.00; overflow lower bound 0.0%
+  it 0 wl 14.1 m overflow 5.0635%
+  it 5 wl 15.4 m overflow 0.2623%
+  it 10 wl 15.5 m overflow 0.1429%
+  it 15 wl 15.6 m overflow 0.1046%
+  it 20 wl 15.7 m overflow 0.0845%
+  it 25 wl 15.8 m overflow 0.0705%
+  it 30 wl 15.8 m overflow 0.0608%
+  it 35 wl 15.8 m overflow 0.0527%
+  it 40 wl 15.9 m overflow 0.0464%
+
+ms 8 ('.2', '.15')
+  nets 277067 HPWL 31.9 m; HPWL/capacity 0.65; worst cut demand/capacity V 0.96 H 0.98; overflow lower bound 0.0%
+  it 0 wl 32.7 m overflow 3.8528%
+  it 5 wl 34.4 m overflow 0.1415%
+  it 10 wl 34.6 m overflow 0.0741%
+  it 15 wl 34.7 m overflow 0.0513%
+  it 20 wl 34.8 m overflow 0.0402%
+  it 25 wl 34.8 m overflow 0.0328%
+  it 30 wl 34.9 m overflow 0.0278%
+  it 35 wl 35.0 m overflow 0.0239%
+  it 40 wl 35.0 m overflow 0.0202%
+
+ms 8 ('.31', '.21')
+  nets 277067 HPWL 31.9 m; HPWL/capacity 0.67; worst cut demand/capacity V 1.01 H 1.01; overflow lower bound 0.0%
+  it 0 wl 32.7 m overflow 5.0526%
+  it 5 wl 35.0 m overflow 0.6743%
+  it 10 wl 35.6 m overflow 0.5173%
+  it 15 wl 35.9 m overflow 0.4593%
+  it 20 wl 36.0 m overflow 0.4278%
+  it 25 wl 36.1 m overflow 0.4125%
+  it 30 wl 36.1 m overflow 0.3995%
+  it 35 wl 36.1 m overflow 0.3894%
+  it 40 wl 36.2 m overflow 0.3826%
+

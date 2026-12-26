@@ -1,0 +1,3 @@
+routed: overflow {'20/15': 8.045, '31/21': 9.7303} wire mm 33140 detour of 2-pin nets um p50 p90 p99 p99.9 max [0.0, 51.8, 103.7, 172.8, 241.9]
+p4f4d g1.08_9.72w sta_i5.odb T 1000 legal True
+  RC 1.0 routed: setup -2063.25 tns -807790.5 hold -95.78 slew viol 6456 (worst 6175.56) cap viol 172 -> Tmin 3063.2 fmax 326; ms_colsel.ld_d -2063<-control flop, control.D -793<-control flop, ms_colsel.ld_m -779<-control flop, ms_colsel.ld_w -675<-control flop, ms_colsel.ld_s -644<-control flop, ms_colsel.we -128<-control flop, ms_cnu.p 5<-orlane.q | hold ms_colsel.we -96<-control flop, ms_colsel.ld_d -71<-control flop, ms_colsel.ld_s -43<-control flop
