@@ -1,0 +1,4 @@
+{"note":"RTL; bp8d with the old CL2 table (E9b)"}
+{"config":"bp8d","dec":"cl2","rber":0.002,"seed":4113,"frames":80,"mismatch_frames":0,"syndrome_mismatch":0,"iter_mismatch":0,"group_mismatch":0,"bits_compared":3072000,"fail":0,"frame_errors":0,"avg_iter":2.5625,"avg_groups":44.312,"avg_cycles":55.89,"iter_hist":{"2":36,"3":43,"4":1}}
+{"config":"bp8d","dec":"cl2","rber":0.004,"seed":4113,"frames":80,"mismatch_frames":0,"syndrome_mismatch":0,"iter_mismatch":0,"group_mismatch":0,"bits_compared":3072000,"fail":0,"frame_errors":0,"avg_iter":3.7500,"avg_groups":65.250,"avg_cycles":80.42,"iter_hist":{"2":1,"3":29,"4":41,"5":7,"6":2}}
+{"config":"bp8d","dec":"cl2","rber":0.006,"seed":4113,"frames":100,"mismatch_frames":0,"syndrome_mismatch":0,"iter_mismatch":0,"group_mismatch":0,"bits_compared":3840000,"fail":0,"frame_errors":0,"avg_iter":6.0300,"avg_groups":108.470,"avg_cycles":131.67,"iter_hist":{"3":1,"4":1,"5":28,"6":44,"7":18,"8":6,"9":2}}
