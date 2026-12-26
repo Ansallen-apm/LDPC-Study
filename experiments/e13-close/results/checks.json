@@ -1,0 +1,96 @@
+{
+ "note": "gate-level netlist of the routed units (SDF) against RTL; transcribed from the run logs in the scratch folder",
+ "recorded_traces_rber_0_004": {
+  "all 6 changed and 15 unchanged unit stimuli": "0 mismatches",
+  "negative control (pwr.py --neg, 1 gate)": {
+   "bf_slice0_0": 0,
+   "ms_cnu0": 612,
+   "ms_col37": 21
+  }
+ },
+ "bf_slice_trace_sensitivity": {
+  "12 broken copies, RBER 0.4 % trace": "0 detected",
+  "12 broken copies, RBER 0.9 % trace": "2 detected"
+ },
+ "random_stimulus": {
+  "bf_slice0_0": {
+   "cycles": 1500,
+   "mismatches": 0,
+   "broken_detected": "6/6"
+  },
+  "bf_phase": {
+   "cycles": 200,
+   "mismatches": 0,
+   "broken_detected": "4/4",
+   "note": "first stimulus (60 cycles, weights far from the thresholds) detected 0/4 and was replaced"
+  },
+  "ms_cnu0": {
+   "cycles": 1000,
+   "mismatches": 0,
+   "broken_detected": "5/6"
+  },
+  "ms_cmem0": {
+   "cycles": 1000,
+   "mismatches": 0,
+   "broken_detected": "6/6"
+  },
+  "ms_col35": {
+   "cycles": 1000,
+   "mismatches": 0,
+   "broken_detected": "6/6"
+  },
+  "ms_col37": {
+   "cycles": 1000,
+   "mismatches": 0,
+   "broken_detected": "6/6"
+  }
+ },
+ "found_bug": {
+  "unit": "ms_col35 (first version)",
+  "mismatches": 12,
+  "cause": "yosys 0.33 drops ~ in ~PW'(A1); RTL changed to integer constants, units rebuilt"
+ },
+ "placed_top_negative_control": {
+  "bp8c, 1 gate changed": "4/4 frames mismatch",
+  "p4f4c, 1 gate changed": "4/4 frames mismatch"
+ },
+ "wire_sensitivity_wns_ps": {
+  "bp8c": {
+   "x1.0": -25.37,
+   "x1.1": -62.42,
+   "x1.2": -121.36
+  },
+  "p4f4c": {
+   "x1.0": -30.64,
+   "x1.1": -113.25,
+   "x1.2": -201.63
+  }
+ },
+ "wire_length_m": {
+  "bp8c": {
+   "STA netlist HPWL": 11.3,
+   "routed 20/15": 11.66,
+   "routed 31/21": 12.33
+  },
+  "p4f4c": {
+   "STA netlist HPWL": 28.09,
+   "routed 20/15": 28.23,
+   "routed 31/21": 28.98
+  }
+ },
+ "coordinator_router_overflow_pct_after_25_iterations": {
+  "bp8c 20/15": 0.0003,
+  "bp8c 31/21": 0.0051,
+  "p4f4c 20/15": 0.0,
+  "p4f4c 31/21": 0.0
+ },
+ "flane_enable_duty": {
+  "E11 (v3 and any flip)": "94 of 468 cycles",
+  "E13 (v3)": "392 of 474 cycles"
+ },
+ "control_flop_power_mW_at_1GHz": {
+  "bp8c": 3.62,
+  "p4f4c": 4.4,
+  "note": "sequential cells at the top, activity 0.1 assumed; not in the nJ/iteration figures"
+ }
+}
