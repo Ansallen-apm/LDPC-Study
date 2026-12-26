@@ -2,7 +2,7 @@
 """sweep.py WORK CONFIG "gx,gy gx,gy ..." [--mv 20] [--open] [--it 40]: floorplan area sweep with topfp.py and the small router gr.cpp. For each spacing
 one line in WORK/top/sweep.jsonl: area, overflow, wire length and driver-sink distances per bus. Only macro-to-macro nets (control nets are routed in toproute.py)."""
 import argparse, json, os, sys, subprocess, collections, re, numpy as np
-a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('cfg'); a.add_argument('g'); a.add_argument('--mv', default='20'); a.add_argument('--open', action='store_true'); a.add_argument('--it', type=int, default=40); a.add_argument('--gc', type=float, default=4.32); a.add_argument('--seed', default='1'); a.add_argument('--reuse', action='store_true'); a.add_argument('--use45', default='.2,.15'); a = a.parse_args()
+a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('cfg'); a.add_argument('g'); a.add_argument('--mv', default='20'); a.add_argument('--open', action='store_true'); a.add_argument('--it', type=int, default=40); a.add_argument('--gc', type=float, default=8.64); a.add_argument('--seed', default='1'); a.add_argument('--reuse', action='store_true'); a.add_argument('--use45', default='.2,.15'); a = a.parse_args()
 W = os.path.abspath(a.work); H = os.path.dirname(os.path.abspath(__file__)); TR = {2: 1/.039, 3: 1/.036, 4: 1/.048, 5: 1/.048, 6: 1/.064, 7: 1/.064, 8: 1/.08, 9: 1/.08}; M = .25; u4, u5 = map(float, a.use45.split(','))
 top = [(TR[6]+TR[8])*(1-M), (TR[7]+TR[9])*(1-M)]; ch = [top[0]+TR[2]*.5+TR[4]*(1-M), top[1]+TR[3]*.5+TR[5]*(1-M)]; mc = [top[0]+(TR[4]*(1-M-u4) if a.open else 0), top[1]+(TR[5]*(1-M-u5) if a.open else 0)]
 for g in a.g.split():

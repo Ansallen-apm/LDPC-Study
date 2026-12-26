@@ -35,7 +35,7 @@ else:
           ("MS_COL[(sl2*WT+k)*16 +: 16] != 16'hffff", "col_2[k*16 +: 16] != 16'hffff"), ("MS_COL[(sl4*WT+k)*16 +: 16] != 16'hffff", "col_4[k*16 +: 16] != 16'hffff"), ("(int'(MS_COL[(sl4*WT+k)*16 +: 16]) == C)", "(col_4[k*16 +: 16] == C[15:0])"),
           ("  // stage 1 (registered issue)", '  '+'  '.join(rom(*x) for x in (('sh1_g', 'sg', 'NS', 'MS_SH1[(gg*WT+ee)*16 +: 16]', 16, 'WT'), ('shn_g', 'sg', 'NS', 'MS_SHN[(gg*WT+ee)*16 +: 16]', 16, 'WT'), ('col_g', 'sg', 'NS', 'MS_COL[(gg*WT+ee)*16 +: 16]', 16, 'WT'), ('gap_g', 'sc', 'NS', 'MS_GAP[gg*8 +: 8]', 8, '1'), ('colc_g', 'sg', 'NS', 'MS_COLC[ee*32+gg]', 1, 'NB')))+"  // stage 1 (registered issue)"),
           ("  logic [WC-1:0] rsel, wsel;", '  '+'  '.join(rom(*x) for x in (('col_2', 'sl2', 'NS', 'MS_COL[(gg*WT+ee)*16 +: 16]', 16, 'WT'), ('col_4', 'sl4', 'NS', 'MS_COL[(gg*WT+ee)*16 +: 16]', 16, 'WT')))+"  logic [WC-1:0] rsel, wsel;")]
-    if '--obs' not in sys.argv: R += [(", output wire [CX*NB*Z*QP-1:0] app", ""), ("for (genvar x = 0; x < CX; x++) begin : a assign app[((x*NB+c)*FO+f)*ZF*QP +: ZF*QP] = obs[x*ZF*QP +: ZF*QP]; end", "")]
+    if '--obs' not in sys.argv: R += [(", output wire [CX*NB*Z*QP-1:0] app", ""), (" assign app[c*Z*QP +: Z*QP] = obs;", ""), ("for (genvar x = 0; x < CX; x++) begin : a assign app[((x*NB+c)*FO+f)*ZF*QP +: ZF*QP] = obs[x*ZF*QP +: ZF*QP]; end", "")]
 assert not C.get('DMX') or K == 'bf'
 for x, y in R:
     if x not in t and x.split('(')[0].split()[-1] not in ('lidx', 'nosel', 'gslot', 'tot', 'adr', 'mkln', 'mkte', 'off', 'pos') and not x.startswith(('return', 'input int')): sys.exit('pattern not found: '+x[:80])
@@ -47,7 +47,7 @@ if K == 'ms': t = t.replace("assign app[((x*NB+c)*FO+f)*ZF*QP +: ZF*QP] = obs[x*
 open(f'{d}/top_y.sv', 'w').write(t)
 open(f'{d}/code_pkg.svh', 'w').write(re.sub(r'localparam bit ', 'localparam ', open(f'{W}/gen/{tab(C)}.svh').read())+f'`define {K.upper()}_PARAMS {params(C, W)}\n')
 bb = ''
-for f, ms in ((f'{H}/rtl/common.sv', ['rdlane']), (f'{H}/rtl/{K}_units.sv', ['bf_slice', 'bf_synd', 'sellane', 'bf_flane', 'bf_phase'] if K == 'bf' else ['ms_appcol', 'ms_cmem', 'ms_cnu'])):
+for f, ms in ((f'{H}/rtl/common.sv', ['rdlane']), (f'{H}/rtl/{K}_units.sv', ['bf_slice', 'bf_synd', 'sellane', 'bf_flane', 'bf_phase'] if K == 'bf' else ['ms_appcol', 'ms_cmem', 'ms_cnu', 'ms_colsel', 'orlane'])):
     s = open(f).read(); s = re.sub(r'`ifndef SYNTH.*?`endif', '', s, flags=re.S)
     for m in ms:
         h = re.search(rf'module {m} .*?\)\s*;', re.sub(r'//.*', '', s), re.S)[0]; h = re.sub(r'\b(output|input) (wire|logic)', r'\1', h); bb += '(* blackbox *) '+h+'\nendmodule\n'
