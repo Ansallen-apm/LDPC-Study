@@ -11,3 +11,5 @@ scratch：`/tmp/claude-0/s/274633766428/scratchpad/e15`（`. env.sh` 後執行�
 - 14:50 繞線器改：關鍵網走最短路徑樹（GRPDC=1）、每類匯流排給路徑長上限（超過者優先）、af 直達。bp8d 試跑 bf_synd.q p99 1155→895 µm、af 1356→765 µm，overflow 31/21 0.075%。只影響 repeater 插入時的繞線；檢查用的繞線設定不變。
 - 14:55 bp8d 第 2 次：腳本錯誤（rins.py 沒有輸出任何 repeater），已出現中間時序但沒有最終結果，中止。因為有時序數字出現，保守地**計為一次**（bp8d 剩 2 次）。之後每次都先做 --stage place 試跑。
 - 15:16 bp8d 試跑 d2（插入時容量用 32.5/22%，路徑上限 bf_synd.q 1000、flip 1150 µm）：分段重繞 0.0015/0.073%。→ 第 3 次開跑（`RLIM=bf_synd.q:1000,bf_slice.flip:1150,ld:1500`，--hm 20）。p4f4d 試跑 d1（RLIM=ld:1500,orlane.q:1400,ms_cnu.l:1900）。
+- 15:26 bp8d 第 3 次在 15:22 因 Tcl 指令名稱錯（reset_path）中斷，沒有寫出資料庫。設定、RTL、約束完全不改，只改這個指令後重跑；依 PREREG 的定義是同一次迭代的續跑（仍是第 3 次），未因看到的中間時序改任何設定。
+- 15:42 bp8d 第 3 次最終（`sta_i3`）：T_min 1133.6 ps（882 MHz），hold +12.7，slew 違反 1（控制閘 c8639/A 360 ps），cap 0，overflow 0.003/0.103%。未關閉。瓶頸：bf_flane.en 半週期 −67（af 來）、bf_synd.f −110（被修 slew 弄壞的 af 線）、bf_phase.s −82、rdlane.d −73。

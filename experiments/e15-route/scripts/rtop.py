@@ -74,7 +74,7 @@ write_db {o}_b.odb
 proc viol {{}} {{ with_output_to_variable s {{report_check_types -max_slew -max_capacitance -violators}}; set b [[[ord::get_db] getChip] getBlock]; set f [open {o}.viol w]; foreach l [split $s "\\n"] {{ if {{[regexp {{^ *(\\S+)/(\\S+) .*VIOL}} $l x i p]}} {{ set z [$b findInst $i]; if {{$z ne "NULL"}} {{ set t [$z findITerm $p]; if {{$t ne "NULL" && [$t getNet] ne "NULL"}} {{ puts $f [[$t getNet] getName] }} }} }} }}; close $f }}
 use {{BUFx4f BUFx6f BUFx12f BUFx16f}}
 rc 1.0; estimate_parasitics -placement; rep "H estimate"
-set_false_path -from [get_pins m*/clk]; catch {{repair_timing -setup -repair_tns {a.tns}}} e; puts $e; reset_path -from [get_pins m*/clk]; own_legal; estimate_parasitics -placement; rep "H paths from control flops repaired"
+set_false_path -from [get_pins m*/clk]; catch {{repair_timing -setup -repair_tns {a.tns}}} e; puts $e; unset_path_exceptions -from [get_pins m*/clk]; own_legal; estimate_parasitics -placement; rep "H paths from control flops repaired"
 catch {{repair_timing -hold -hold_margin {a.hm0} -allow_setup_violations}} e; puts $e; own_legal
 for {{set h 0}} {{$h < {a.fix}}} {{incr h}} {{
   routed 1.0; rep "R$h routed"
