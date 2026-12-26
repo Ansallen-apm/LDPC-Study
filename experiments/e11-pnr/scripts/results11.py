@@ -24,7 +24,7 @@ json.dump(E, open(f'{R}/energy.json', 'w'), indent=0)
 cs = json.load(open(f'{W}/cases.json'))  # case -> {ms, ms_e: energy key, ms_area_mm2, ms_fmax, bf_e, bf_area_mm2, bf_fmax, N}
 out = {}
 for n, c in cs.items():
-    o = out[n] = dict(ms=c['ms'], N=c.get('N', [1, 6]))
+    o = out[n] = dict(ms=c['ms'], N=c.get('N', [1, 6]), ms_extra_cycles=c.get('ms_extra_cycles', 0))
     for x in ('ms', 'bf'):
         if x+'_e' in c: e = E[c[x+'_e']]; o[x+'_in'] = dict(iter=e['iter'], load=e['load'], area_um2=c.get(x+'_area_um2', e['floorplan_mm2']*1e6), fmax=c[x+'_fmax'])
 json.dump(out, open(f'{R}/cases.json', 'w'), indent=0); r = run(f'{H}/sys11.py', W, R, f'{R}/cases.json'); print(r.stdout, r.stderr[-500:])

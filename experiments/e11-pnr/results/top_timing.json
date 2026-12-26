@@ -1,0 +1,530 @@
+{
+"p4f4q/g1.08_9.72w": {
+"cfg": "p4f4q",
+"tag": "g1.08_9.72w",
+"A": {
+"setup": -660.44,
+"hold": null,
+"tns": -17577.8
+},
+"B": {
+"setup": -665.4,
+"hold": -748.7,
+"tns": -41519.32
+},
+"C": {
+"setup": -543.03,
+"hold": -748.7,
+"tns": -40576.97
+},
+"skew": {
+"lat_max": 814.56,
+"lat_min": 702.83,
+"skew": 106.22
+},
+"worst_endpoints": {
+"control.D": {
+"slack": -543.032288,
+"start": "ms_cnu.clean"
+},
+"ms_cmem.rsel": {
+"slack": -131.725296,
+"start": "control flop"
+},
+"ms_cmem.wsel": {
+"slack": -113.734245,
+"start": "control flop"
+},
+"ms_colsel.we": {
+"slack": -71.277985,
+"start": "control flop"
+},
+"ms_cmem.we": {
+"slack": -29.083403,
+"start": "control flop"
+},
+"ms_cnu.rd": {
+"slack": -18.090973,
+"start": "ms_cmem.rd"
+},
+"ms_cnu.p": {
+"slack": 69.504623,
+"start": "orlane.q"
+},
+"ms_cnu.v4": {
+"slack": 114.639412,
+"start": "control flop"
+},
+"ms_cnu.first2": {
+"slack": 123.190125,
+"start": "control flop"
+},
+"ms_cmem.re": {
+"slack": 156.006104,
+"start": "control flop"
+},
+"ms_colsel.wd": {
+"slack": 210.868103,
+"start": "ms_cnu.l"
+},
+"ms_cmem.wd": {
+"slack": 253.126846,
+"start": "ms_cnu.wr"
+},
+"ms_cnu.v2": {
+"slack": 265.362183,
+"start": "control flop"
+},
+"orlane.en": {
+"slack": 299.915771,
+"start": "control flop"
+},
+"orlane.d": {
+"slack": 311.389587,
+"start": "ms_colsel.q"
+},
+"ms_cnu.v3": {
+"slack": 468.145966,
+"start": "control flop"
+},
+"orlane.sh": {
+"slack": 476.929504,
+"start": "control flop"
+},
+"ms_colsel.sel": {
+"slack": 522.306885,
+"start": "control flop"
+},
+"ms_colsel.ld_d": {
+"slack": 667.988586,
+"start": "control flop"
+},
+"ms_colsel.ld": {
+"slack": 685.256836,
+"start": "control flop"
+}
+},
+"fmax": 648,
+"repeaters": 152773,
+"tree_fF": 5298.316800000008
+},
+"p4f4r/g1.08_9.72w": {
+"cfg": "p4f4r",
+"tag": "g1.08_9.72w",
+"A": {
+"setup": -678.78,
+"hold": null,
+"tns": -1233739.75
+},
+"B": {
+"setup": -700.37,
+"hold": -698.19,
+"tns": -1694227.0
+},
+"C": {
+"setup": -549.22,
+"hold": -698.19,
+"tns": -1693058.0
+},
+"skew": {
+"lat_max": 795.7,
+"lat_min": 677.77,
+"skew": 112.39
+},
+"worst_endpoints": {
+"control.D": {
+"slack": -549.220032,
+"start": "ms_cnu.clean"
+},
+"ms_cmem.rsel": {
+"slack": -485.468109,
+"start": "control flop"
+},
+"ms_cnu.v4": {
+"slack": -456.582672,
+"start": "control flop"
+},
+"ms_cmem.wsel": {
+"slack": -393.675323,
+"start": "control flop"
+},
+"ms_colsel.wd": {
+"slack": -312.843536,
+"start": "ms_cnu.l"
+},
+"ms_cnu.rd": {
+"slack": -99.026344,
+"start": "ms_cmem.rd"
+},
+"ms_colsel.we": {
+"slack": -57.223892,
+"start": "control flop"
+},
+"ms_cmem.we": {
+"slack": -46.791573,
+"start": "control flop"
+},
+"ms_cnu.first2": {
+"slack": -18.391954,
+"start": "control flop"
+},
+"ms_cnu.p": {
+"slack": 74.666939,
+"start": "orlane.q"
+},
+"ms_cmem.wd": {
+"slack": 241.561111,
+"start": "ms_cnu.wr"
+},
+"ms_cmem.re": {
+"slack": 290.517395,
+"start": "control flop"
+},
+"orlane.d": {
+"slack": 291.203949,
+"start": "ms_colsel.q"
+},
+"ms_cnu.v3": {
+"slack": 331.711212,
+"start": "control flop"
+},
+"ms_cnu.v2": {
+"slack": 357.369141,
+"start": "control flop"
+},
+"orlane.en": {
+"slack": 427.178528,
+"start": "control flop"
+},
+"orlane.sh": {
+"slack": 472.974548,
+"start": "control flop"
+},
+"ms_colsel.sel": {
+"slack": 551.53479,
+"start": "control flop"
+},
+"ms_colsel.ld": {
+"slack": 619.444153,
+"start": "control flop"
+},
+"ms_colsel.ld_d": {
+"slack": 646.987244,
+"start": "control flop"
+}
+},
+"fmax": 645,
+"repeaters": 151074,
+"tree_fF": 5044.2848
+},
+"bp8/w2": {
+"cfg": "bp8",
+"tag": "w2",
+"A": {
+"setup": -200.71,
+"hold": null,
+"tns": -103834.48
+},
+"B": {
+"setup": -183.53,
+"hold": -334.63,
+"tns": -99183.68
+},
+"C": {
+"setup": -143.22,
+"hold": -25.66,
+"tns": -41163.72
+},
+"skew": {
+"lat_max": 509.05,
+"lat_min": 402.89,
+"skew": 102.47
+},
+"worst_endpoints": {
+"control.D": {
+"slack": -143.221329,
+"start": "bf_slice.anyn"
+},
+"bf_synd.f": {
+"slack": -95.80481,
+"start": "bf_slice.flip"
+},
+"bf_slice.act": {
+"slack": -70.560226,
+"start": "bf_phase.act"
+},
+"rdlane.d": {
+"slack": 52.095219,
+"start": "bf_synd.q"
+},
+"bf_slice.en2": {
+"slack": 53.060333,
+"start": "control flop"
+},
+"bf_phase.s": {
+"slack": 67.656548,
+"start": "bf_synd.q"
+},
+"bf_slice.rsel": {
+"slack": 113.687614,
+"start": "control flop"
+},
+"bf_slice.s": {
+"slack": 123.229095,
+"start": "rdlane.q"
+},
+"bf_slice.wsel": {
+"slack": 194.341995,
+"start": "control flop"
+},
+"bf_flane.d": {
+"slack": 194.609222,
+"start": "bf_slice.flip"
+},
+"bf_slice.ld": {
+"slack": 241.390579,
+"start": "control flop"
+},
+"rdlane.sel": {
+"slack": 285.03595,
+"start": "control flop"
+},
+"bf_slice.en1": {
+"slack": 324.173676,
+"start": "control flop"
+},
+"rdlane.en": {
+"slack": 359.717712,
+"start": "control flop"
+},
+"rdlane.sh": {
+"slack": 363.596375,
+"start": "control flop"
+},
+"sellane.en": {
+"slack": 418.10379,
+"start": "control flop"
+},
+"bf_phase.enp": {
+"slack": 437.541992,
+"start": "control flop"
+},
+"sellane.d": {
+"slack": 442.125336,
+"start": "bf_synd.q"
+},
+"bf_phase.en3": {
+"slack": 451.031555,
+"start": "control flop"
+},
+"bf_flane.sh": {
+"slack": 454.137512,
+"start": "control flop"
+},
+"bf_synd.sel": {
+"slack": 467.720642,
+"start": "control flop"
+},
+"bf_phase.en1": {
+"slack": 474.059235,
+"start": "control flop"
+},
+"bf_flane.en": {
+"slack": 526.28479,
+"start": "control flop"
+},
+"bf_synd.iso": {
+"slack": 554.890442,
+"start": "control flop"
+},
+"bf_slice.ld_d": {
+"slack": 580.357544,
+"start": "control flop"
+},
+"bf_synd.clr": {
+"slack": 600.492554,
+"start": "control flop"
+},
+"bf_phase.en2": {
+"slack": 601.173218,
+"start": "control flop"
+},
+"bf_phase.en2b": {
+"slack": 627.705444,
+"start": "control flop"
+},
+"bf_synd.en": {
+"slack": 632.366577,
+"start": "control flop"
+},
+"bf_flane.sel": {
+"slack": 651.677917,
+"start": "control flop"
+},
+"sellane.sel": {
+"slack": 698.118835,
+"start": "control flop"
+},
+"bf_phase.kicked": {
+"slack": 751.097656,
+"start": "control flop"
+}
+},
+"fmax": 875,
+"repeaters": 46210,
+"tree_fF": 4103.910599999998
+},
+"bp8/g2.16_8.64": {
+"cfg": "bp8",
+"tag": "g2.16_8.64",
+"A": {
+"setup": -264.22,
+"hold": null,
+"tns": -78076.2
+},
+"B": {
+"setup": -249.62,
+"hold": -340.21,
+"tns": -122389.4
+},
+"C": {
+"setup": -168.76,
+"hold": -16.89,
+"tns": -52140.2
+},
+"skew": {
+"lat_max": 533.17,
+"lat_min": 406.49,
+"skew": 122.97
+},
+"worst_endpoints": {
+"bf_slice.act": {
+"slack": -184.687714,
+"start": "bf_phase.act"
+},
+"control.D": {
+"slack": -113.491219,
+"start": "bf_slice.anyn"
+},
+"bf_synd.f": {
+"slack": -105.388588,
+"start": "bf_slice.flip"
+},
+"bf_slice.en1": {
+"slack": -32.074345,
+"start": "control flop"
+},
+"bf_phase.s": {
+"slack": 51.28331,
+"start": "bf_synd.q"
+},
+"bf_slice.en2": {
+"slack": 72.449715,
+"start": "control flop"
+},
+"rdlane.d": {
+"slack": 89.698586,
+"start": "bf_synd.q"
+},
+"bf_slice.s": {
+"slack": 120.352783,
+"start": "rdlane.q"
+},
+"rdlane.en": {
+"slack": 126.658348,
+"start": "control flop"
+},
+"bf_slice.ld": {
+"slack": 153.568832,
+"start": "control flop"
+},
+"bf_flane.d": {
+"slack": 167.293289,
+"start": "bf_slice.flip"
+},
+"sellane.en": {
+"slack": 202.852295,
+"start": "control flop"
+},
+"bf_slice.rsel": {
+"slack": 254.215866,
+"start": "control flop"
+},
+"rdlane.sel": {
+"slack": 336.036926,
+"start": "control flop"
+},
+"bf_slice.wsel": {
+"slack": 349.091644,
+"start": "control flop"
+},
+"rdlane.sh": {
+"slack": 416.87854,
+"start": "control flop"
+},
+"bf_synd.sel": {
+"slack": 439.627625,
+"start": "control flop"
+},
+"bf_phase.enp": {
+"slack": 456.953583,
+"start": "control flop"
+},
+"sellane.d": {
+"slack": 457.423218,
+"start": "bf_synd.q"
+},
+"bf_phase.en3": {
+"slack": 457.777832,
+"start": "control flop"
+},
+"bf_flane.sh": {
+"slack": 490.214081,
+"start": "control flop"
+},
+"bf_phase.en1": {
+"slack": 503.065155,
+"start": "control flop"
+},
+"bf_flane.en": {
+"slack": 507.013763,
+"start": "control flop"
+},
+"bf_synd.iso": {
+"slack": 526.436035,
+"start": "control flop"
+},
+"bf_synd.en": {
+"slack": 579.1922,
+"start": "control flop"
+},
+"bf_phase.en2": {
+"slack": 625.105957,
+"start": "control flop"
+},
+"bf_flane.sel": {
+"slack": 637.139343,
+"start": "control flop"
+},
+"bf_phase.en2b": {
+"slack": 678.347961,
+"start": "control flop"
+},
+"sellane.sel": {
+"slack": 726.19928,
+"start": "control flop"
+},
+"bf_slice.ld_d": {
+"slack": 763.327881,
+"start": "control flop"
+},
+"bf_phase.kicked": {
+"slack": 796.068909,
+"start": "control flop"
+}
+},
+"fmax": 856,
+"repeaters": 48013,
+"tree_fF": 4122.209900000001
+}
+}

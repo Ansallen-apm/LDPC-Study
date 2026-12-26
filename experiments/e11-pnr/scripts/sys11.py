@@ -17,6 +17,7 @@ for name, c in cases.items():
     if c.get('ms_in'): put(c['ms'], c['ms_in'])
     if c.get('bf_in'): put('bp8', c['bf_in'])
     m = S.ms_eng(c['ms'], 'x1'); b = S.bf_eng('bp8', 'x1'); KL, KD = c.get('bf_extra_cycles_per_iter', 0), c.get('ms_extra_cycles', 0)
+    if KD: m0 = m['dec']; m['dec'] = lambda q: m0(q)+KD; m['max'] += KD
     if KL: d0 = b['dec']; b['dec'] = lambda q: d0(q)+KL*q['cl2_iter']; b['max'] += 20*KL
     for r in S.RB:
         y = S.B(m, r); rows.append(dict(case=name, arch='B', ms=c['ms'], N=0, rber=r, **y))
