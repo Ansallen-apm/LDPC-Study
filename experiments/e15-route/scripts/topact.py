@@ -58,7 +58,8 @@ for n, c in tg.items():
     ACT[k] = c
 for n in dr:
     r = n; k = 0
-    while f'{dr[r][0]}/{dr[r][1]}' not in ACT and dr[r][0] in bf and k < 300: r = bf[dr[r][0]]; k += 1
+    while (f'{dr[r][0]}/{dr[r][1]}' not in ACT or not re.match(r'[ckm]', dr[r][0])) and dr[r][0] in bf and k < 300:  # names of inserted cells differ between runs: always go back to an original cell
+        r = bf[dr[r][0]]; k += 1
     d_ = f'{dr[r][0]}/{dr[r][1]}'; RT[n] = d_ if dr[r][0] != '@P' else r
 print('nets without activity', sum(x not in ACT for x in RT.values()), 'of', len(RT), [n for n, x in RT.items() if x not in ACT][:5])
 Tr = G.trees(spef[:spef.rindex('_')]); CAP = collections.defaultdict(list); OWN = collections.Counter(); CI = {'BUFx12f': 2.34, 'BUFx16f': 2.34, 'BUFx8': .85, 'BUFx6f': 1.6}
@@ -79,6 +80,7 @@ def power(ph):
             y = sum(.5*c*1e-15*.49*(ACT.get(RT[x]) or (0, 0))[ph]/max(1, cy[ph])/(T*1e-12) for x, c in CAP[n])
             if y > 0: q[2] = y; q[1] = 0. if re.match(r'm\d+$', n) else .45*y; OWN[ph] += 1
         k = 'macro output nets' if re.match(r'm\d+$', n) else 'repeaters' if re.match(r'(rb|rc\d+x)|(wire|max_cap|max_length|load_slew|fanout|rebuffer|split|place)\d', n) else 'hold cells' if n.startswith('hold') else 'clock tree' if n.startswith(('clkbuf', 'skb', 'clkload', 'delaybuf')) else 'control'
+        if k == 'repeaters' and not (n in CAP and re.match(r'm\d+/', RT[CAP[n][0][0]])): k = 'control repeaters'
         if k == 'control': k = 'control '+('flops' if n in FF else 'clock gates' if n in ICG else 'logic')
         g = G[k]; [g.__setitem__(i, g[i]+float(q[i+1])) for i in range(3)]; g[3] += 1
     return {k: dict(internal=v[0], switching=v[1], leakage=v[2], cells=v[3]) for k, v in G.items()}

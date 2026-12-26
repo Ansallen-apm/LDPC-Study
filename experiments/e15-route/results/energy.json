@@ -1,0 +1,490 @@
+{
+ "bus": {
+  "bp8d": {
+   "iter": 1.7662865539701784,
+   "iter_parts": {
+    "lane.cell": 0.6548,
+    "lane.inp": 0.0024,
+    "clkroot": 0.0016,
+    "flane.cell": 0.2826,
+    "flane.inp": 0.0035,
+    "zlane6.cell": 0.052,
+    "zlane6.inp": 0.0001,
+    "zlane7.cell": 0.0312,
+    "zlane7.inp": 0.0001,
+    "slice.cell": 0.4887,
+    "slice.inp": 0.0122,
+    "synd.cell": 0.058,
+    "synd.inp": 0.0005,
+    "weight.cell": 0.0087,
+    "weight.inp": 0.0001,
+    "wire.lane.q": 0.0507,
+    "wire.flane.q": 0.0015,
+    "wire.zlane6.q": 0.0086,
+    "wire.zlane7.q": 0.0053,
+    "wire.slice.flip": 0.0248,
+    "wire.synd.q": 0.0096,
+    "wire.weight.act_d": 0.006,
+    "toptree": 0.0634
+   },
+   "iter_wire": 0.10652191284152931,
+   "iter_unit": 1.5963371472145709,
+   "load": 6.022196055598985,
+   "load_parts": {
+    "lane.cell": 0.0604,
+    "lane.inp": 0.0054,
+    "clkroot": 0.0015,
+    "flane.cell": 1.8691,
+    "flane.inp": 0.119,
+    "zlane6.cell": 0.0042,
+    "zlane6.inp": 0.0012,
+    "zlane7.cell": 0.0022,
+    "zlane7.inp": 0.0006,
+    "slice.cell": 0.8182,
+    "slice.inp": 0.0047,
+    "synd.cell": 0.7036,
+    "synd.inp": 0.0601,
+    "weight.cell": 0.0071,
+    "weight.inp": 0.0014,
+    "wire.flane.q": 0.6857,
+    "wire.slice.flip": 1.3174,
+    "wire.synd.q": 0.2869,
+    "toptree": 0.0736
+   },
+   "load_wire": 2.2900657091677346,
+   "load_unit": 3.6585323743000004,
+   "cfg": "bp8d",
+   "tag": "g4.32_12.96t",
+   "open": true,
+   "floorplan_mm2": 0.3167650800000001,
+   "cell_mm2": 0.133906,
+   "wire_m": {
+    "synd.q": 5.669,
+    "zlane6.q": 0.251,
+    "slice.flip": 2.727,
+    "flane.q": 3.357,
+    "lane.q": 1.112,
+    "zlane7.q": 0.154,
+    "weight.act_d": 0.156
+   },
+   "est_units": [],
+   "e9b_iter": 1.7158609839828978,
+   "e9b_load": 5.8733668109493395,
+   "e9b_wire": 0.08334678971286374,
+   "e9b_tree_leak": 0.10632067628156108,
+   "e9b_unit": 1.526193517988473,
+   "ratio_iter": 1.0293879110592232,
+   "ratio_load": 1.0253396815557634,
+   "ratio_unit": 1.0459598526657008,
+   "ratio_wire": 1.2780565779258648
+  },
+  "p4f4d": {
+   "iter": 56.75259782370679,
+   "iter_parts": {
+    "lane.cell": 5.5944,
+    "lane.inp": 0.075,
+    "clkroot": 0.0082,
+    "cmem.cell": 7.4419,
+    "cmem.inp": 0.0225,
+    "cnu.cell": 13.5002,
+    "cnu.inp": 0.2037,
+    "col.cell": 5.4208,
+    "col.inp": 1.1424,
+    "wire.lane.q": 7.5609,
+    "wire.cmem.rd": 0.5466,
+    "wire.cnu.wr": 0.7133,
+    "wire.cnu.l": 12.334,
+    "wire.col.q": 1.6011,
+    "toptree": 0.5875
+   },
+   "iter_wire": 22.755961229603727,
+   "iter_unit": 33.409120244523805,
+   "load": 1.9397155547285518,
+   "load_parts": {
+    "lane.cell": 0.0254,
+    "lane.inp": 0.0006,
+    "clkroot": 0.0001,
+    "col.cell": 1.0968,
+    "col.inp": 0.2423,
+    "wire.ext.ld_d": 0.2963,
+    "toptree": 0.2783
+   },
+   "load_wire": 0.2963008049925156,
+   "load_unit": 1.3651175315142858,
+   "cfg": "p4f4d",
+   "tag": "g1.08_9.72w",
+   "open": true,
+   "floorplan_mm2": 0.654551604,
+   "cell_mm2": 0.321058,
+   "wire_m": {
+    "cnu.l": 11.042,
+    "lane.q": 6.568,
+    "cmem.rd": 0.429,
+    "cnu.wr": 0.463,
+    "col.q": 7.972,
+    "ext.ld_d": 0.373
+   },
+   "est_units": [],
+   "e9b_iter": 58.500180567171604,
+   "e9b_load": 3.1827688952576816,
+   "e9b_wire": 19.55183355092842,
+   "e9b_tree_leak": 0.7772441346470637,
+   "e9b_unit": 38.17110288159612,
+   "ratio_iter": 0.9701268829169136,
+   "ratio_load": 0.609442789772994,
+   "ratio_unit": 0.8752463964207787,
+   "ratio_wire": 1.1638786290978402
+  }
+ },
+ "top_cells": {
+  "bp8d": {
+   "iter": {
+    "clock tree": {
+     "internal": 0.0011888996864999998,
+     "switching": 0.002245320555600003,
+     "leakage": 8.572028243000044e-08,
+     "cells": 449,
+     "nJ": 0.07399301034396383
+    },
+    "control repeaters": {
+     "internal": 0.0005875911502102028,
+     "switching": 0.00121496271470406,
+     "leakage": 8.831794948000363e-07,
+     "cells": 2059,
+     "nJ": 0.03885551763392586
+    },
+    "control logic": {
+     "internal": 0.0005152799851494328,
+     "switching": 0.0016312733972479133,
+     "leakage": 6.578191161029636e-07,
+     "cells": 12278,
+     "nJ": 0.046262220776055435
+    },
+    "control flops": {
+     "internal": 0.001502950947,
+     "switching": 0.000688238938644,
+     "leakage": 8.662068029999838e-07,
+     "cells": 3087,
+     "nJ": 0.04722841555167126
+    },
+    "hold cells": {
+     "internal": 0.00016863837306000022,
+     "switching": 0.0001692364288029998,
+     "leakage": 1.6903156619999717e-07,
+     "cells": 1239,
+     "nJ": 0.007283241836230618
+    },
+    "repeaters": {
+     "internal": 0.0012834108243833238,
+     "switching": 0.0028185866623671144,
+     "leakage": 4.3163820068826106e-05,
+     "cells": 80153,
+     "nJ": 0.08930857262353666
+    },
+    "control clock gates": {
+     "internal": 1.8714852500000003e-05,
+     "switching": 0.0,
+     "leakage": 2.3061952000000023e-08,
+     "cells": 64,
+     "nJ": 0.00040371321398205483
+    },
+    "macro output nets": {
+     "internal": 0.0,
+     "switching": 0.001123946890302109,
+     "leakage": 0.0,
+     "cells": 141,
+     "nJ": 0.024215726493540955
+    }
+   },
+   "load": {
+    "clock tree": {
+     "internal": 0.0011888996864999998,
+     "switching": 0.002245320555600003,
+     "leakage": 8.572028243000044e-08,
+     "cells": 449,
+     "nJ": 0.09043672367607072
+    },
+    "control repeaters": {
+     "internal": 0.0003361208541297714,
+     "switching": 0.000646182429340927,
+     "leakage": 8.831794948000422e-07,
+     "cells": 2059,
+     "nJ": 0.02589057685809146
+    },
+    "control flops": {
+     "internal": 0.002348232405300003,
+     "switching": 0.0006123977416159996,
+     "leakage": 8.662068029999838e-07,
+     "cells": 3087,
+     "nJ": 0.07798607064793375
+    },
+    "repeaters": {
+     "internal": 0.02506884104376045,
+     "switching": 0.05294441359881614,
+     "leakage": 4.3163820068881244e-05,
+     "cells": 80153,
+     "nJ": 2.0554856861829975
+    },
+    "control logic": {
+     "internal": 0.000375014264563451,
+     "switching": 0.0016723511900539854,
+     "leakage": 6.578191161030013e-07,
+     "cells": 12278,
+     "nJ": 0.05393127954164986
+    },
+    "hold cells": {
+     "internal": 0.0003013103093039995,
+     "switching": 0.0002326413103519997,
+     "leakage": 1.6903156619999717e-07,
+     "cells": 1239,
+     "nJ": 0.014065177148851244
+    },
+    "control clock gates": {
+     "internal": 2.3825039799999992e-05,
+     "switching": 2.5646263900000005e-05,
+     "leakage": 2.3061952000000023e-08,
+     "cells": 64,
+     "nJ": 0.0013033516288359999
+    },
+    "macro output nets": {
+     "internal": 0.0,
+     "switching": 0.010812653018946829,
+     "leakage": 0.0,
+     "cells": 141,
+     "nJ": 0.28473319616559983
+    }
+   },
+   "cycles": [
+    158,
+    474
+   ],
+   "frames": {
+    "config": "bp8d",
+    "netlist": "placed top",
+    "dec": "cl2",
+    "rber": 0.004,
+    "seed": 2100,
+    "frames": 6,
+    "mismatch_frames": 0,
+    "syndrome_mismatch": 0,
+    "iter_mismatch": 0,
+    "group_mismatch": 0,
+    "bits_compared": 230400,
+    "fail": 0,
+    "frame_errors": 0,
+    "avg_iter": 3.6667,
+    "avg_groups": 64.333,
+    "avg_cycles": 79.0,
+    "iter_hist": {
+     "3": 2,
+     "4": 4
+    }
+   }
+  },
+  "p4f4d": {
+   "iter": {
+    "clock tree": {
+     "internal": 0.0019433148944999986,
+     "switching": 0.0052160216379000075,
+     "leakage": 1.3435674482000223e-07,
+     "cells": 628,
+     "nJ": 0.588667606440797
+    },
+    "control repeaters": {
+     "internal": 0.0014108553113961796,
+     "switching": 0.0030381853009846986,
+     "leakage": 1.4031073189298272e-05,
+     "cells": 34111,
+     "nJ": 0.366963671924659
+    },
+    "control logic": {
+     "internal": 0.0005545630471589087,
+     "switching": 0.0017128928563954478,
+     "leakage": 1.6187898679559417e-06,
+     "cells": 21910,
+     "nJ": 0.18656836368139013
+    },
+    "control flops": {
+     "internal": 0.004872965437225097,
+     "switching": 0.00042059877138351365,
+     "leakage": 1.2451151349999643e-06,
+     "cells": 4429,
+     "nJ": 0.4353509888411414
+    },
+    "repeaters": {
+     "internal": 0.08533055431582763,
+     "switching": 0.18975325349707586,
+     "leakage": 8.607337099039152e-05,
+     "cells": 113272,
+     "nJ": 22.625079119564603
+    },
+    "hold cells": {
+     "internal": 0.00012912165526770227,
+     "switching": 0.0001456040902430568,
+     "leakage": 3.1508004439999997e-07,
+     "cells": 2299,
+     "nJ": 0.022614467878979753
+    },
+    "macro output nets": {
+     "internal": 0.0,
+     "switching": 0.03683565525619566,
+     "leakage": 0.0,
+     "cells": 308,
+     "nJ": 3.0287094321760875
+    }
+   },
+   "load": {
+    "clock tree": {
+     "internal": 0.0019433148944999986,
+     "switching": 0.0052160216379000075,
+     "leakage": 1.3435674482000223e-07,
+     "cells": 628,
+     "nJ": 0.2863788355657931
+    },
+    "control repeaters": {
+     "internal": 0.03199755268545613,
+     "switching": 0.0800488648428982,
+     "leakage": 1.4031073189298348e-05,
+     "cells": 34111,
+     "nJ": 4.482417944061746
+    },
+    "control logic": {
+     "internal": 0.0005391501317040655,
+     "switching": 0.0033021632795744126,
+     "leakage": 1.6187898679559337e-06,
+     "cells": 21910,
+     "nJ": 0.15371728804585735
+    },
+    "control flops": {
+     "internal": 0.005360344442477992,
+     "switching": 0.0008974249431773333,
+     "leakage": 1.2451151349999641e-06,
+     "cells": 4429,
+     "nJ": 0.250360580031613
+    },
+    "hold cells": {
+     "internal": 6.546391540886117e-05,
+     "switching": 9.074708222508845e-05,
+     "leakage": 3.1508004440000023e-07,
+     "cells": 2299,
+     "nJ": 0.006261043107133985
+    },
+    "repeaters": {
+     "internal": 1.9498780419999988e-05,
+     "switching": 4.282490373299997e-05,
+     "leakage": 8.607337099045433e-05,
+     "cells": 113272,
+     "nJ": 0.005935882205738172
+    },
+    "macro output nets": {
+     "internal": 0.0,
+     "switching": 0.00021820268988000005,
+     "leakage": 0.0,
+     "cells": 308,
+     "nJ": 0.008728107595200001
+    }
+   },
+   "cycles": [
+    120,
+    740
+   ],
+   "frames": {
+    "config": "p4f4d",
+    "netlist": "placed top",
+    "dec": "ms",
+    "soft": 0,
+    "rber": 0.004,
+    "seed": 2100,
+    "frames": 3,
+    "mismatch_frames": 0,
+    "stop_mismatch": 0,
+    "bits_compared": 691200,
+    "ok": 3,
+    "frame_errors": 0,
+    "avg_slots": 60.0,
+    "avg_clean_slots": 58.0,
+    "avg_cycles": 247.0,
+    "batch_cycles": 247.0,
+    "batch": 1,
+    "iter_hist": {
+     "2": 3
+    }
+   }
+  }
+ },
+ "reps": {
+  "bp8d": {
+   "um": {
+    "control": 593433.509999999,
+    "ext.ld_d": 120436.33000000003,
+    "synd.q": 5668639.889999962,
+    "zlane6.q": 251046.95000000007,
+    "slice.flip": 2727027.0300000086,
+    "flane.q": 3357434.8500000127,
+    "lane.q": 1111789.309999997,
+    "zlane7.q": 153695.77999999997,
+    "weight.act_d": 155897.55000000042,
+    "slice.af": 55619.83999999998,
+    "synd.nz": 1901.71
+   },
+   "rep": {
+    "control": 2815.6153846155694,
+    "synd.q": 39553.829059829084,
+    "zlane6.q": 805.0,
+    "slice.flip": 19770.0,
+    "flane.q": 13089.0,
+    "lane.q": 5072.0,
+    "zlane7.q": 467.0,
+    "weight.act_d": 1141.0,
+    "slice.af": 344.0,
+    "synd.nz": 7.0
+   },
+   "cells": {
+    "control": 3570,
+    "synd.q": 39567,
+    "zlane6.q": 805,
+    "slice.flip": 19770,
+    "flane.q": 13089,
+    "lane.q": 5072,
+    "zlane7.q": 467,
+    "weight.act_d": 1141,
+    "slice.af": 344,
+    "synd.nz": 7
+   },
+   "tree_fF": 4580.718249999996
+  },
+  "p4f4d": {
+   "um": {
+    "control": 6183997.340000021,
+    "ext.ld_d": 373074.2599999999,
+    "col.q": 7971668.469999993,
+    "cnu.clean": 10215.47,
+    "cnu.l": 11042164.980000006,
+    "lane.q": 6568017.029999976,
+    "cmem.rd": 428839.4599999995,
+    "cnu.wr": 462550.18000000104
+   },
+   "rep": {
+    "control": 34662.70940171161,
+    "ext.ld_d": 1111.179487179471,
+    "col.q": 11945.0,
+    "cnu.clean": 42.0,
+    "cnu.l": 62918.84615384616,
+    "lane.q": 35914.8547008547,
+    "cmem.rd": 1269.0,
+    "cnu.wr": 1187.0
+   },
+   "cells": {
+    "control": 36057,
+    "ext.ld_d": 1228,
+    "col.q": 11945,
+    "cnu.clean": 42,
+    "cnu.l": 62924,
+    "lane.q": 35916,
+    "cmem.rd": 1269,
+    "cnu.wr": 1187
+   },
+   "tree_fF": 11121.37725
+  }
+ }
+}

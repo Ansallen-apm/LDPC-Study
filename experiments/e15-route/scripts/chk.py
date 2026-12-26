@@ -1,0 +1,2 @@
+import sys,json; sys.path.insert(0,'/home/user/ldpc-study/experiments/e15-route/scripts'); import segroute as G,subprocess
+W='/tmp/claude-0/s/274633766428/scratchpad/e15'; c,t,o=sys.argv[1:4]; b=f'{W}/top/{c}/{t}/chk{o}'; open(b+'.tcl','w').write(f'read_db {W}/top/{c}/{t}/sta{o}.odb\n{G.DUMP%(b+".nets")}exit\n'); subprocess.run([W+'/or.sh',b+'.tcl',b+'.log']); N=G.load(b+'.nets'); I=json.load(open(f'{W}/top/{c}/{t}/info.json')); R=G.route(W,N,I,b); print(c,o,len(N),{k:(v['overflow_pct'],v['iters'],round(v['wl_um']/1e3)) for k,v in R.items()},G.detours(N,G.trees(b)))

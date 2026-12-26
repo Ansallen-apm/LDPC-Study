@@ -10,7 +10,7 @@ for c, r, f in V:
     e = J(f)
     for k, v in e['rc'].items(): T.append(dict(config=c, run=r, final=int(FIN[c] == r), rc=k.split()[0], T_min_ps=v['T_min'], fmax_mhz=v['fmax'], setup_ps_at_1000=v['setup'], hold_ps=v['hold'], slew_viol=v['slew_viol'], worst_slew=v['worst_slew'], cap_viol=v['cap_viol'], legal=e['legal'], overflow_20_15=e['overflow']['20/15'], overflow_31_21=e['overflow']['31/21'], wire_mm=round(e['router']['20/15']['wl_um']/1e3)))
 g = lambda c, k, f='fmax_mhz': next(t[f] for t in T if t['config'] == c and t['final'] and t['rc'] == k); en = {'bp8d': J(f'{B}/energy_open.json'), 'p4f4d': J(f'{M}/energy_open.json')}; pw = {c: J(f'{W}/sim/g_{c}/power.json') for c in en}
-CT = lambda c, p, w=('control logic', 'control flops', 'control clock gates', 'hold cells'): sum(pw[c][p].get(k, {'nJ': 0})['nJ'] for k in w)
+CT = lambda c, p, w=('control logic', 'control flops', 'control clock gates', 'hold cells', 'control repeaters'): sum(pw[c][p].get(k, {'nJ': 0})['nJ'] for k in w)
 eng = lambda c, x: dict(name=f'{c} {FIN[c]}', iter=en[c]['iter'], load=en[c]['load'], iter_control=CT(c, 'iter'), load_control=CT(c, 'load'), area_um2=en[c]['floorplan_mm2']*1e6, fmax=g(c, '1.0'), fmax_w110=g(c, '1.1'), extra_cycles=x)
 I = dict(ms=eng('p4f4d', 7), bf=eng('bp8d', 1), e14_ms=J(f'{O}/../e14-margin/results/engines.json')['ms'], e14_bf=J(f'{O}/../e14-margin/results/engines.json')['bf']); json.dump(I, open(f'{R}/engines.json', 'w'), indent=1); json.dump(dict(bus=en, top_cells=pw, reps={c: J(f'{d}/bus.json') for c, d in (('bp8d', B), ('p4f4d', M))}), open(f'{R}/energy.json', 'w'), indent=1)
 with open(f'{R}/timing.csv', 'w', newline='') as f: w = csv.DictWriter(f, T[0]); w.writeheader(); w.writerows(T)
@@ -31,7 +31,7 @@ for c in en:
     e = en[c]; row(c, 'floorplan_mm2', round(e['floorplan_mm2'], 4), 'modelled', 'as E14')
     for m, p in (('energy_pj_per_iter', 'iter'), ('energy_pj_load_per_frame', 'load')):
         row(c, m, round(e[p]*1e3, 1), 'modelled', 'units, wires with the actual repeaters, clock tree; without control logic and control flops'+('; limit '+{'bp8d': '1749', 'p4f4d': '63900'}[c] if p == 'iter' else ''), fclk_mhz=1000, rber=.004)
-        row(c, m.replace('energy', 'energy_control'), round(CT(c, p)*1e3, 1), 'modelled', 'control logic, control flops, clock gates and hold cells at top level, zero-delay activity of the placed netlist', fclk_mhz=1000, rber=.004)
+        row(c, m.replace('energy', 'energy_control'), round(CT(c, p)*1e3, 1), 'modelled', 'control logic, control flops, their wires and repeaters (incl. load data), clock gates and hold cells at top level, zero-delay activity of the placed netlist', fclk_mhz=1000, rber=.004)
 for f, lab in ((f'{O}/verify_placed.jsonl', 'placed top netlist + RTL units'),):
     nt = ''
     for l in open(f):
