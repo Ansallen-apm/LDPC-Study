@@ -11,8 +11,8 @@ def terms(base, only=None):
     """per phase: unit energies per group (pJ per recorded run) and toggles per output port, scaled to all copies"""
     R = {}; T = {}; O = {}; miss = []; full = collections.Counter(); got = collections.Counter(); src = {}
     for n, u in U.items():
-        full[u['grp']] += u['count']; b = u.get('same', n); alt = {'p4': 'p4f4', 'p4f4r': 'p4f4'}.get(cfg)
-        for bs in (f'{W}/rt/{cfg}', f'{W}/../e9b/impl/asap7/{cfg}', f'{W}/impl/asap7/{cfg}'):
+        full[u['grp']] += u['count']; b = u.get('same', n); alt = {'p4r': 'p4', 'p4f4r': 'p4f4'}.get(cfg, cfg)  # identical units, identical stimulus
+        for bs in (f'{W}/rt/{cfg}', f'{W}/../e9b/impl/asap7/{cfg}', f'{W}/impl/asap7/{cfg}')+((f'{W}/rt/{alt}', f'{W}/../e9b/impl/asap7/{alt}') if alt != cfg and u['grp'] in ('cnu', 'cmem') else ()):
             if os.path.exists(f'{bs}/{b}/{n}.jobs.json') and (base == 'rt' or 'rt/' not in bs): src[n] = f'{bs}/{b}'; break
         if n in src: got[u['grp']] += u['count']
     # when some units of a group are routed and others not, only the routed ones are used as the sample

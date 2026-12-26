@@ -15,7 +15,7 @@ h = 'library (macros) {\n technology (cmos); delay_model : table_lookup; time_un
 h += f' lu_table_template (tl) {{ variable_1 : total_output_net_capacitance; index_1 ("{", ".join(map(str, ld))}"); }}\n'; types = set(); cells = ''
 lef = open(f'{d}/macros.lef').read()
 for mm in re.finditer(r'MACRO (\S+)\n(.*?)END \1\n', lef, re.S):
-    nm, body = mm[1], mm[2]; u = I['masters'][nm]['unit']; p = f'{W}/impl/{u}' if '/' in u else f'{W}/impl/{a.cfg}/{u}'; p = p if os.path.exists(p+'/bnd.json') else p.replace('/p4/', '/p4f4/').replace('/p4f4r/', '/p4f4/'); B = json.load(open(p+'/bnd.json')); mx = {}
+    nm, body = mm[1], mm[2]; u = I['masters'][nm]['unit']; p = f'{W}/impl/{u}' if '/' in u else f'{W}/impl/{a.cfg}/{u}'; p = next(q for q in (p, p.replace('/p4f4r/', '/p4f4/'), p.replace('/p4r/', '/p4/'), p.replace('/p4r/', '/p4f4/')) if os.path.exists(q+'/bnd.json')); B = json.load(open(p+'/bnd.json')); mx = {}
     for k in ('out', 'inp'):
         for n, v in B[k].items(): q = mx.setdefault((k, n.split('[')[0]), [-1e9, 1e9, -1e9]); q[0] = max(q[0], v[0]); q[1] = min(q[1], v[1] if v[1] is not None else 1e9); q[2] = max(q[2], v[1] if v[1] is not None else -1e9)
     bus = {}

@@ -10,7 +10,7 @@ def bnd(i):
     u = it[i]['unit']
     if u not in B:
         p = f'{W}/impl/{u}' if '/' in u else f'{W}/impl/{a.cfg}/{u}'
-        for q in (p, p.replace('/p4/ms_cnu0', '/p4f4/ms_cnu0')):
+        for q in (p, p.replace('/p4/ms_cnu0', '/p4f4/ms_cnu0'), p.replace('/p4f4r/', '/p4f4/'), p.replace('/p4r/ms_cnu0', '/p4f4/ms_cnu0').replace('/p4r/', '/p4/')):
             if os.path.exists(q+'/bnd.json'): B[u] = json.load(open(q+'/bnd.json')); break
         else: sys.exit('no bnd.json for '+u)
         for k in ('out', 'inp'):  # worst value per port, for bits that only exist in connection variants
