@@ -5,7 +5,7 @@ function (placed top netlist; new seeds),p4f4c 0.4%/1.15%,0 mismatch,0 mismatch 
 routability (own router rt.cpp),bp8c 0.317 mm2 31/21%,0.005%,0.012%,passes 0.1%; 20/15% 0.0003%
 routability (own router rt.cpp),p4f4c 0.655 mm2 31/21%,0%,0.0000%,passes
 timing re-read without false paths,bp8c / p4f4c,975 / 970 MHz,975 / 970 MHz,same database and boundary model; unconstrained endpoints are outputs and constant pins only
-timing with real input slew at unit pins,bp8c,975 MHz,959 MHz,E13 characterised units at 20 ps input slew; actual about 60-170 ps on the worst paths
+timing with real input slew at unit pins,bp8c,975 MHz,959 MHz (WITHDRAWN: 710 MHz; see e14_recheck.csv),E13 characterised units at 20 ps input slew; actual about 60-170 ps on the worst paths
 timing with real input slew at unit pins,p4f4c,970 MHz,944 MHz,criterion T1 (950) NOT met; one pin (m115/rsel[9]) below 950
 electrical limit,p4f4c max slew 320 ps,not reported,2651 violations; worst 603 ps,"bp8c 8; first version of this row said 717 / 0 because OpenSTA skips macro input pins (found by the E14 agent, recounted from my own pin dump)"
 placement,check_placement both tops,clean,clean,

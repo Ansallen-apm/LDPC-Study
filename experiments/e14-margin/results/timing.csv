@@ -1,0 +1,43 @@
+config,run,label,parasitics,rc,setup_ps,hold_ps,fmax_mhz,slew_viol,worst_slew,cap_viol,legal
+bp8c,E13 final,,placement estimate,1.0,-66.39,-6.01,938,8,365.87,0,True
+bp8c,E13 final,,placement estimate,1.1,-109.82,-3.67,901,8,402.47,0,True
+bp8c,E13 final,,placement estimate,1.2,-156.85,-4.44,864,46,439.41,0,True
+bp8c,E13 final,,own spanning trees,1.0,-87.32,-18.81,920,8,399.01,0,True
+bp8c,E13 final,,own spanning trees,1.1,-140.23,-16.71,877,15,438.44,1,True
+bp8c,E13 final,,"routed, default gr",1.0,-895.3,-18.81,528,457,1549.29,64,True
+bp8c,E13 final,,"routed, default gr",1.1,-1081.1,-16.71,481,788,1837.37,97,True
+p4f4c,E13 final,,placement estimate,1.0,-38.3,1.23,963,2653,603.27,296,True
+p4f4c,E13 final,,placement estimate,1.1,-123.39,-2.5,890,4646,685.58,304,True
+p4f4c,E13 final,,placement estimate,1.2,-213.1,-7.55,824,8255,772.28,354,True
+p4f4c,E13 final,,own spanning trees,1.0,-62.35,-16.4,941,3483,597.52,320,True
+p4f4c,E13 final,,own spanning trees,1.1,-159.4,-13.66,863,6069,680.59,373,True
+p4f4c,E13 final,,"routed, default gr",1.0,-489.96,-16.4,671,4569,1592.03,599,True
+p4f4c,E13 final,,"routed, default gr",1.1,-663.73,-13.66,601,8146,1909.91,783,True
+bp8d,run 5,"extra, after the limit",placement estimate,1.0,6.46,8.75,1007,0,0,0,True
+bp8d,run 5,"extra, after the limit",placement estimate,1.1,-29.13,8.84,945,15,322.76,0,True
+bp8d,run 5,"extra, after the limit",placement estimate,1.2,-76.66,7.54,881,96,353.69,0,True
+bp8d,run 6 (final),"extra, after the limit",placement estimate,1.0,12.43,9.97,1013,0,0,0,True
+bp8d,run 6 (final),"extra, after the limit",placement estimate,1.1,-23.58,8.91,955,0,0,0,True
+bp8d,run 6 (final),"extra, after the limit",placement estimate,1.2,-62.31,6.79,889,0,0,0,True
+bp8d,run 6 (final),"extra, after the limit","routed, default gr",1.0,-1228.76,0.42,449,822,3062.87,442,True
+bp8d,run 6 (final),"extra, after the limit","routed, default gr",1.1,-1514.32,1.2,398,1339,3656.35,602,True
+bp8d,run 6 (final),"extra, after the limit",own spanning trees,1.0,1.74,0.42,1002,0,0,30,True
+bp8d,run 6 (final),"extra, after the limit",own spanning trees,1.1,-30.04,1.2,943,3,330.65,57,True
+bp8d,run 6 (final),"extra, after the limit","routed, bounded detours",1.0,-174.58,0.42,851,301,563.46,58,True
+bp8d,run 6 (final),"extra, after the limit","routed, bounded detours",1.1,-247.75,1.2,801,876,665.36,193,True
+p4f4d,run 4 (pre-registered final),,placement estimate,1.0,79.18,11.49,1086,5395,817.22,0,True
+p4f4d,run 4 (pre-registered final),,placement estimate,1.1,35.13,6.35,1036,8199,975.85,0,True
+p4f4d,run 4 (pre-registered final),,placement estimate,1.2,-24.3,-5.49,976,10744,1148.55,0,True
+p4f4d,run 4 (pre-registered final),,own spanning trees,1.0,83.23,-44.31,1091,4693,763.78,3,True
+p4f4d,run 4 (pre-registered final),,own spanning trees,1.1,37.73,-43.38,1039,6891,911.63,10,True
+p4f4d,run 4 (pre-registered final),,"routed, bounded detours",1.0,-133.15,-44.31,882,4822,828.95,22,True
+p4f4d,run 4 (pre-registered final),,"routed, bounded detours",1.1,-213.73,-43.38,824,7082,990.48,97,True
+p4f4d,run 5 (slew-only repair),"extra, after the limit",placement estimate,1.0,-36.96,-28.65,964,0,0,0,True
+p4f4d,run 5 (slew-only repair),"extra, after the limit",placement estimate,1.1,-102.84,-22.24,907,1,345.25,0,True
+p4f4d,run 5 (slew-only repair),"extra, after the limit",placement estimate,1.2,-173.84,-20.41,852,14,399.97,0,True
+p4f4d,run 5 (slew-only repair),"extra, after the limit","routed, default gr",1.0,-330.95,-44.31,751,483,1508.81,234,True
+p4f4d,run 5 (slew-only repair),"extra, after the limit","routed, default gr",1.1,-489.57,-43.38,671,815,1819.59,339,True
+p4f4d,run 5 (slew-only repair),"extra, after the limit",own spanning trees,1.0,-16.52,-44.31,984,2,324.13,1,True
+p4f4d,run 5 (slew-only repair),"extra, after the limit",own spanning trees,1.1,-78.25,-43.38,927,34,387.01,4,True
+p4f4d,run 5 (slew-only repair),"extra, after the limit","routed, bounded detours",1.0,-133.15,-44.31,882,23,433.15,14,True
+p4f4d,run 5 (slew-only repair),"extra, after the limit","routed, bounded detours",1.1,-213.73,-43.38,824,135,518.36,82,True

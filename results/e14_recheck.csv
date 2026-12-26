@@ -1,0 +1,10 @@
+check,item,e14_value,recheck_value,note
+timing,bp8d run 6 RC x1.0/x1.1,1013/955 MHz; hold +10.0,setup slack +12.4/-23.6 ps; hold +10.0/+8.9 ps -> same,"own script, no false paths at all, bogus iso constraint removed from the model"
+timing,bp8d iso path single cycle x1.0,+25 ps,+19.5 ps,so the false path in topeval.py hides nothing
+timing,bp8c (E13) run->synd.iso->phase.s,710 MHz,slack -408.9 ps -> 710 MHz,missed by E13 and by my E13 recheck: the old unit model had no iso->q arc; 959 MHz is withdrawn
+timing,p4f4d run 5 x1.0,964 MHz; hold -28.7,-37.0 ps; hold -28.65 -> same,not closed
+max slew incl. macro inputs,bp8d run 6; p4f4d run 5; bp8c,0; 0; 8,0 (max 235 ps); 0 (max 295 ps); 8 (max 366 ps),all pins listed with a tiny limit
+model quality,unit constraint tables,-,only iso has invalid (half-empty) tables,harmless in the reported results because iso is excluded there
+function (placed netlist; new seeds),bp8d new table 0.4/0.8%; old table 0.8%,0 mismatch,0 mismatch in 150+900+300 frames,68 failing frames
+pre-registration,PREREG.md,criteria unchanged,only appended lines,
+not redone,energy; routed-length timing; unit tables; p4f4d function; overflow,,,

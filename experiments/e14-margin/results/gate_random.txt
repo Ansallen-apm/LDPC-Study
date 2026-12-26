@@ -1,0 +1,7 @@
+bp8d bf_flane1 source rt/bp8d/bf_flane1 random cycles 2000 mismatches 0 broken copies detected 6 of 6 [808, 809, 786, 515, 792, 802]
+bp8d bf_lane1 source rt/bp8d/bf_lane1 random cycles 2000 mismatches 0 broken copies detected 6 of 6 [418, 443, 485, 524, 414, 432]
+bp8d bf_synd0 source rt/bp8d/bf_synd0 random cycles 2000 mismatches 0 broken copies detected 6 of 6 [785, 790, 767, 781, 763, 794]
+bp8d bf_synd9 source rt/bp8d/bf_synd9 random cycles 2000 mismatches 0 broken copies detected 6 of 6 [749, 749, 811, 783, 774, 819]
+bp8d bf_zlane4 source rt/bp8d/bf_zlane4 random cycles 2000 mismatches 0 broken copies detected 6 of 6 [340, 363, 329, 387, 361, 346]
+p4f4d ms_lane4 source rt/p4f4d/ms_lane4 random cycles 2000 mismatches 0 broken copies detected 6 of 6 [514, 494, 523, 508, 519, 520]
+bp8d bf_zlane0 source rt/bp8d/bf_zlane0 random cycles 2000 mismatches 0 broken copies detected 6 of 6 [747, 1599, 696, 1599, 1599, 1599]
