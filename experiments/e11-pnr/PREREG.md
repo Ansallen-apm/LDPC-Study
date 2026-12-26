@@ -33,3 +33,8 @@ hold +41 ps，IO 延遲是假設值）。尚未看過：任何其他單元的 ro
 - 01:50：面積掃描改用自寫的 2-D negotiated-congestion router（`gr.cpp`），因為 OpenROAD 的 GR 在擁塞的 bp8 上跑 25 分鐘仍未結束；挑選點再用 OpenROAD GR 複核。
 - 01:50：單元 routing 順序改為能量占比大的優先；`bf_phase`（CL2 能量的 0.6%）與 p4 的 lane（33k cells）排最後，做不完就用 placement 估計並標明。
 - 01:50：預先決定第一個「便宜的修正」：min-sum 的 column 選擇邏輯由 lane 移到 column（`p4f4r`，CSEL=1，不增加 cycle）。理由是 p4f4 的 floorplan 初步 HPWL 為 56 m，大多是 column→lane。
+- 03:30：第二個（也是最後一個）修正定為 `p4f4q`：在 min-sum 輸出到 column 的長導線前加一級暫存器（D=5、PIPE_L=1），取代原本的 low-phase latch。
+  理由：p4f4r 的初步頂層時序最差路徑是 `cnu.l→colsel.wd`（−209 ps）。排程表顯示 F=4 時每次迭代仍為 80 cycles（零代價）；F=1 會由 20 變 25 cycles，所以 `p4` 不採用。
+- 03:30：bp8 試過一次加權 floorplan 加 act 驅動複製（`w2`，855→875 MHz）。這會成為第三個修正，所以**不採用**，只當作敏感度列出。
+- 03:30：頂層繞線需求加入載入 bus 與控制線（`addext.py`）：載入資料 bus 在 p4f4 約 8 m，先前（含 E9b）漏算。先前的掃描會重跑。
+- 03:30：C6 的吞吐量規則「0.8% 時 <1.5× 於 p4f4+6×bp8 就換」用 E9b 原始數字算就已經觸發（71/54＝1.31）。這是我登記時沒有先算的疏失；規則不改，但報告會寫明觸發與佈線無關。

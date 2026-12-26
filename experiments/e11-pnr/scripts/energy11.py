@@ -11,7 +11,7 @@ def terms(base, only=None):
     """per phase: unit energies per group (pJ per recorded run) and toggles per output port, scaled to all copies"""
     R = {}; T = {}; O = {}; miss = []; full = collections.Counter(); got = collections.Counter(); src = {}
     for n, u in U.items():
-        full[u['grp']] += u['count']; b = u.get('same', n); alt = {'p4r': 'p4', 'p4f4r': 'p4f4'}.get(cfg, cfg)  # identical units, identical stimulus
+        full[u['grp']] += u['count']; b = u.get('same', n); alt = {'p4r': 'p4', 'p4f4r': 'p4f4', 'p4f4q': 'p4f4'}.get(cfg, cfg)  # identical units, identical stimulus
         for bs in (f'{W}/rt/{cfg}', f'{W}/../e9b/impl/asap7/{cfg}', f'{W}/impl/asap7/{cfg}')+((f'{W}/rt/{alt}', f'{W}/../e9b/impl/asap7/{alt}') if alt != cfg and u['grp'] in ('cnu', 'cmem') else ()):
             if os.path.exists(f'{bs}/{b}/{n}.jobs.json') and (base == 'rt' or 'rt/' not in bs): src[n] = f'{bs}/{b}'; break
         if n in src: got[u['grp']] += u['count']
@@ -50,7 +50,7 @@ def run():
         e['toptree'] = tree*V2*1e-3*T[ph]; nm = 'iter' if ph == 1 else 'load'; div = nf*(it if ph == 1 else 1)
         out[nm] = sum(e.values())/div/1e3; out[nm+'_parts'] = {k: round(v/div/1e3, 4) for k, v in e.items() if v}
         out[nm+'_wire'] = sum(v for k, v in e.items() if k.startswith('wire'))/div/1e3; out[nm+'_unit'] = sum(v for k, v in e.items() if not k.startswith('wire') and k != 'toptree')/div/1e3
-    e9 = json.load(open(f'{W}/res9.json')).get({'p4f4r': 'p4f4', 'p4r': 'p4'}.get(cfg, cfg)); n9 = e9['var']['nominal']['0.004']; g9 = sum(v for k, v in n9['parts'].items() if k.startswith('glob')); t9 = n9['parts'].get('tree', 0)+n9['parts'].get('leak', 0); w9 = e9['var']['wire0']['0.004']
+    e9 = json.load(open(f'{W}/res9.json')).get({'p4f4r': 'p4f4', 'p4f4q': 'p4f4', 'p4r': 'p4'}.get(cfg, cfg)); n9 = e9['var']['nominal']['0.004']; g9 = sum(v for k, v in n9['parts'].items() if k.startswith('glob')); t9 = n9['parts'].get('tree', 0)+n9['parts'].get('leak', 0); w9 = e9['var']['wire0']['0.004']
     out.update(cfg=cfg, tag=a.tag, open=a.open, floorplan_mm2=I['area']/1e6, cell_mm2=sum(A.values())/1e6, wire_m={f'{g}.{x}': round(v/1e6, 3) for (g, x), v in wl.items()}, est_units=est, e9b_iter=n9['iter'], e9b_load=n9['load'], e9b_wire=g9, e9b_tree_leak=t9, e9b_unit=n9['iter']-g9-t9, ratio_iter=out['iter']/n9['iter'], ratio_load=out['load']/n9['load'], ratio_unit=out['iter_unit']/(n9['iter']-g9-t9), ratio_wire=out['iter_wire']/g9)
     return out
 if __name__ == '__main__':

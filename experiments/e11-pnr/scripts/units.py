@@ -23,7 +23,7 @@ def ms_units(j, cfg):
         g = f'g_np[0].g_cnu[{z}]'
         U[f'ms_cmem{z}'] = dict(grp='cmem', mod='ms_cmem', count=ZF*P, par=dict(MB=WC, RW=RW, RR=rdr), ucg='we|re' if rdr else 'we',
             inp=[('we', 1, 'vv[S4]'), ('wsel', WC, 'wsel'), ('wd', RW, g+'.wr'), ('re', 1, 'vv[SR]'), ('rsel', WC, 'rsel')], out=[('rd', RW, g+'.rd')])
-        U[f'ms_cnu{z}'] = dict(grp='cnu', mod='ms_cnu', count=ZF*P, par=dict(W=W, QM=QM, QP=QP, NUM=0, SM=1, PIPE_Q=pq, PIPE_M=pm, HOLE=cfg.get('HOLE', 1), LATCH=lat, DMX=dmx, INV=inv, TE=TE, LN=f"{4*W}'h{sum(n << (4*i) for i, n in enumerate(ln)):x}", **tabpar(cfg)), ucg='v2|v3',
+        U[f'ms_cnu{z}'] = dict(grp='cnu', mod='ms_cnu', count=ZF*P, par=dict(W=W, QM=QM, QP=QP, NUM=0, SM=1, PIPE_Q=pq, PIPE_M=pm, PIPE_L=cfg.get('PIPE_L', 0), HOLE=cfg.get('HOLE', 1), LATCH=lat, DMX=dmx, INV=inv, TE=TE, LN=f"{4*W}'h{sum(n << (4*i) for i, n in enumerate(ln)):x}", **tabpar(cfg)), ucg='v2|v3',
             inp=[('v2', 1, 'vv[S2]'), ('first2', 1, 't2[TW-1]'), ('rd', RW, g+'.rd'), ('used', W, f'used2[0 +: {W}]'), ('p', W*QP, g+'.cp'), ('v3', 1, 'vv[S3]'), ('used4', W, f'used4[0 +: {W}]'), ('v4', 1, 'vv[S4]'), ('ds', TE, 'g_np[0].ds')],
             out=[('wr', RW, g+'.wr'), ('l', TE*QP, g+'.cl'), ('clean', 1, f'clean[{z}]')])
     nb = j['nb']; ty = [N for N in sorted(set(no)) if no.count(N) > .1*nb]
@@ -70,7 +70,7 @@ def bf_units(j, cfg):
 def tab(cfg): return cfg['code']+('_D%d_F%d_C%d_P%d' % tuple(cfg['geo']) if cfg['kind'] == 'ms' else '_pc%d' % cfg['pc'])
 def units(cfg, W): j = json.load(open(f'{W}/gen/{tab(cfg)}.json')); return (ms_units if cfg['kind'] == 'ms' else bf_units)(j, cfg), j
 P4, P3 = (1, 1, 1), (1, 0, 1)
-def ms(code='C4', D=4, F=1, C=1, P=1, **k): return dict(dict(kind='ms', code=code, geo=(D, F, C, P), QM=4, QP=6, TAB='u8m', PIPE=P4 if D == 4 else P3, RDR=int(D == 3)), **k)
+def ms(code='C4', D=4, F=1, C=1, P=1, **k): return dict(dict(kind='ms', code=code, geo=(D, F, C, P), QM=4, QP=6, TAB='u8m', PIPE=P4 if D >= 4 else P3, RDR=int(D == 3)), **k)
 G = dict(LATCH=1, INV=1, ORD=2)  # adopted E8-style options (DMX was not adopted: same energy, more area)
 CFG = {
  'm0': ms(),                                      # ms_u8h of E7 (control)
@@ -85,12 +85,12 @@ CFG.update({                                      # parallelism, all with the ad
  'p4f2': ms('P20', D=4, F=2, **G), 'p4f4': ms('P20', D=4, F=4, **G),
  'o4':   ms('C4o', D=4, **G), 'o3': ms('C4o', D=3, **G), 'o4f2': ms('C4o', D=4, F=2, **G), 'o4f4': ms('C4o', D=4, F=4, **G), 'o4c2': ms('C4o', D=4, C=2, **G), 'o3p2c3': ms('C4o', D=3, P=2, C=3, **G),
 })
-CFG.update(p4f4r=ms('P20', D=4, F=4, CSEL=1, **G), p4r=ms('P20', D=4, CSEL=1, **G))  # E11: column select at the column
+CFG.update(p4f4r=ms('P20', D=4, F=4, CSEL=1, **G), p4r=ms('P20', D=4, CSEL=1, **G), p4f4q=ms('P20', D=5, F=4, CSEL=1, PIPE_L=1, **G), p4q=ms('P20', D=5, CSEL=1, PIPE_L=1, **G))  # E11: column select at the column
 bf = lambda code='C4', pc=4, wp=2: dict(kind='bf', code=code, pc=pc, MIS=1, ISO=1, LATCH=1, WP=wp, DMX=1, ORD=2, OM=1, **(dict(es=[2, 6, 11, 14], rs=[1, 5, 10, 11], sl=[(0, 0), (1, 3), (2, 6), (3, 1)]) if (code, pc) == ('C4', 4) else {}))
 CFG.update(b4o=bf(wp=1), b4=bf(), b2=bf(pc=2), b8=bf(pc=8), bo4=bf('C4o'), bo8=bf('C4o', pc=8), bp4=bf('P20'), bp8=bf('P20', pc=8))  # b4o: bf_d of E8 (control); others with the four-stage weight pipeline
 def params(c, W):
     if c['kind'] == 'bf': return ', '.join(f'{k} = {v}' for k, v in dict(NLUT=5, NT=3, WLAT=c['WP']+1, CH=32, MIS=c['MIS'], **{k: c.get(k, 0) for k in OPT}).items())
-    t = tabpar(c); P = c['PIPE']; I = dict(QM=c['QM'], QP=c['QP'], NUM=0, SM=1, PIPE_P=P[0], PIPE_Q=P[1], PIPE_M=P[2], NT=t['NT'], RB=t['RB'], PTREE=1, TREE=1, PIPE_X=0, **{k: c.get(k, 0) for k in ('RDR', 'LATCH', 'DMX', 'INV', 'ORD', 'CSEL')})
+    t = tabpar(c); P = c['PIPE']; I = dict(QM=c['QM'], QP=c['QP'], NUM=0, SM=1, PIPE_P=P[0], PIPE_Q=P[1], PIPE_M=P[2], NT=t['NT'], RB=t['RB'], PTREE=1, TREE=1, PIPE_X=0, **{k: c.get(k, 0) for k in ('RDR', 'LATCH', 'DMX', 'INV', 'ORD', 'CSEL', 'PIPE_L')})
     return ', '.join(f'{k} = {v}' for k, v in I.items())+f", parameter [39:0] THR = {t['THR']}, parameter [31:0] REC = {t['REC']}"
 if __name__ == '__main__': # units.py CONFIG WORK : shell assignments for run.sh; makes the table file if it is missing
     import sys, subprocess

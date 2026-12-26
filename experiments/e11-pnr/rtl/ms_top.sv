@@ -8,14 +8,15 @@
 `default_nettype none
 `include "code_pkg.svh"
 `ifndef MS_PARAMS
- `define MS_PARAMS QM = 4, QP = 6, NUM = 0, SM = 1, PIPE_P = 1, PIPE_Q = 1, PIPE_M = 1, NT = 6, RB = 4, PTREE = 1, TREE = 1, PIPE_X = 0, RDR = 0, LATCH = 0, DMX = 0, INV = 0, ORD = 0, CSEL = 0, parameter [39:0] THR = 0, parameter [31:0] REC = 0
+ `define MS_PARAMS QM = 4, QP = 6, NUM = 0, SM = 1, PIPE_P = 1, PIPE_Q = 1, PIPE_M = 1, NT = 6, RB = 4, PTREE = 1, TREE = 1, PIPE_X = 0, RDR = 0, LATCH = 0, DMX = 0, INV = 0, ORD = 0, CSEL = 0, PIPE_L = 0, parameter [39:0] THR = 0, parameter [31:0] REC = 0
 `endif
 module ms_top #(parameter int `MS_PARAMS)
   (input wire clk, input wire rst, input wire ld, input wire [7:0] ld_c, input wire [7:0] ld_g, input wire [PC*Z*QP-1:0] ld_d,
    input wire start, input wire et_en, input wire [15:0] max_slots,
    output wire busy, output logic [CX*16-1:0] slots, output logic [CX-1:0] ok, output logic [CX*16-1:0] tend, output wire [CX*NB*Z*QP-1:0] app, input wire dump);
-  localparam int SW = $clog2(Z), LF = $clog2(FO), ZF = Z/FO, HW = $clog2(ZF), D = 1 + PIPE_P + PIPE_Q + PIPE_X + PIPE_M, LW = $clog2(NS), WT = W*NP, WC = CX*NS*FO;
+  localparam int SW = $clog2(Z), LF = $clog2(FO), ZF = Z/FO, HW = $clog2(ZF), D = 1 + PIPE_P + PIPE_Q + PIPE_X + PIPE_M + PIPE_L, LW = $clog2(NS), WT = W*NP, WC = CX*NS*FO;
   localparam logic [Z*QP-1:0] MI = INV != 0 ? {Z{1'b0, {(QP-1){1'b1}}}} : '0;
+  if (PIPE_L != 0 && (DMX != 0 || CX != 1)) $error("PIPE_L needs DMX = 0, CX = 1");
   if (D != MSD) $error("pipeline depth does not match the schedule table");
   // ---- issue control. cur/fc: frame and fold of this cycle; a slot starts at fc = 0 and then always runs to its last fold
   logic [CX-1:0] act, first_n; logic [CX*LW-1:0] slot; logic [CX*16-1:0] issued; logic [7:0] cur, fc, wait_c; logic run_s; logic [LW-1:0] slh; logic fh;
@@ -51,9 +52,9 @@ module ms_top #(parameter int `MS_PARAMS)
     end
   end
   for (genvar c = 0; c < NB; c++) for (genvar x = 0; x < CX; x++) begin : g_crs always_ff @(posedge clk) if (go) crs[c*CX+x] <= (int'(cur) == x) & MS_COLC[c*32 + sg]; end
-  localparam int S2 = PIPE_P, S3 = PIPE_P+PIPE_Q, S4 = D-1, SR = RDR != 0 ? S2-1 : S2; // SR: stage that drives the C2V read address
+  localparam int S2 = PIPE_P, S3 = PIPE_P+PIPE_Q, S4 = D-1-PIPE_L, S5 = D-1, SR = RDR != 0 ? S2-1 : S2; // SR: stage that drives the C2V read address
   function automatic int adr(input logic [TW-1:0] t); return (int'(t[LW +: 8])*NS + int'(t[0 +: LW]))*FO + int'(t[LW+8 +: 8]); endfunction
-  wire [TW-1:0] t2 = tg[S2*TW +: TW], tr = tg[SR*TW +: TW], t4 = tg[S4*TW +: TW]; wire [LW-1:0] sl2 = t2[0 +: LW], sl4 = t4[0 +: LW];
+  wire [TW-1:0] t2 = tg[S2*TW +: TW], tr = tg[SR*TW +: TW], t4 = tg[S4*TW +: TW], t5 = tg[S5*TW +: TW]; wire [LW-1:0] sl2 = t2[0 +: LW], sl4 = t4[0 +: LW], sl5 = t5[0 +: LW]; // S5: posterior write (= S4 without PIPE_L)
   logic [WC-1:0] rsel, wsel; logic [WT-1:0] used2, used4; logic [CX-1:0] wc;
   always_comb begin for (int r = 0; r < WC; r++) begin rsel[r] = adr(tr) == r; wsel[r] = adr(t4) == r; end for (int c = 0; c < CX; c++) wc[c] = int'(t4[LW +: 8]) == c; end
   always_comb for (int k = 0; k < WT; k++) begin used2[k] = MS_COL[(sl2*WT+k)*16 +: 16] != 16'hffff; used4[k] = MS_COL[(sl4*WT+k)*16 +: 16] != 16'hffff; end
@@ -69,7 +70,7 @@ module ms_top #(parameter int `MS_PARAMS)
     localparam int N = int'(MS_LANE_N[k*8 +: 8]); wire [N*FO*ZF*QP-1:0] di;
     for (genvar n = 0; n < N; n++) begin : i localparam int C = int'(MS_LANE_L[(k*CN+n)*16 +: 16]);
       for (genvar f = 0; f < FO; f++) begin : j assign di[(n*FO+f)*ZF*QP +: ZF*QP] = cq[(C*FO+f)*ZF*QP +: ZF*QP]; end
-      assign dsel[k*CN+n] = vv[S4] & (int'(MS_COL[(sl4*WT+k)*16 +: 16]) == C); end
+      assign dsel[k*CN+n] = vv[S5] & (int'(MS_COL[(sl5*WT+k)*16 +: 16]) == C); end
     if (CSEL != 0) begin : g_or orlane #(.Z(ZF), .B(QP), .N(N), .ORD(ORD)) u(.clk(clk), .en(v1), .d(cs[k*CN*ZF*QP +: N*ZF*QP]), .sh(sh[k*HW +: HW]), .q(lane[k*ZF*QP +: ZF*QP])); end
     else begin : g_sl rdlane #(.Z(ZF), .B(QP), .N(N*FO), .REG(PIPE_P), .ORD(ORD)) u(.clk(clk), .en(v1), .d(di), .sel(sel[k*CN*FO +: N*FO]), .sh(sh[k*HW +: HW]), .q(lane[k*ZF*QP +: ZF*QP])); end
   end
@@ -85,7 +86,7 @@ module ms_top #(parameter int `MS_PARAMS)
       end
       localparam int RW = W + 2*(QM-1) + $clog2(W); wire [RW-1:0] rd, wr;
       ms_cmem #(.MB(WC), .RW(RW), .RR(RDR)) u_m(.clk(clk), .we(vv[S4]), .wsel(wsel), .wd(wr), .re(vv[SR]), .rsel(rsel), .rd(rd));
-      ms_cnu #(.W(W), .QM(QM), .QP(QP), .NUM(NUM), .SM(SM), .PIPE_Q(PIPE_Q), .PIPE_M(PIPE_M), .HOLE(MS_HOLE), .NT(NT), .RB(RB), .PTREE(PTREE), .TREE(TREE), .PIPE_X(PIPE_X), .LATCH(LATCH), .DMX(DMX), .INV(INV), .TE(TE), .LN(LN), .THR(THR), .REC(REC)) u(.clk(clk), .v2(vv[S2]), .first2(t2[TW-1]), .rd(rd),
+      ms_cnu #(.W(W), .QM(QM), .QP(QP), .NUM(NUM), .SM(SM), .PIPE_Q(PIPE_Q), .PIPE_M(PIPE_M), .HOLE(MS_HOLE), .NT(NT), .RB(RB), .PTREE(PTREE), .TREE(TREE), .PIPE_X(PIPE_X), .PIPE_L(PIPE_L), .LATCH(LATCH), .DMX(DMX), .INV(INV), .TE(TE), .LN(LN), .THR(THR), .REC(REC)) u(.clk(clk), .v2(vv[S2]), .first2(t2[TW-1]), .rd(rd),
         .used(used2[p*W +: W]), .p(cp), .v3(vv[S3]), .used4(used4[p*W +: W]), .v4(vv[S4]), .ds(ds), .wr(wr), .l(cl), .clean(clean[p*ZF+z]));
     end
   end
@@ -99,12 +100,12 @@ module ms_top #(parameter int `MS_PARAMS)
       wire [FO*ZF*QP-1:0] ldm, obs; wire [N*FO-1:0] wem, sem; wire [N*ZF*QP-1:0] qq;
       for (genvar f = 0; f < FO; f++) for (genvar i = 0; i < ZF; i++) begin : m assign ldm[(f*ZF+i)*QP +: QP] = cl_d[(i*FO+f)*QP +: QP]; end
       for (genvar n = 0; n < N; n++) begin : o localparam int K = int'(MS_COLU_L[(c*CN+n)*16 +: 16]), Q = pos(K, c); assign sem[n*FO +: FO] = sel[(K*CN+Q)*FO +: FO]; assign cs[(K*CN+Q)*ZF*QP +: ZF*QP] = qq[n*ZF*QP +: ZF*QP];
-        for (genvar f = 0; f < FO; f++) begin : g assign wem[n*FO+f] = we[n] & (int'(t4[LW+8 +: 8]) == f); end end
+        for (genvar f = 0; f < FO; f++) begin : g assign wem[n*FO+f] = we[n] & (int'(t5[LW+8 +: 8]) == f); end end
       ms_colsel #(.ZF(ZF), .QP(QP), .N(N), .FO(FO)) u(.clk(clk), .ld(ldc[0]), .ld_d(ldm), .we(wem), .wd(wd), .sel(sem), .obs(obs), .q(qq)); assign app[c*Z*QP +: Z*QP] = obs;
     end else
     for (genvar f = 0; f < FO; f++) begin : g_f
       wire [ZF*QP-1:0] ldf; if (FO == 1) begin : m1 assign ldf = cl_d; end else for (genvar i = 0; i < ZF; i++) begin : m assign ldf[i*QP +: QP] = cl_d[(i*FO+f)*QP +: QP]; end
-      wire [N-1:0] wef = we & {N{int'(t4[LW+8 +: 8]) == f}};
+      wire [N-1:0] wef = we & {N{int'(t5[LW+8 +: 8]) == f}};
       wire [CX*ZF*QP-1:0] obs; // app: raw storage, index [frame][column][fold][position], magnitudes complemented if INV
       ms_appcol #(.Z(ZF), .QP(QP), .N(N), .C(CX), .GATED(DMX)) u(.clk(clk), .ld(ldc), .ld_d(ldf), .we(wef), .wc(wc), .wd(wd), .rsel(crs[c*CX +: CX]), .obs(obs), .q(cq[(c*FO+f)*ZF*QP +: ZF*QP]));
       for (genvar x = 0; x < CX; x++) begin : a assign app[((x*NB+c)*FO+f)*ZF*QP +: ZF*QP] = obs[x*ZF*QP +: ZF*QP]; end

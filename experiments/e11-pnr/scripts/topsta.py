@@ -4,7 +4,7 @@ units (bnd.json), places control cells, runs CTS on the macro clock pins and con
 setup/hold at 1 GHz with placement-based (Steiner) parasitics of the platform's layer RC. Results: WORK/top/CONFIG/TAG/sta.log, sta.json."""
 import argparse, json, os, re, sys, subprocess, time, collections
 from units import *
-a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('cfg'); a.add_argument('tag'); a.add_argument('--len', type=float, default=130); a.add_argument('--thr', default='1'); a.add_argument('--query', action='store_true', help='only re-read sta.odb and report the groups'); a = a.parse_args()
+a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('cfg'); a.add_argument('tag'); a.add_argument('--len', type=float, default=130); a.add_argument('--thr', default='1'); a.add_argument('--nodpl', action='store_true', help='repeaters stay where repair_design puts them (also above macros): timing estimate only, no legal placement, no hold repair'); a.add_argument('--query', action='store_true', help='only re-read sta.odb and report the groups'); a = a.parse_args()
 W = os.path.abspath(a.work); S = os.path.dirname(W); PL = f'{S}/git/orfs/flow/platforms/asap7'; d = f'{W}/top/{a.cfg}/{a.tag}'; I = json.load(open(f'{d}/info.json'))
 tt = open(f'{W}/lib/asap7/sta.lib').read(); cb = tt[tt.index('cell (BUFx2_ASAP7_75t_R)'):]; cb = cb[:cb.index('\n\tcell (', 10) if '\n\tcell (' in cb[10:] else 60000]
 def table(name):
@@ -64,7 +64,8 @@ tapcell -distance 25 -tapcell_master TAPCELL_ASAP7_75t_R -halo_width_x 0.108 -ha
 source {PL}/setRC.tcl
 set_wire_rc -signal -resistance 1.07e-2 -capacitance 1.44E-01
 set_wire_rc -clock -resistance 1.22e-2 -capacitance 1.75E-01
-global_placement -skip_io -density 0.6
+global_placement -skip_io -density 0.6{' -bin_grid_count 256 -overflow 0.2' if a.nodpl else ''}
+write_db {d}/sta_a.odb
 place_pins -hor_layers {{M4 M6 M8}} -ver_layers {{M5 M7 M9}}
 repair_design -max_wire_length {a.len}
 detailed_placement
@@ -105,4 +106,6 @@ puts {{=== groups}}
 exit
 """)
 if a.query: open(f'{d}/q.tcl', 'w').write(f"read_liberty {W}/lib/asap7/sta.lib\nread_liberty {d}/macros.lib\nread_db {d}/sta.odb\ncreate_clock -name c -period 1000 [get_ports clk]\nset_propagated_clock [all_clocks]\nset_false_path -from [get_ports {{lut* thr* kick* kper* max_it* rst* dump* et_en* max_slots*}}]\nsource {PL}/setRC.tcl\nset_wire_rc -signal -resistance 1.07e-2 -capacitance 1.44E-01\nset_wire_rc -clock -resistance 1.22e-2 -capacitance 1.75E-01\nestimate_parasitics -placement\nreport_worst_slack -max\n{Q}exit\n"); subprocess.run([f'{W}/or.sh', f'{d}/q.tcl', f'{d}/q.log'], env=dict(os.environ, THR='1')); open(f'{d}/sta.log', 'a').write(open(f'{d}/q.log').read()); sys.exit()
+if a.nodpl:
+    q = open(f'{d}/sta.tcl').read().replace('\ndetailed_placement\n', '\n').replace('catch {repair_timing -hold', '# catch {repair_timing -hold').replace('if {[catch {detailed_placement} e]} {puts "DPL $e"}', '').replace('-repair_tns 30', '-repair_tns 0'); open(f'{d}/sta.tcl', 'w').write(q)
 t = time.time(); r = subprocess.run([f'{W}/or.sh', f'{d}/sta.tcl', f'{d}/sta.log'], env=dict(os.environ, THR=a.thr)); L = open(f'{d}/sta.log').read(); print(a.cfg, a.tag, 'exit', r.returncode, f'{time.time()-t:.0f} s'); [print(l) for l in re.findall(r'(?m)^(?:===.*|worst slack.*|tns.*|Design area.*|.*Inserted.*|\[ERROR.*|Error.*)$', L)]

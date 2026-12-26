@@ -79,7 +79,7 @@ endmodule
 // both outputs are equal and the index does not matter). E9b: LATCH: the results pass a latch that is open in the low clock phase of v4 cycles, so
 // that the wires to the columns see no glitches. DMX: one gated copy per destination column of a lane (LN: 4 bits per lane, TE: total), selected
 // by ds. INV: posterior magnitudes are complemented outside this unit, so that a saturated posterior is all zero on wires and selectors. PIPE_X=1: extra register after half of the tournament (TREE=0 only).
-module ms_cnu #(parameter int W = 37, QM = 4, QP = 6, NUM = 12, SM = 1, PIPE_Q = 1, PIPE_M = 1, HOLE = 0, NT = 0, RB = QM-1, PTREE = 0, TREE = 0, PIPE_X = 0, LATCH = 0, DMX = 0, INV = 0, TE = W,
+module ms_cnu #(parameter int W = 37, QM = 4, QP = 6, NUM = 12, SM = 1, PIPE_Q = 1, PIPE_M = 1, HOLE = 0, NT = 0, RB = QM-1, PTREE = 0, TREE = 0, PIPE_X = 0, PIPE_L = 0, LATCH = 0, DMX = 0, INV = 0, TE = W,
    parameter [4*W-1:0] LN = {W{4'd1}}, parameter [39:0] THR = 0, parameter [31:0] REC = 0, parameter int IW = $clog2(W), RW = W + 2*(QM-1) + IW)
   (input wire clk,
    input wire v2, input wire first2, input wire [RW-1:0] rd, input wire [W-1:0] used, input wire [W*QP-1:0] p, // stage 2
@@ -176,7 +176,8 @@ module ms_cnu #(parameter int W = 37, QM = 4, QP = 6, NUM = 12, SM = 1, PIPE_Q =
     assign lo[k*QP +: QP] = SM ? y ^ {1'b0, {PW{INV != 0}}} : {sy, (y[PW-1:0] ^ {PW{sy}}) + PW'(sy)};
     assign ch[k] = un & (sy ^ so4[k]);
   end
-  if (LATCH != 0) begin : g_l latbank #(.W(W*QP)) u_l(.clk(clk), .en(v4), .d(lo), .q(ll)); end else begin : g_nl assign ll = lo; end
+  if (PIPE_L != 0) begin : g_pl regbank #(.W(W*QP)) u_l(.clk(clk), .en(v4), .d(lo), .q(ll)); end // E11: register before the long wires to the columns
+  else if (LATCH != 0) begin : g_l latbank #(.W(W*QP)) u_l(.clk(clk), .en(v4), .d(lo), .q(ll)); end else begin : g_nl assign ll = lo; end
   function automatic integer off(input integer k); integer i; begin off = 0; for (i = 0; i < k; i = i+1) off = off + LN[4*i +: 4]; end endfunction
   if (DMX != 0) begin : g_dm
     wire [TE-1:0] dl; latbank #(.W(TE)) u_s(.clk(clk), .en(1'b1), .d(ds), .q(dl));
