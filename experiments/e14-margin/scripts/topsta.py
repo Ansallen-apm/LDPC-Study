@@ -5,13 +5,25 @@
  4 setup repair with signal RC x --rc   5 legalise, repair of max slew and max cap, until no violation is left (at most --fix rounds)
  6 hold repair with RC x 1.0 and margin --hm, then step 5 again. Evaluate the result with topeval.py."""
 import argparse, json, os, re, subprocess, time, maclib
-a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('cfg'); a.add_argument('tag'); a.add_argument('--out', default='_x'); a.add_argument('--len', type=float, default=200); a.add_argument('--rc', type=float, default=1.1); a.add_argument('--T', type=float, default=1000); a.add_argument('--skew', default=''); a.add_argument('--hm', type=float, default=15); a.add_argument('--sm', type=float, default=20, help='slew margin, percent'); a.add_argument('--fix', type=int, default=4); a.add_argument('--tns', type=float, default=40); a.add_argument('--buf', default='BUFx12f'); a.add_argument('--density', default='0.6'); a.add_argument('--weak', action='store_true', help='use smaller buffers for the hold and slew repair after legalisation'); a = a.parse_args()
+a = argparse.ArgumentParser(); a.add_argument('work'); a.add_argument('cfg'); a.add_argument('tag'); a.add_argument('--out', default='_x'); a.add_argument('--len', type=float, default=200); a.add_argument('--rc', type=float, default=1.1); a.add_argument('--T', type=float, default=1000); a.add_argument('--skew', default=''); a.add_argument('--hm', type=float, default=15); a.add_argument('--sm', type=float, default=20, help='slew margin, percent'); a.add_argument('--fix', type=int, default=4); a.add_argument('--tns', type=float, default=40); a.add_argument('--buf', default='BUFx12f'); a.add_argument('--density', default='0.6'); a.add_argument('--weak', action='store_true', help='use smaller buffers for the hold and slew repair after legalisation'); a.add_argument('--opt', type=int, default=0, help='rounds of useful-skew optimisation (skewopt.py) for the types in --skew; chains must be three HB*/BUFx4f cells and a last BUFx4f'); a = a.parse_args()
 W = os.path.abspath(a.work); S = os.path.dirname(W); PL = f'{S}/git/orfs/flow/platforms/asap7'; d = f'{W}/top/{a.cfg}/{a.tag}'; I = json.load(open(f'{d}/info.json')); o = f'{d}/sta{a.out}'; maclib.write(W, a.cfg, d, a.T, f'{o}.lib')
 N = open(f'{d}/net.v').read(); SK = dict(x.split(':') for x in a.skew.split(';') if x); add = ''
 for i, x in enumerate(I['items']):
     if x['type'] not in SK: continue
     m_ = re.search(rf'(?m)^\S+ m{i} \(.*$', N); ck = re.search(r'\.clk\(\{?(\w+)', m_[0])[1]; t = re.sub(r'\.clk\(\{?(\w+)\}?\)', f'.clk(sk{i}_end)', m_[0]); ch = SK[x['type']].split(','); N = N.replace(m_[0], t)
     for k, b in enumerate(ch): o_ = f'sk{i}_end' if k == len(ch)-1 else f'sk{i}_{k}'; add += f"wire {o_}; {b}_ASAP7_75t_R skb{i}_{k} (.A({ck if k == 0 else f'sk{i}_{k-1}'}), .Y({o_}));\n"
+SKO = {i: SK[x['type']].split(',')[:3] for i, x in enumerate(I['items']) if x['type'] in SK}; json.dump(SKO, open(f'{o}.chains.json', 'w')); FL = ' '.join(f'm{i}/clk' for i, x in enumerate(I['items']) if x['type'] == 'bf_flane')
+sko = '' if not a.opt else f'''catch {{{{rsz::repair_design_cmd 0 {a.sm} {a.sm} 0}}}} e
+own_legal
+estimate_parasitics -placement
+rep "B1 before skew optimisation"
+for {{set r 0}} {{$r < {a.opt}}} {{incr r}} {{
+  set f [open {o}.paths w]; foreach w [find_timing_paths -path_delay max -group_count 400000] {{ puts $f "[get_property $w slack] [get_property [get_property $w startpoint] full_name] [get_property [get_property $w endpoint] full_name]" }}
+  foreach w [find_timing_paths -path_delay max -group_count 100000 -from [get_pins {{{FL}}}]] {{ puts $f "[get_property $w slack] [get_property [get_property $w startpoint] full_name] [get_property [get_property $w endpoint] full_name]" }}; close $f
+  catch {{exec env -u PYTHONHOME -u LD_LIBRARY_PATH {os.sys.executable} {os.path.dirname(os.path.abspath(__file__))}/skewopt.py {d}/info.json {o}.paths {o}.chains.json {o}.eco.tcl}} e; puts $e; source {o}.eco.tcl; own_legal; estimate_parasitics -placement; rep "B2 skew round $r"
+}}
+file delete {o}.paths {o}.eco.tcl
+'''.replace('{{', '{').replace('}}', '}')
 j_ = N.index('TIELOx1'); open(f'{o}.v', 'w').write(N[:j_]+add+N[j_:])
 # gates of the flane enable next to the pin: the long way from the slices is then driven by repeaters only
 gp = ''
@@ -73,7 +85,7 @@ own_legal
 estimate_parasitics -placement
 rep "B after clock tree"
 write_db {o}_b.odb
-use {{BUFx4f BUFx6f BUFx12f BUFx16f}}
+{sko}use {{BUFx4f BUFx6f BUFx12f BUFx16f}}
 catch {{repair_timing -setup -repair_tns {a.tns}}} e; puts $e
 fix "C setup"
 rc 1.0

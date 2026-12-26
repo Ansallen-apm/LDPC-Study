@@ -41,7 +41,7 @@ for s in L.split('=== RC ')[1:]:
     k = s.split('\n')[0]; ws = list(map(float, re.findall(r'worst slack (\S+)', s))); v = [l.split() for l in s.split('--- slew')[1].split('--- groups')[0].split('\n') if 'VIOL' in l]; sl = s.split('--- slew')[1].split('--- groups')[0]; i = sl.find('max capacitance'); nslew = (sl if i < 0 else sl[:i]).count('VIOL'); ncap = 0 if i < 0 else sl[i:].count('VIOL')
     g = {m: {} for m in ('max', 'min')}
     for q in re.finditer(r'(?m)^GRP(max|min) (\S+) (\S+) (\S+) (\S+)', s): g[q[1]][q[2]] = (float(q[3]), name(q[4]), q[5])
-    half = [x[0] for n, x in g['max'].items() if n == 'bf_flane.en' or x[1] == 'bf_flane.clk']; Tm = max([T-ws[0]]+[T-2*x for x in half])
+    half = [x[0] for n, x in g['max'].items() if n == 'bf_flane.en' or x[1] == 'bf_flane.q']; Tm = max([T-ws[0]]+[T-2*x for x in half])
     R['rc'][k] = dict(setup=ws[0], hold=ws[1], tns=float(re.search(r'tns (\S+)', s)[1]), slew_viol=nslew, worst_slew=max([float(x[2]) for x in v if float(x[1]) == 320] or [0]), cap_viol=ncap, T_min=round(Tm, 1), fmax=round(1e6/Tm), groups=dict(sorted(g['max'].items(), key=lambda x: x[1][0])), hold_groups=dict(sorted(g['min'].items(), key=lambda x: x[1][0])[:8]))
 json.dump(R, open(f'{b}.json', 'w'), indent=1); print(a.cfg, a.tag, R['odb'], 'T', T, 'legal', R['legal'])
 for k, v in R['rc'].items(): print(f"  RC {k}: setup {v['setup']} tns {v['tns']} hold {v['hold']} slew viol {v['slew_viol']} (worst {v['worst_slew']}) cap viol {v['cap_viol']} -> Tmin {v['T_min']} fmax {v['fmax']};", ', '.join(f'{n} {x[0]:.0f}<-{x[1]}' for n, x in list(v['groups'].items())[:7]), '| hold', ', '.join(f'{n} {x[0]:.0f}<-{x[1]}' for n, x in list(v['hold_groups'].items())[:3]))

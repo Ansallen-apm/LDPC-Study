@@ -28,8 +28,8 @@ def spef(nets, pins, lens, base, ks):
             if x[2] == '0' and x[1] == 'A' and re.match('BUFx|HB', x[5]): inp[x[0]] = n
     def root(n):
         k = 0
-        while n in drv and drv[n][0] in inp and not re.match(r'c\d+$|ki|sk', drv[n][0]) and k < 60: n = inp[drv[n][0]]; k += 1
-        return re.sub(r'_k\d+$', '', n)
+        while n not in fam and n in drv and drv[n][0] in inp and not re.match(r'c\d+$|ki|sk', drv[n][0]) and k < 60: n = inp[drv[n][0]]; k += 1
+        return n if n in fam else re.sub(r'(_k\d+)?(_b\d+)?$', '', n)
     esc = lambda s: re.sub(r'([\\[\\]])', r'\\\\\\1', s) if 0 else s.replace('[', '\\[').replace(']', '\\]')
     tr = {n: mst(np.array([[int(x[3])/1e3, int(x[4])/1e3] for x in T])) for n, T in S.items() if T[0][2] == '1'}; F = {n: fam.get(root(n), None) for n in tr}; un = sum(v is None for v in F.values()); lt = sum(e[2] for n in tr for e in tr[n]); lr = sum(e[2]*(F[n] or 1.) for n in tr for e in tr[n])
     for tag in ('tree', 'routed'):
