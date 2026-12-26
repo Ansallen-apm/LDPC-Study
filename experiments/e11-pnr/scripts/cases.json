@@ -1,0 +1,39 @@
+{
+ "e9b_p4f4": {
+  "ms": "p4f4"
+ },
+ "e9b_p4": {
+  "ms": "p4"
+ },
+ "routed_all_paths": {
+  "ms": "p4f4",
+  "ms_e": "p4f4q/g1.08_9.72w",
+  "ms_extra_cycles": 1,
+  "ms_fmax": 648,
+  "bf_e": "bp8/g4.32_12.96",
+  "bf_fmax": 846
+ },
+ "routed_data_paths": {
+  "ms": "p4f4",
+  "ms_e": "p4f4q/g1.08_9.72w",
+  "ms_extra_cycles": 1,
+  "ms_fmax": 982,
+  "bf_e": "bp8/g4.32_12.96",
+  "bf_fmax": 846
+ },
+ "routed_no_fix2": {
+  "ms": "p4f4",
+  "ms_e": "p4f4r/g1.08_9.72w",
+  "ms_fmax": 645,
+  "bf_e": "bp8/g4.32_12.96",
+  "bf_fmax": 846
+ },
+ "routed_E9b_partition_1.84mm2_energy_at_0.73": {
+  "ms": "p4f4",
+  "ms_e": "p4f4/g2.16_8.64",
+  "ms_area_um2": 1837015,
+  "ms_fmax": 630,
+  "bf_e": "bp8/g4.32_12.96",
+  "bf_fmax": 846
+ }
+}

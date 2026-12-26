@@ -14,7 +14,7 @@ def one(base, cfg, b, n, u, ph=1):
         inp = sum(.5*cap.get(x, 0)*t*V*V for x, t in act.items() if x in cap and x != 'clk')/cyc; ck = .5*cap.get('clk', 0)*act.get('clk', 0)*V*V/cyc
         return dict(cell=(q[0]+q[1])*1e6, int=q[0]*1e6, sw=q[1]*1e6, inp=inp, clkroot=ck, tot=(q[0]+q[1])*1e6+inp+ck)
 rows = []
-for cfg in ('bp8', 'p4f4', 'p4', 'p4f4r', 'p4r', 'bp8r'):
+for cfg in ('bp8', 'p4f4', 'p4', 'p4f4r', 'p4f4q', 'p4r'):
     if not os.path.isdir(f'{W}/rt/{cfg}'): continue
     U = units(CFG[cfg], W)[0]
     for n, u in U.items():

@@ -374,6 +374,163 @@
 "repeaters": 46210,
 "tree_fF": 4103.910599999998
 },
+"bp8/g4.32_12.96": {
+"cfg": "bp8",
+"tag": "g4.32_12.96",
+"A": {
+"setup": -241.74,
+"hold": null,
+"tns": -212989.53
+},
+"B": {
+"setup": -259.57,
+"hold": -405.28,
+"tns": -413569.41
+},
+"C": {
+"setup": -181.36,
+"hold": -39.44,
+"tns": -197201.09
+},
+"skew": {
+"lat_max": 602.33,
+"lat_min": 487.08,
+"skew": 111.29
+},
+"worst_endpoints": {
+"control.D": {
+"slack": -181.364029,
+"start": "bf_slice.anyn"
+},
+"bf_synd.f": {
+"slack": -172.459824,
+"start": "bf_slice.flip"
+},
+"bf_slice.act": {
+"slack": -163.43782,
+"start": "bf_phase.act"
+},
+"bf_phase.s": {
+"slack": 31.453506,
+"start": "bf_synd.q"
+},
+"rdlane.d": {
+"slack": 80.398468,
+"start": "bf_synd.q"
+},
+"bf_slice.s": {
+"slack": 89.559692,
+"start": "rdlane.q"
+},
+"bf_flane.d": {
+"slack": 114.73822,
+"start": "bf_slice.flip"
+},
+"bf_slice.en2": {
+"slack": 136.80957,
+"start": "control flop"
+},
+"bf_slice.en1": {
+"slack": 153.209442,
+"start": "control flop"
+},
+"bf_slice.rsel": {
+"slack": 261.201935,
+"start": "control flop"
+},
+"bf_slice.ld": {
+"slack": 303.271729,
+"start": "control flop"
+},
+"rdlane.sel": {
+"slack": 332.054108,
+"start": "control flop"
+},
+"sellane.d": {
+"slack": 341.9841,
+"start": "bf_synd.q"
+},
+"rdlane.en": {
+"slack": 351.906281,
+"start": "control flop"
+},
+"bf_slice.wsel": {
+"slack": 355.355957,
+"start": "control flop"
+},
+"rdlane.sh": {
+"slack": 375.157349,
+"start": "control flop"
+},
+"sellane.en": {
+"slack": 414.113312,
+"start": "control flop"
+},
+"bf_synd.sel": {
+"slack": 420.552368,
+"start": "control flop"
+},
+"bf_flane.en": {
+"slack": 453.100677,
+"start": "control flop"
+},
+"bf_phase.en3": {
+"slack": 471.737885,
+"start": "control flop"
+},
+"bf_flane.sh": {
+"slack": 484.976959,
+"start": "control flop"
+},
+"bf_phase.enp": {
+"slack": 507.794464,
+"start": "control flop"
+},
+"bf_synd.clr": {
+"slack": 531.476074,
+"start": "control flop"
+},
+"bf_phase.en1": {
+"slack": 557.873291,
+"start": "control flop"
+},
+"bf_synd.iso": {
+"slack": 577.575684,
+"start": "control flop"
+},
+"bf_synd.en": {
+"slack": 589.15387,
+"start": "control flop"
+},
+"bf_flane.sel": {
+"slack": 612.932251,
+"start": "control flop"
+},
+"sellane.sel": {
+"slack": 674.56781,
+"start": "control flop"
+},
+"bf_phase.en2": {
+"slack": 676.931824,
+"start": "control flop"
+},
+"bf_phase.en2b": {
+"slack": 715.69281,
+"start": "control flop"
+},
+"bf_slice.ld_d": {
+"slack": 759.780273,
+"start": "control flop"
+},
+"bf_phase.kicked": {
+"slack": 803.97168,
+"start": "control flop"
+}
+},
+"fmax": 846,
+"repeaters": 53216,
+"tree_fF": 4314.182800000001
+},
 "bp8/g2.16_8.64": {
 "cfg": "bp8",
 "tag": "g2.16_8.64",
