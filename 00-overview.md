@@ -1,6 +1,6 @@
 # LDPC 解碼硬體研究：總覽
 
-日期：2026-12-26｜狀態：E1–E12 完成，FPGA 測試系統等實體板子；`u8` 的 floor 驗證到約 1e-8；單元已繞線，頂層只有 global routing｜細節見 `experiments/`、`papers/`、`research/`
+日期：2026-12-27｜[進度總結](STATUS.md)｜狀態：E1–E15 完成，階段性暫停，FPGA 測試系統等實體板子；`u8` 的 floor 驗證到約 1e-8；單元已繞線，頂層只有 global routing｜細節見 `experiments/`、`papers/`、`research/`
 
 ## 1. 目前的答案
 
@@ -11,7 +11,7 @@
 3. **`u8` 尚未證明達標。** BSC 0.55% 直接模擬零失敗：C4 0/2.98e8（FER 95% 上限 1.005e-8），C4-orth 0/1.53e8（1.96e-8），見 `results/u8_floor_recheck.csv`。1e-8 判準嚴格說仍未通過（C4 差約 0.5% frames）；3.3e-11 要靠 FPGA；測試系統已備妥（[E10](experiments/e10-fpga-floor/REPORT.md)），VU9P 級的板子跑 P20 主判定點估計約 22 小時（150 MHz 為假設，未做 P&R）。
 4. **能耗上 CL2 第一級值得採用。** E9b 把同樣的省電做法也用在 min-sum 後，對最省電的 min-sum（C4-orth、每層 4 cycles）每 frame 估計省 85–89%（A/B 0.135／0.110／0.147，RBER 0.2／0.4／0.6%）；不利假設全部疊加仍省 66–73%。先前的 91–94% 偏向 CL2，已被取代。
 5. **正交分層的 C4-orth 沒有可測的 waterfall 損失**，但吞吐量優勢比預期小，舊解碼器的 floor 也較高。
-6. **選型：省電與吞吐量都用 P20（碼率 0.867）**，見 [E9c](experiments/e9c-selection/REPORT.md)。比 C4 多 2.7% cells，可容忍 RBER 高約 32%（硬讀取）與 27%（3 次讀取）。省電：1 顆 min-sum＋1 顆 CL2，0.46 mm²、0.4% 時 40 GB/s、0.37 pJ/bit [模型]。吞吐量：1＋6 顆，1.34 mm²、241 GB/s [模型]。spare 放不下就用 C4-orth。**面積、時脈與吞吐量設定已被第 10 點取代。**
+6. **選型：省電與吞吐量都用 P20（碼率 0.867）**，見 [E9c](experiments/e9c-selection/REPORT.md)。比 C4 多 2.7% cells，可容忍 RBER 高約 32%（硬讀取）與 27%（3 次讀取）。省電：1 顆 min-sum＋1 顆 CL2，0.46 mm²、0.4% 時 40 GB/s、0.37 pJ/bit [模型]。吞吐量：1＋6 顆，1.34 mm²、241 GB/s [模型]。spare 放不下就用 C4-orth。**面積、時脈與吞吐量設定已被第 11 點取代。**
 7. **軟讀取規格應以可用資訊量（MI）為主。** 各頁的 RBER 門檻為 1.45–1.51%，MI 門檻都在 0.927–0.928。
 8. **P20 在 QLC 的好處與 TLC 相同**：可容忍 RBER 比 C4-orth 高 32%（硬讀取）與 26–28%（3 次讀取），見 [E12](experiments/e12-p20-cl2-qlc/REPORT.md)。
    QLC 的主要問題是讀壓沒有跟上保存偏移，只修 LLR 幾乎沒有幫助，要重新校正讀壓。
@@ -67,7 +67,7 @@
 | 目標 | 選擇 | 依據與條件 |
 |---|---|---|
 | 省電，RBER ≤0.6% | A：CL2＋`u8` min-sum | A/B 每 frame 能耗 0.110–0.147；不利假設全疊加 0.27–0.34（E9b）；繞線後對同一 min-sum 為 0.09–0.11（E11） |
-| 吞吐量 | A：1 顆 min-sum 供多顆 CL2 共用（E11：P20、`p4f4q`＋6×`bp8`，0.4% 模型值 204 GB/s、2.3–2.5 mm²） | 同面積下約為單用 `p4f4q` 的 4–6 倍（89 對 14–21 GB/s/mm²）[模型]；未計緩衝與 I/O 頻寬。0.8% 時須用 E12 新表 |
+| 吞吐量 | A：1 顆 min-sum 供多顆 CL2 共用（E15：P20、`p4f4d`＋6×`bp8d`，0.4% 模型值 224 GB/s、2.56 mm²） | 同面積下約為單用 min-sum 的 4–6 倍（E11 數字：89 對 14–21 GB/s/mm²）[模型]；未計緩衝與 I/O 頻寬。0.8% 時須用 E12 新表 |
 | RBER ≥0.7% 的頁 | 碼率 0.89 直接進 min-sum；P20 仍先走 CL2 | P20 在 0.8% 的 CL2 失敗率為 15.5%（舊表）、2.3%（E12 新表）[測]；約 0.95% 以上略過 CL2 |
 
 參考 RTL：min-sum 用 E7 `ms_u8h`，CL2 用 E8 `bf_d`（encoder 與 min-sum 要用重新標號的 `experiments/e8-cl2-init/codes/C4z.txt`，碼本身相同）。
