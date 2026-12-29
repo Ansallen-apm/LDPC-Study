@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/274633766428/scratchpad; . $S/e15/env.sh; cd $X/scripts; eval "$($PY units.py $1 $S/e15)"; export PARAMS THR REC CF OFFS; cd $S/rstchk; bash h/scripts/build_sim.sh $KIND $TABF $S/rstchk/s_$1
