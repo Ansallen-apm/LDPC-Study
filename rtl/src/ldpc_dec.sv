@@ -48,9 +48,10 @@ module ldpc_dec #(parameter int N = `LDPC_N, NC = `LDPC_NC, TW = 8, DW = 2048)
       if (s_v[c] & s_r[c]) begin id <= s_d[c*DW +: DW]; itg <= s_tag[c*TW +: TW]; idr <= s_dir[c]; end end
     // ---- output: one source at a time, credits for the FIFO of FD words; pp: word pipeline, a CL2 word enters at stage 1, a min-sum word at stage 0
     logic act, act_ms; logic [M-1:0] os, ol; logic [1:0] gap; logic [SD-1:0] sb; logic [2:0] cr; wire [M-1:0] rq, oi, lq; logic [M-1:0] ok_pk; wire pop, cl_i = |(oi & os) & act & ~act_ms, ms_i = act & act_ms & h1, adv_c = act & (cr < 3'(FD));
+    wire can = ~act & (gap == 0), g_ms = can & mrs[c], g_ok = can & ~mrs[c] & (|rq);
     for (genvar k = 0; k < M; k++) begin : g_k localparam int E = c+k*NC; assign ev[E] = take & sel[k]; assign ed[E*DW +: DW] = id; assign et_i[E*TW +: TW] = itg; assign dirs[E] = idr; assign r[k] = er[E]; assign fr[k] = er[E] & en[E];
       assign rq[k] = ok[E]; assign ogo[E] = ok_pk[k] & g_ok; assign oadv[E] = act & ~act_ms & os[k] & (cr < 3'(FD)); assign oi[k] = iss[E]; assign lq[k] = lst[E]; end
-    wire can = ~act & (gap == 0), g_ms = can & mrs[c], g_ok = can & ~mrs[c] & (|rq); assign mrg[c] = g_ms; assign mad[c] = adv_c & act_ms; // the min-sum result goes first: it blocks the shared decoder
+    assign mrg[c] = g_ms; assign mad[c] = adv_c & act_ms; // the min-sum result goes first: it blocks the shared decoder
     wire [2*M-1:0] oq = {rq, rq}; always_comb begin ok_pk = '0; for (int i = M-1; i >= 0; i--) for (int k = 0; k < M; k++) if (ol[k] && oq[k+1+i]) begin ok_pk = '0; ok_pk[(k+1+i)%M] = 1'b1; end end
     logic [2:0] pv, pl; logic [2:0] pm; logic [M-1:0] ps [0:2]; logic [SD-1:0] pb [0:2]; wire end_i = cl_i ? |(lq & os) : ml; wire h0c = act & act_ms & h0;
     always_ff @(posedge clk) begin
@@ -68,8 +69,9 @@ module ldpc_dec #(parameter int N = `LDPC_N, NC = `LDPC_NC, TW = 8, DW = 2048)
     assign busy_o[c] = act | (|pv) | (cnt != 0);
   end
   // ---- counters and idle (no frame anywhere)
+  wire [NC-1:0] ogo_c [0:NC-1];
   logic [7:0] inf; logic [2:0] ni, no; always_comb begin ni = '0; no = '0; for (int c = 0; c < NC; c++) begin ni += 3'(in1[c]); no += 3'(mrg[c] | (|ogo_c[c])); end end
-  wire [NC-1:0] ogo_c [0:NC-1]; for (genvar c = 0; c < NC; c++) begin : g_o wire [N-1:0] t; for (genvar e = 0; e < N; e++) begin : k assign t[e] = ogo[e] & ((e % NC) == c); end assign ogo_c[c] = NC'(|t); end
+  for (genvar c = 0; c < NC; c++) begin : g_o wire [N-1:0] t; for (genvar e = 0; e < N; e++) begin : k assign t[e] = ogo[e] & ((e % NC) == c); end assign ogo_c[c] = NC'(|t); end
   assign idle = up & (inf == 0) & ~(|busy_o) & ~(|iv_o);
   always_ff @(posedge clk) if (rst) begin inf <= '0; c_in <= '0; c_cl2 <= '0; c_esc <= '0; c_msok <= '0; c_msbad <= '0; c_ab <= '0; end
     else begin inf <= inf + 8'(ni) - 8'(no) - 8'((|ehit) | mhit); c_in <= c_in + 32'(ni); c_cl2 <= c_cl2 + 32'(no) - 32'(|mrg); c_esc <= c_esc + 32'(|mgo); c_msok <= c_msok + 32'((|mrg) & mok); c_msbad <= c_msbad + 32'((|mrg) & ~mok); c_ab <= c_ab + 32'((|ehit) | mhit); end

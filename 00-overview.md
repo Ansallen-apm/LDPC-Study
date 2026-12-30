@@ -1,6 +1,6 @@
 # LDPC 解碼硬體研究：總覽
 
-日期：2026-12-27｜[進度總結](STATUS.md)｜狀態：E1–E15 完成，階段性暫停，FPGA 測試系統等實體板子；`u8` 的 floor 驗證到約 1e-8；單元已繞線，頂層只有 global routing｜細節見 `experiments/`、`papers/`、`research/`
+日期：2026-12-30｜[進度總結](STATUS.md)｜狀態：E1–E15 完成；整合層與 encoder 的 [RTL](rtl/README.md) 模擬通過、未做 P&R；FPGA 測試系統等實體板子；`u8` 的 floor 驗證到約 1e-8；單元已繞線，頂層只有 global routing｜細節見 `experiments/`、`papers/`、`research/`
 
 ## 1. 目前的答案
 

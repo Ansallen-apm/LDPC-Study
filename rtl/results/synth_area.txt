@@ -1,0 +1,34 @@
+== encoder R=1
+     DFFHQNx1_ASAP7_75t_R        10873
+   Chip area for module '\ldpc_enc': 20688.786720
+Delay =   748.13 ps
+== encoder R=2
+     DFFHQNx1_ASAP7_75t_R        10893
+   Chip area for module '\ldpc_enc': 31121.651520
+Delay =   948.66 ps
+== slice_old
+     DFFHQNx1_ASAP7_75t_R         1961
+     clkgate                        61
+   Area for cell type \clkgate is unknown!
+   Chip area for module '\bf_slice': 1022.889060
+== slice_new
+     DFFHQNx1_ASAP7_75t_R         1961
+     clkgate                        61
+   Area for cell type \clkgate is unknown!
+   Chip area for module '\bf_slice': 1228.889880
+== cs_old
+     DFFHQNx1_ASAP7_75t_R         1536
+     clkgate                        48
+   Area for cell type \clkgate is unknown!
+   Chip area for module '\ms_colsel': 1031.432940
+== cs_new
+     DFFHQNx1_ASAP7_75t_R         1536
+     clkgate                        48
+   Area for cell type \clkgate is unknown!
+   Chip area for module '\ms_colsel': 1055.869020
+== top1
+     DFFHQNx1_ASAP7_75t_R        13185
+   Chip area for module '\ldpc_dec': 8282.227320
+== top6
+     DFFHQNx1_ASAP7_75t_R        23832
+   Chip area for module '\ldpc_dec': 17099.875980

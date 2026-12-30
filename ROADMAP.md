@@ -15,6 +15,7 @@
 | E13 | 補完選定設定的 RTL：1 bit 載入、提早停止與 `act` 的時序修正；重測時脈、面積、能耗 | 完成（功能與可繞性過；`bp8c` 能量 +26% 未過；時脈更正後 `p4f4c` 944 MHz、`bp8c` 710 MHz，950 未過） | RTL 0 mismatch；頂層時序含控制路徑；兩個設定的更新數字 |
 | E14 | 修正 E13 的三個問題：`flane` latch enable 的能量、單元輸入 slew 的時序模型與 slew 違規、導線餘裕 | 完成（4 次迭代內兩顆都未收斂；加跑後 `bp8d` 收斂、`p4f4d` 未收斂；繞線長度下都低於 950 MHz） | 用實際 slew 的時序下兩顆 ≥950 MHz；slew 違規 0；`bp8c` 能量 ≤ E11 +10%；RTL 0 mismatch |
 | E15 | 最後一輪實體設計：min-sum 的 hold 與 slew 一起修；照繞線結果重插 repeater | 完成（兩顆都未收斂：`bp8d` 937 MHz、`p4f4d` 891 MHz 且有違規；依約停止這條線） | 兩顆在繞線長度的時序下 ≥950 MHz、hold ≥0、slew／cap 違規 0；不過就記錄實際時脈並停止這條線 |
+| RTL | 整合層、輸出介面、encoder、reset 修正（[rtl/](rtl/README.md)） | 完成（RTL 模擬 34／34 項符合預期；未做 P&R，1+6 整合層的時序偏緊） | 逐 bit 對參考模型 0 不符；含隨機初值、途中 reset、abort 與負向對照 |
 
 ## 規則
 - 共用規則：`experiments/COMMON.md`、`COMMON2.md`、`COMMON3.md`。結果先獨立抽查，再寫入 `00-overview.md`。
